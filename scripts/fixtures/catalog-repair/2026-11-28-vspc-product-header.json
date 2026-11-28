@@ -86,5 +86,5 @@
       "afterInventoryFingerprint": "sha256:c73d91235589f32586f7859ce2bad2dbec4155d0f1abeffa23f5183f1cda463e"
     }
   ],
-  "inventoryFixtureProvenance": "HTML fragments from the official URLs below. Site chrome and non-semantic markup were removed while preserving the captured main-article and scoped inventory fingerprints. Removing the single Product header suffix reconstructs the prior scoped inventory evidence anchored in the accepted catalog."
+  "inventoryFixtureProvenance": "HTML fragments from the official URLs in the article entries. Site chrome and non-semantic markup were removed while preserving the captured main-article and scoped inventory fingerprints. Removing the single Product header suffix reconstructs the prior scoped inventory evidence anchored in the accepted catalog."
 }
