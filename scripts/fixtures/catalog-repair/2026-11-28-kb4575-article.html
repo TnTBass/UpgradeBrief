@@ -1,0 +1,256 @@
+<meta name="description" content="Due to an unsafe deserialization method used by the Veeam Service Provider Console (VSPC) server in communication between the management agent and its components, under certain conditions, it is possible to perform Remote Code Execution (RCE) on the VSPC server machine."/>
+<meta property="og:description" content="Due to an unsafe deserialization method used by the Veeam Service Provider Console (VSPC) server in communication between the management agent and its components, under certain conditions, it is possible to perform Remote Code Execution (RCE) on the VSPC server machine."/>
+<main>
+<h1>
+Veeam Service Provider Console Vulnerability<br>
+( CVE-2024-29212 )
+</h1>
+</div>
+</div>
+</div>
+<div>
+<div>
+<div>
+<div>
+<div>
+<div>
+<div><div>
+<a>
+<i></i>
+</a>
+</div>
+</div>
+<div>
+<div>
+<table>
+<tbody>
+<tr>
+<td>KB ID:</td>
+<td>4575</td>
+</tr>
+<tr>
+<td>Product:</td>
+<td>
+Veeam Service Provider Console | 4.0 | 5.0 | 6.0 | 7.0 | 8.0 | 8.1 | 9 | 9.1 | 9.2 | 9.3 | 9.4
+</td>
+</tr>
+<tr>
+<td>Published:</td>
+<td>
+2024-05-07
+</td>
+</tr>
+<tr>
+<td>Last Modified:</td>
+<td>
+2024-09-12
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div>
+<div>
+<div><img>
+</div>
+<div>
+<div>Get weekly article updates</div>
+</div>
+<div>
+<div>
+<div>
+<div>
+<div>
+<div>
+<div><h2>Cheers for trusting us with the spot in your mailbox!</h2><p>Now you’re less likely to miss what’s been brewing in our knowledge base with this weekly digest</p></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div>
+<div>
+<div>
+<div>
+<div>
+<p><img></p>
+<p><h4>Oops! Something went wrong.</h4>
+<p>Please, try again later.</p></p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div>
+<div>
+<div>
+<div>
+<div>
+<div>
+<div>
+<div>
+<div>
+<i></i>
+<i></i>
+<i></i>
+</div>
+<div>
+<div>Patch Reissue - 2024-05-28</div>
+<div><p>On May 28th, 2024, Veeam issued an enhanced update to address this critical vulnerability in Veeam Service Provider Console (VSPC). Although our initial patch, issued on May 7th, effectively addressed the primary concern, a subsequent review identified an area for further improvement. To ensure comprehensive protection, we swiftly developed and released a refined patch that fully mitigates the issue. We&#39;re confident this updated version reinforces the security of VSPC and demonstrates our commitment to continually strengthening our response measures.</p>
+<p>Please review the Solution section closely and ensure that your Veeam Service Provider Console deployment is updated.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div>
+<div><div>
+<div>
+<div>
+<div>
+<div>
+<div>
+<i></i>
+<i></i>
+<i></i>
+</div>
+<div>
+<div>Veeam Software Security Commitment</div>
+<div><span>Veeam® is committed to ensuring its products protect customers from potential risks. As part of that commitment, we operate a <a>Vulnerability Disclosure Program (VDP)</a> for all Veeam products and perform extensive internal code audits. When a vulnerability is identified, our team promptly develops a patch to address and mitigate the risk. In line with our dedication to transparency, we publicly disclose the vulnerability and provide detailed mitigation information. This approach ensures that all potentially affected customers can quickly implement the necessary measures to safeguard their systems. It’s important to note that once a vulnerability and its associated patch are disclosed, attackers will likely attempt to reverse-engineer the patch to exploit unpatched deployments of Veeam software. This reality underscores the critical importance of ensuring that all customers use the latest versions of our software and install all updates and patches without delay.</span></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div>
+<div>
+<div>
+<div>
+<i></i>
+<i></i>
+<i></i>
+</div>
+<div>
+<div>Article Applicability</div>
+<div><p>This article documents a vulnerability discovered in Veeam Service Provider Console.</p>
+<p>This vulnerability does <b><span>not</span></b> affect other Veeam products (e.g., Veeam Backup & Replication, Veeam Agent <i>for Microsoft Windows</i>, Veeam ONE).</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div>
+<div>
+<div>
+<div>
+<div>
+<div>
+<div>
+<div>
+<div>
+<h2>
+Issue Details
+</h2>
+</div>
+</div>
+</div>
+<div>
+<div>
+<div>
+<h4><b>CVE-2024-29212</b></h4>
+<p>Due to an unsafe deserialization method used by the Veeam Service Provider Console (VSPC) server in communication between the management agent and its components, under certain conditions, it is possible to perform Remote Code Execution (RCE) on the VSPC server machine.</p>
+<p><i>This vulnerability was detected during internal testing.</i></p>
+<p><b>Severity:</b>&nbsp;Critical
+<br>
+<b>CVSS v3.1 Score:</b>&nbsp;<span>9.9<span>CVSS:3.0/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H</span></span></p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div>
+<div>
+<div>
+<div>
+<div>
+<div>
+<div>
+<div>
+<div>
+<h2>
+Solution
+</h2>
+</div>
+</div>
+</div>
+<div>
+<div>
+<div>
+The vulnerability documented in this article was fixed starting in the following builds of Veeam Service Provider Console:
+</div>
+</div>
+</div>
+<div>
+<div>
+<div>
+<ul>
+<li>
+<a>
+<i></i>Veeam Service Provider Console 7.0.0.19551
+</a>
+</li>
+<li>
+<a>
+<i></i>Veeam Service Provider Console 8.0.0.19552
+</a>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div>
+<div>
+<div>
+<div>
+<i></i>
+<i></i>
+<i></i>
+</div>
+<div>
+<div>Critical Update</div>
+<div>We encourage service providers using <a>supported</a> versions of Veeam Service Provider Console (versions 7 &amp; 8) to update to the latest cumulative patch. Service Providers using unsupported versions are strongly encouraged to upgrade to the <a>latest version of Veeam Service Provider Console</a>.</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div>
+<div>
+<div></div>
+</div>
+</div>
+<div>
+<div>
+</main>
