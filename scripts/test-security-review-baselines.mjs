@@ -3,8 +3,9 @@ import { mkdtemp, readFile, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { createSecurityReviewBaseline, normalizeSecurityReviewText, reconcileSecurityReviewBaselines, writeSecurityReviewReport } from './lib/security-review-baselines.mjs'
-import { assertSecurityFeedCoverage, assertSecurityFeedPageStateContinuity, assertSecurityFeedRouteContinuity, extractSecurityArticleScope, fingerprintSecurityArticleContent } from './lib/security-feed-coverage.mjs'
+import { assertSecurityFeedCoverage, assertSecurityFeedPageStateContinuity, assertSecurityFeedRouteContinuity, buildSecurityArticleClassifications, extractCveIds, extractSecurityArticleScope, fingerprintSecurityArticleContent } from './lib/security-feed-coverage.mjs'
 import { REVIEWED_SECURITY_CLASSIFICATIONS, REVIEWED_SECURITY_OBSERVATION_POLICY, normalizeReviewedSecurityMainArticle, observeReviewedSecurityArticle } from './lib/reviewed-security-advisories.mjs'
+import { securityClassificationOverrides } from './lib/catalog-refresh-registry.mjs'
 
 function scenario(id, before, after, scope = { productIds: ['vbr'], hasOutOfScopeProduct: true }) {
   const baseline = createSecurityReviewBaseline(id, before)
@@ -172,6 +173,92 @@ const ids = new Set(Object.keys(persisted.articles))
 reconcileSecurityReviewBaselines({ baselines: persisted, previousStates: catalog.securityFeedPageStates,
   states: catalog.securityFeedPageStates.filter(s => ids.has(s.articleId)),
   texts: Object.fromEntries(Object.entries(persisted.articles).map(([id, value]) => [id, value.normalizedText])), policies: REVIEWED_SECURITY_OBSERVATION_POLICY })
+
+// Replay both pinned issue #45 pages through the live refresh continuity and coverage gates.
+const vspcHeaderEvidence = JSON.parse(await readFile(new URL('./fixtures/catalog-repair/2026-11-28-vspc-product-header.json', import.meta.url), 'utf8'))
+for (const { articleId, url, before, after, beforeHash, afterHash, acceptedPageState, acceptedRoute } of vspcHeaderEvidence.articles) {
+  const baseline = createSecurityReviewBaseline(articleId, before)
+  assert.equal(baseline.contentFingerprint, beforeHash)
+  assert.equal(fingerprintSecurityArticleContent(after), afterHash)
+  assert.equal(acceptedPageState.contentFingerprint, beforeHash)
+  assert.equal(after.replace(' | 9.4 Published:', ' Published:'), before)
+  const stateFor = (text) => ({
+    articleId,
+    ...extractSecurityArticleScope(text),
+    contentFingerprint: fingerprintSecurityArticleContent(text),
+    ...(acceptedRoute.classification === 'inventory' ? { observedCveIds: extractCveIds(text) } : {}),
+  })
+  assert.deepEqual(stateFor(before), acceptedPageState)
+  const input = {
+    baselines: { schemaVersion: 1, articles: { [articleId]: baseline } },
+    previousStates: [acceptedPageState],
+    policies: REVIEWED_SECURITY_OBSERVATION_POLICY,
+  }
+  const reconcile = (text, previous = input) => reconcileSecurityReviewBaselines({
+    ...previous, states: [stateFor(text)], texts: { [articleId]: text },
+  })
+  const review = reconcile(after)
+  assert.deepEqual(review.equivalentChanges, [articleId])
+  assert.deepEqual(review.inventoryChanges, [])
+  assert.deepEqual(assertSecurityFeedPageStateContinuity(review.continuityStates, [stateFor(after)], { allowInventoryExpansion: false }), [stateFor(after)])
+  assert.equal(input.baselines.articles[articleId].normalizedText, before)
+  assert.equal(input.previousStates[0].contentFingerprint, beforeHash)
+  assert.equal(review.next.articles[articleId].normalizedText, after)
+  assert.equal(review.next.articles[articleId].contentFingerprint, afterHash)
+  const next = { ...input, baselines: review.next, previousStates: [stateFor(after)] }
+  assert.deepEqual(reconcile(after, next).equivalentChanges, [])
+
+  const article = { id: articleId, type: 'security', url, product: [{ title: 'Veeam Service Provider Console' }] }
+  const parsedCoverage = catalog.securityFindings.filter(finding => finding.productId === 'vspc')
+    .flatMap(finding => finding.sourceIds.filter(id => /^kb[0-9]+$/.test(id))
+      .map(id => ({ articleId: id, productId: 'vspc', cveIds: finding.cves })))
+  const cover = (text, review) => assertSecurityFeedCoverage({
+    articles: [article],
+    classifications: buildSecurityArticleClassifications([article], securityClassificationOverrides),
+    articlePages: { [articleId]: REVIEWED_SECURITY_OBSERVATION_POLICY[articleId]
+      ? { html: text, ...observeReviewedSecurityArticle(articleId, text, { equivalentFingerprint: review.acceptedFingerprints[articleId] }) }
+      : text },
+    parsedCoverage,
+    catalog,
+  })
+  const coverage = cover(after, review)
+  assert.deepEqual(coverage, cover(before, reconcile(before)))
+  assert.deepEqual(assertSecurityFeedRouteContinuity([acceptedRoute], coverage.articles), [acceptedRoute])
+
+  const rejected = [
+    after.replace(' | 9.4 Published:', ' | 9.5 Published:'),
+    after.replace(' | 9.4 Published:', ' | 9.4 | 9.4 Published:'),
+    after.replace(' | 9.3 | 9.4 Published:', ' | 9.4 | 9.3 Published:'),
+    after.replace('Product: Veeam Service Provider Console', 'Product: Veeam ONE'),
+    after.replace(/Published: [0-9-]+/, 'Published: 2026-11-28'),
+    after.replace(/Last Modified: [0-9-]+/, 'Last Modified: 2026-11-28'),
+    after.replace(/CVE-[0-9-]+/g, 'CVE-2026-12345'),
+    after + ' | 9.4 Published:',
+    ...(articleId === 'kb4575' ? [
+      after.replace('does not affect other Veeam products', 'also affects other Veeam products'),
+      after.replace('7.0.0.19551', '7.0.0.19553'),
+    ] : [
+      after.replace('9.3.0.35057', '9.3.0.35058'),
+      after.replace('axios upgraded to version 1.16.1', 'axios upgraded to version 1.16.2'),
+      after.replace('Security Fixes and Improvements 9.3.0.35057', 'Security Fixes and Improvements 9.4.0.99999 CVE-2026-12345 vulnerability was fixed. 9.3.0.35057'),
+    ]),
+  ]
+  for (const changed of rejected) {
+    assert.notEqual(changed, after)
+    const blocked = reconcile(changed)
+    assert.deepEqual(blocked.equivalentChanges, [])
+    assert.deepEqual(blocked.inventoryChanges, [])
+    assert.throws(() => assertSecurityFeedPageStateContinuity(blocked.continuityStates, [stateFor(changed)], { allowInventoryExpansion: false }),
+      error => error.report?.findings.some(finding => finding.code === 'REVIEWED_ARTICLE_CONTENT_CHANGED'))
+  }
+  const rollback = reconcile(before, next)
+  assert.deepEqual(rollback.equivalentChanges, [])
+  assert.throws(() => assertSecurityFeedPageStateContinuity(rollback.continuityStates, [stateFor(before)]), /Security feed coverage failed/)
+
+  const unlisted = scenario('kb9999', before.replace(`KB ID: ${articleId.slice(2)}`, 'KB ID: 9999'), after.replace(`KB ID: ${articleId.slice(2)}`, 'KB ID: 9999'))
+  assert.deepEqual(unlisted.review.equivalentChanges, [])
+  assert.throws(() => assertSecurityFeedPageStateContinuity(unlisted.review.continuityStates, [unlisted.next]), /Security feed coverage failed/)
+}
 
 // KB4879 stays source-reviewed, but does not generate a product-build warning.
 const updaterText = persisted.articles.kb4879.normalizedText
