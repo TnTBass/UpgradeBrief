@@ -25,7 +25,18 @@
           "vspc"
         ],
         "multiProduct": false
-      }
+      },
+      "acceptedInventoryState": {
+        "articleId": "kb4575",
+        "observedCveIds": [
+          "CVE-2024-29212"
+        ],
+        "securityFingerprint": "sha256:e2603521309c280a4cdeb99b2a3026fe26a4ea5a7785ce7e7827e1a69d283a67",
+        "securityFingerprintVersion": 3,
+        "catalogFingerprint": "sha256:840de5ca691f6c7e24aa0685cc7a1571dc5d8be271dd7d4b5628eb2e0ca5e828",
+        "parsedModelFingerprint": "sha256:7e017d1fe7e65322480e952e363de2cc85a87c1c98e6d374e0621b31a7468f6b"
+      },
+      "afterInventoryFingerprint": "sha256:c27efa72defd049e4661784724605f6ef889d39e29ebf34435b1bc8714c9a6c8"
     },
     {
       "articleId": "kb4856",
@@ -57,7 +68,23 @@
           "vspc"
         ],
         "multiProduct": false
-      }
+      },
+      "acceptedInventoryState": {
+        "articleId": "kb4856",
+        "observedCveIds": [
+          "CVE-2026-32998",
+          "CVE-2026-58067",
+          "CVE-2026-58071",
+          "CVE-2026-58072",
+          "CVE-2026-58073",
+          "CVE-2026-64635"
+        ],
+        "securityFingerprint": "sha256:00faa4e50f15337c94d5393d7d1956e9344fbbe8e02b74841addcd18db7e2d73",
+        "securityFingerprintVersion": 3,
+        "catalogFingerprint": "sha256:0acbfbffdc842dea7cfbed9e85b3aef4bf30bfe41cdafe8cd99af2eb171fcf30"
+      },
+      "afterInventoryFingerprint": "sha256:c73d91235589f32586f7859ce2bad2dbec4155d0f1abeffa23f5183f1cda463e"
     }
-  ]
+  ],
+  "inventoryFixtureProvenance": "HTML fragments from the official URLs below. Site chrome and non-semantic markup were removed while preserving the captured main-article and scoped inventory fingerprints. Removing the single Product header suffix reconstructs the prior scoped inventory evidence anchored in the accepted catalog."
 }
