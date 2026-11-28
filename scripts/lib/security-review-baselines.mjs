@@ -14,6 +14,20 @@ const namingRules = {
   kb4924: { metadata: ['AWS'] },
 }
 
+// Issue #45 reviewed only this forward change to the two VSPC Product headers.
+const vspcProductHeaders = Object.freeze({
+  kb4575: 'KB ID: 4575 Product: Veeam Service Provider Console | 4.0 | 5.0 | 6.0 | 7.0 | 8.0 | 8.1 | 9 | 9.1 | 9.2 | 9.3',
+  kb4856: 'KB ID: 4856 Product: Veeam Service Provider Console | 9.2 | 9.3',
+})
+
+function reviewedVspcProductHeaderAddition(articleId, before, after) {
+  if (!Object.hasOwn(vspcProductHeaders, articleId)) return false
+  const header = before.match(/^.*? (KB ID: \d+ Product: .*?) Published: \d{4}-\d{2}-\d{2} Last Modified: \d{4}-\d{2}-\d{2}\b/)
+  if (header?.[1] !== vspcProductHeaders[articleId]) return false
+  const insertion = header[0].lastIndexOf(' Published:')
+  return after === before.slice(0, insertion) + ' | 9.4' + before.slice(insertion)
+}
+
 function canonicalNames(text, clouds = []) {
   for (const cloud of clouds) {
     text = text.replace(new RegExp(`\\bVeeam (?:Backup|Plug-In) for ${cloud}\\b`, 'gi'), `Veeam Backup for ${cloud}`)
@@ -64,7 +78,8 @@ export function reconcileSecurityReviewBaselines({ baselines, previousStates, st
         throw new Error(`Security review baseline is inconsistent for ${id}; review the baseline and catalogue together`)
       }
       const inventoryExpanded = supportedInventoryExpansion(id, normalizeSecurityReviewText(id, baseline.normalizedText), normalizeSecurityReviewText(id, text))
-      equivalent = policyTransition || checked.comparisonFingerprint === fingerprintSecurityArticleContent(normalizeSecurityReviewText(id, text)) || inventoryExpanded
+      equivalent = policyTransition || checked.comparisonFingerprint === fingerprintSecurityArticleContent(normalizeSecurityReviewText(id, text))
+        || inventoryExpanded || reviewedVspcProductHeaderAddition(id, baseline.normalizedText, text)
       if (equivalent && previous?.contentFingerprint) {
         // Only the text fingerprint is reconciled. Product scope, classification,
         // CVE inventory and all downstream coverage checks still run unchanged.
