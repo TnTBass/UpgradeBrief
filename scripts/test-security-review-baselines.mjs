@@ -260,6 +260,76 @@ for (const { articleId, url, before, after, beforeHash, afterHash, acceptedPageS
   assert.throws(() => assertSecurityFeedPageStateContinuity(unlisted.review.continuityStates, [unlisted.next]), /Security feed coverage failed/)
 }
 
+// Replay the pinned issue #47 transition through the refresh continuity and coverage gates.
+{
+  const evidence = JSON.parse(await readFile(new URL('./fixtures/catalog-repair/2026-11-30-kb4961-product-header.json', import.meta.url), 'utf8'))
+  const [{ articleId, url, before, after, beforeHash, afterHash, acceptedPageState, acceptedRoute }] = evidence.articles
+  const oldHeader = 'Product: Veeam Management Pack | 9.0 | 9a Published:'
+  const newHeader = 'Product: Veeam Management Pack | 9a Veeam Management Pack for Microsoft System Center | 9.0 Published:'
+  assert.notEqual(before, after)
+  assert.equal(before.replace(oldHeader, newHeader), after)
+  assert.equal(fingerprintSecurityArticleContent(before), beforeHash)
+  assert.equal(fingerprintSecurityArticleContent(after), afterHash)
+  assert.equal(persisted.articles[articleId].normalizedText, before)
+
+  const stateFor = (id, text) => ({
+    articleId: id, ...extractSecurityArticleScope(text), contentFingerprint: fingerprintSecurityArticleContent(text),
+  })
+  const replay = (id, from, to) => {
+    const next = stateFor(id, to)
+    const input = {
+      baselines: { schemaVersion: 1, articles: { [id]: createSecurityReviewBaseline(id, from) } },
+      previousStates: [stateFor(id, from)], states: [next], texts: { [id]: to },
+    }
+    return { input, next, review: reconcileSecurityReviewBaselines(input) }
+  }
+  const { input, review, next } = replay(articleId, before, after)
+  assert.deepEqual(input.previousStates, [acceptedPageState])
+  assert.deepEqual(review.equivalentChanges, [articleId])
+  assert.deepEqual(review.inventoryChanges, [])
+  assert.deepEqual(review.acceptedFingerprints, {})
+  assert.deepEqual(extractSecurityArticleScope(after), { productIds: ['vbr'], hasOutOfScopeProduct: true })
+  assert.deepEqual(assertSecurityFeedPageStateContinuity(review.continuityStates, [next]), [next])
+  assert.equal(review.next.articles[articleId].contentFingerprint, afterHash)
+  assert.deepEqual(reconcileSecurityReviewBaselines({
+    ...input, baselines: review.next, previousStates: [next], states: [next],
+  }).equivalentChanges, [])
+
+  const article = { id: articleId, type: 'security', url, product: [{ title: 'Veeam Management Pack' }] }
+  const cover = (text, feedArticle = article) => assertSecurityFeedCoverage({
+    articles: [feedArticle],
+    classifications: buildSecurityArticleClassifications([feedArticle], securityClassificationOverrides),
+    articlePages: { [articleId]: text },
+    catalog,
+  })
+  const coverage = cover(after)
+  assert.deepEqual(coverage, cover(before))
+  assert.deepEqual(assertSecurityFeedRouteContinuity([acceptedRoute], coverage.articles), [acceptedRoute])
+  const articleCves = extractCveIds(after)
+  assert.ok(articleCves.length)
+  assert.deepEqual(catalog.securityFindings.filter(finding => finding.productId === 'vbr'
+    && (finding.sourceIds.includes(articleId) || finding.cves.some(cve => articleCves.includes(cve)))), [])
+  assert.throws(() => cover(after, {
+    ...article, product: [...article.product, { title: 'Veeam Backup & Replication' }],
+  }), error => error.report?.findings.some(finding => finding.code === 'TRACKED_ARTICLE_MARKED_OUT_OF_SCOPE'))
+
+  for (const [id, from, to] of [
+    [articleId, after, before],
+    ['kb9999', before, after],
+    [articleId, before.replace(' | 9.0 | 9a Published:', ' | 9.1 | 9a Published:'), after],
+    [articleId, before, after.replace(' | 9.0 Published:', ' | 9.1 Published:')],
+    [articleId, before, after.replace(newHeader, 'Product: Veeam Backup & Replication Published:')],
+    [articleId, before, after.replace('Score: 8.8', 'Score: 8.9')],
+    [articleId, before, after.replace('9.1 and all earlier', '9.1 and all later')],
+    [articleId, before, after.replace('build 13.1.0.334', 'build 13.1.0.335')],
+  ]) {
+    assert.notEqual(from, to)
+    const rejected = replay(id, from, to)
+    assert.deepEqual(rejected.review.equivalentChanges, [])
+    assert.throws(() => assertSecurityFeedPageStateContinuity(rejected.review.continuityStates, [rejected.next]), /Security feed coverage failed/)
+  }
+}
+
 // KB4879 stays source-reviewed, but does not generate a product-build warning.
 const updaterText = persisted.articles.kb4879.normalizedText
 assert.deepEqual(observeReviewedSecurityArticle('kb4879', updaterText).observedCves, [])
