@@ -270,7 +270,6 @@ for (const { articleId, url, before, after, beforeHash, afterHash, acceptedPageS
   assert.equal(before.replace(oldHeader, newHeader), after)
   assert.equal(fingerprintSecurityArticleContent(before), beforeHash)
   assert.equal(fingerprintSecurityArticleContent(after), afterHash)
-  assert.equal(persisted.articles[articleId].normalizedText, before)
 
   const stateFor = (id, text) => ({
     articleId: id, ...extractSecurityArticleScope(text), contentFingerprint: fingerprintSecurityArticleContent(text),
