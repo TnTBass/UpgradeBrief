@@ -28,6 +28,13 @@ function reviewedVspcProductHeaderAddition(articleId, before, after) {
   return after === before.slice(0, insertion) + ' | 9.4' + before.slice(insertion)
 }
 
+// Issue #47 pinned this exact forward Management Pack Product header change.
+function reviewedManagementPackProductHeaderChange(articleId, beforeFingerprint, after) {
+  return articleId === 'kb4961'
+    && beforeFingerprint === 'sha256:27829ce920e2885826d93ff004e1ddea67354cc5250034a5d1692b0e11a4ed18'
+    && fingerprintSecurityArticleContent(after) === 'sha256:9eecbbcb0d1d4bad70487da3dacba8803df432bc7c1d92cfa067b7804693c5b5'
+}
+
 function canonicalNames(text, clouds = []) {
   for (const cloud of clouds) {
     text = text.replace(new RegExp(`\\bVeeam (?:Backup|Plug-In) for ${cloud}\\b`, 'gi'), `Veeam Backup for ${cloud}`)
@@ -80,6 +87,7 @@ export function reconcileSecurityReviewBaselines({ baselines, previousStates, st
       const inventoryExpanded = supportedInventoryExpansion(id, normalizeSecurityReviewText(id, baseline.normalizedText), normalizeSecurityReviewText(id, text))
       equivalent = policyTransition || checked.comparisonFingerprint === fingerprintSecurityArticleContent(normalizeSecurityReviewText(id, text))
         || inventoryExpanded || reviewedVspcProductHeaderAddition(id, baseline.normalizedText, text)
+        || reviewedManagementPackProductHeaderChange(id, checked.contentFingerprint, text)
       if (equivalent && previous?.contentFingerprint) {
         // Only the text fingerprint is reconciled. Product scope, classification,
         // CVE inventory and all downstream coverage checks still run unchanged.
