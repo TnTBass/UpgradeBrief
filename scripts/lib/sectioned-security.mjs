@@ -25,8 +25,14 @@ export function parseSectionedSecurityArticle(content, article, { productId, pro
   const starts = [...body.matchAll(/\bCVE-\d{4}-\d+ (?=A vulnerability\b)/g)]
   if (!starts.length || starts[0].index !== 0) fail('unsupported CVE section boundary')
   const product = escape(productName)
+  const veeamOnePatchNote = ' The following vulnerabilities were also addressed in the Veeam ONE 13.1 Patch 1 release on October 27, 2026. While some of these impact Veeam ONE 13.0.2 P1, no security patch will be made available for 13.0.2 P1.'
+  const veeamOneBranchNote = 'A fix will not be provided for version 13.0.x. Customers running version 13.0.x should upgrade to 13.1 Patch 1 or later. '
+  const isKb4951 = productId === 'veeam-one' && article.id.toLowerCase() === 'kb4951'
   const records = starts.map((start, index) => {
-    const section = body.slice(start.index, starts[index + 1]?.index).trim()
+    let section = body.slice(start.index, starts[index + 1]?.index).trim()
+    if (isKb4951 && starts[index + 1] && section.endsWith(veeamOnePatchNote)) {
+      section = section.slice(0, -veeamOnePatchNote.length)
+    }
     const match = section.match(/^(CVE-\d{4}-\d+) (A vulnerability .+?) Severity: (Low|Medium|High|Critical) CVSS v(?:3\.1|4\.0) Score: (\d+(?:\.\d+)?) CVSS:\s*(\S+) (?:Affected Deployment Type: (.+?) )?Source: (.+?) Affected Product (.+?) Solution (.+)$/)
     if (!match) fail('unsupported CVE section format')
     const [, cve, title, severity, numericScore, vector, deployment, attribution, affected, solution] = match
@@ -42,6 +48,10 @@ export function parseSectionedSecurityArticle(content, article, { productId, pro
     const conditions = []
     if (deployment) conditions.push(`Veeam lists affected deployment type: ${deployment}. Verify applicability; this does not downgrade the upgrade reason.`)
     if (remainder) {
+      if (isKb4951 && ranges.some(range => range.versionPrefix === '13.') && remainder.startsWith('Note: ' + veeamOneBranchNote)) {
+        conditions.push(veeamOneBranchNote.trim())
+        remainder = 'Note: ' + remainder.slice(('Note: ' + veeamOneBranchNote).length)
+      }
       if (!/^Note: (?:Older versions \(e\.g\., [\d.x, and]+\) are not affected\.|Unsupported product versions were not tested, but are likely affected and should be considered vulnerable\.)$/.test(remainder)) fail(`${cve}: unsupported applicability condition`)
       conditions.push(remainder)
       remainder = ''

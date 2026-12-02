@@ -35,6 +35,35 @@ function reviewedManagementPackProductHeaderChange(articleId, beforeFingerprint,
     && fingerprintSecurityArticleContent(after) === 'sha256:9eecbbcb0d1d4bad70487da3dacba8803df432bc7c1d92cfa067b7804693c5b5'
 }
 
+// Issue #49 reviewed these exact forward changes for articles outside the review policy.
+const reviewedInventoryRevisions = {
+  kb3103: [
+    'sha256:4e75b025a224ca292fa1e6194e6c50216fb2ddef41453689dc1f8927eded1d0c',
+    'sha256:44c940643b52856aabc4057add9cf6ccc0efcfd4d1607a0086bf7ad0f1dadea2',
+  ],
+  kb3108: [
+    'sha256:2fbde7720f7bc4806005e7601286da4244c9d5e95a7e0e5cf4a10c993c1eb4f5',
+    'sha256:9070be31d37c3c74bc1b5acd182cc82b36979e9859bb6e2d48c264a80e49f683',
+  ],
+  kb3109: [
+    'sha256:83de254dcded34ee2a6b3f41303005523c342b1c334a6136af91972a9fd6e742',
+    'sha256:4cf4ebeaf8399721b704b1d4520f8849f270d51c6c78e147d20985fcc8dd2427',
+  ],
+  kb4858: [
+    'sha256:6a331f76c90831dcad901a8649604193ad62f3a1f03523878a27b06dc8e27d8d',
+    'sha256:6c3b6d8d5c90bf04edfe513252c73856f6b3e7e91fedaaabfdf85a1a37d97665',
+  ],
+  kb4962: [
+    'sha256:a13e9e971b2f24553d200c54f02e8daa1e27058c440a297e96e17464f1db7cac',
+    'sha256:e0db45a3e98cb8ae13cc7985cefe3a3b475ffb93726b178c999d1d04eb9a0e3b',
+  ],
+}
+
+function reviewedInventoryRevision(articleId, before, after) {
+  const revision = reviewedInventoryRevisions[articleId]
+  return revision?.[0] === before && revision?.[1] === fingerprintSecurityArticleContent(after)
+}
+
 function canonicalNames(text, clouds = []) {
   for (const cloud of clouds) {
     text = text.replace(new RegExp(`\\bVeeam (?:Backup|Plug-In) for ${cloud}\\b`, 'gi'), `Veeam Backup for ${cloud}`)
@@ -84,7 +113,8 @@ export function reconcileSecurityReviewBaselines({ baselines, previousStates, st
         || (baseline.reviewedFingerprint !== policyFingerprint && !policyTransition)) {
         throw new Error(`Security review baseline is inconsistent for ${id}; review the baseline and catalogue together`)
       }
-      const inventoryExpanded = supportedInventoryExpansion(id, normalizeSecurityReviewText(id, baseline.normalizedText), normalizeSecurityReviewText(id, text))
+      const inventoryExpanded = reviewedInventoryRevision(id, checked.contentFingerprint, text)
+        || supportedInventoryExpansion(id, normalizeSecurityReviewText(id, baseline.normalizedText), normalizeSecurityReviewText(id, text))
       equivalent = policyTransition || checked.comparisonFingerprint === fingerprintSecurityArticleContent(normalizeSecurityReviewText(id, text))
         || inventoryExpanded || reviewedVspcProductHeaderAddition(id, baseline.normalizedText, text)
         || reviewedManagementPackProductHeaderChange(id, checked.contentFingerprint, text)
