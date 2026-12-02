@@ -1113,6 +1113,38 @@
             "Veeam lists Windows-based Veeam Backup & Replication and Veeam Software Appliance deployments.",
             "Veeam cautions that unsupported versions were not tested and should be considered vulnerable."
           ]
+        },
+        {
+          "cve": "CVE-2026-93021",
+          "title": "A vulnerability allowing a local non-root user who is a member of the veeam group to read and modify backup data exported by Veeam Agent for Linux , which can be leveraged to escalate privileges to root.",
+          "cvssScore": 5.3,
+          "affectedBuildRanges": [
+            {
+              "versionPrefix": "12.",
+              "throughBuild": "12.3.2.4854"
+            }
+          ],
+          "remediation": "Upgrade Veeam Backup & Replication to 12.3.2.4934 or a later release containing the fix.",
+          "conditions": [
+            "Applies to Veeam Agent for Linux as distributed with Veeam Backup & Replication. Standalone agent builds use the separate version ranges in KB4948.",
+            "Veeam cautions that unsupported versions were not tested and should be considered vulnerable."
+          ]
+        },
+        {
+          "cve": "CVE-2026-87906",
+          "title": "A vulnerability allowing a local non-root user who is a member of the veeam group to read and modify backup data exported by Veeam Agent for Mac , which can be leveraged to escalate privileges to root.",
+          "cvssScore": 5.3,
+          "affectedBuildRanges": [
+            {
+              "versionPrefix": "12.",
+              "throughBuild": "12.3.2.4854"
+            }
+          ],
+          "remediation": "Upgrade Veeam Backup & Replication to 12.3.2.4934 or a later release containing the fix.",
+          "conditions": [
+            "Applies to Veeam Agent for Mac as distributed with Veeam Backup & Replication. Standalone agent builds use the separate version ranges in KB4948.",
+            "Veeam cautions that unsupported versions were not tested and should be considered vulnerable."
+          ]
         }
       ]
     },
@@ -1783,7 +1815,9 @@
           "CVE-2026-93022",
           "CVE-2026-87905",
           "CVE-2026-87904",
-          "CVE-2026-87903"
+          "CVE-2026-87903",
+          "CVE-2026-93021",
+          "CVE-2026-87906"
         ],
         "enterprise-manager": [
           "CVE-2026-93028",
@@ -1792,9 +1826,7 @@
       },
       "ignoredCveIds": [
         "CVE-2026-105477",
-        "CVE-2026-21670",
-        "CVE-2026-87906",
-        "CVE-2026-93021"
+        "CVE-2026-21670"
       ],
       "multiProduct": true,
       "contentFingerprint": "sha256:5ad120087886a72d8d24b7ad4c1bbc87a6559540e6c3477114af436fff725a8f"
