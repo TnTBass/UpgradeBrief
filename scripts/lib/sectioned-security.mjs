@@ -25,6 +25,8 @@ export function parseSectionedSecurityArticle(content, article, { productId, pro
   const starts = [...body.matchAll(/\bCVE-\d{4}-\d+ (?=A vulnerability\b)/g)]
   if (!starts.length || starts[0].index !== 0) fail('unsupported CVE section boundary')
   const product = escape(productName)
+  // The reviewed KB4951 transition preserves both the old and the expanded
+  // affected-range sections. Changes to either note still require review.
   const veeamOnePatchNote = ' The following vulnerabilities were also addressed in the Veeam ONE 13.1 Patch 1 release on October 27, 2026. While some of these impact Veeam ONE 13.0.2 P1, no security patch will be made available for 13.0.2 P1.'
   const veeamOneBranchNote = 'A fix will not be provided for version 13.0.x. Customers running version 13.0.x should upgrade to 13.1 Patch 1 or later. '
   const isKb4951 = productId === 'veeam-one' && article.id.toLowerCase() === 'kb4951'
@@ -48,6 +50,9 @@ export function parseSectionedSecurityArticle(content, article, { productId, pro
     const conditions = []
     if (deployment) conditions.push(`Veeam lists affected deployment type: ${deployment}. Verify applicability; this does not downgrade the upgrade reason.`)
     if (remainder) {
+      if (isKb4951 && ranges.some(range => range.versionPrefix === '13.') && remainder === 'Note: ' + veeamOneBranchNote.trim()) {
+        fail(`${cve}: missing older-version applicability after the KB4951 branch note`)
+      }
       if (isKb4951 && ranges.some(range => range.versionPrefix === '13.') && remainder.startsWith('Note: ' + veeamOneBranchNote)) {
         conditions.push(veeamOneBranchNote.trim())
         remainder = 'Note: ' + remainder.slice(('Note: ' + veeamOneBranchNote).length)

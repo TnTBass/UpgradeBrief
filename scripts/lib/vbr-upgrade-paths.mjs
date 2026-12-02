@@ -19,9 +19,10 @@ export function parseVbrUpgradePaths(html) {
   return [...html.matchAll(/<h3\b[^>]*>(.*?)<\/h3>([\s\S]*?)(?=<h3\b|$)/gi)]
     .flatMap((section) => {
       const heading = decodeHtml(section[1])
-      const label = heading.match(/^((?:10a|11a)|\d+(?:\.\d+){0,2})\s+to\s+\d+(?:\.\d+){1,2}$/i)?.[1]
+      const from = heading.match(/^(10a|11a|\d+(?:\.\d+){0,2}(?:\.x)?)\s+to\s+\d+(?:\.\d+){1,2}$/i)?.[1]
       const path = section[2].match(/<h5\b[^>]*>\s*Path:\s*(.*?)<\/h5>/i)?.[1]
-      if (!label || !path) return []
+      if (!from || !path) return []
+      const label = from.replace(/\.x$/i, '')
       const normalizedPath = decodeHtml(path)
       const fromPrefix = prefixForRoute(label, normalizedPath)
       const families = [...new Set([...normalizedPath.matchAll(/\b(\d+\.\d+(?:\.\d+)?)\b/g)].map((match) => match[1]))]

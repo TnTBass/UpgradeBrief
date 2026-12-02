@@ -24,4 +24,13 @@ const undocumented = structuredClone(catalog)
 undocumented.products[0].recommendedReleaseId = 'vbr-13-0-2'
 if (mergeVbrUpgradePaths(undocumented, routes).paths !== 0) throw new Error('VBR KB2053 merge created a route to a target that KB2053 does not document.')
 
+const currentRoutes = parseVbrUpgradePaths(
+  '<h3>13.1.x to 13.2</h3><h5>Path: 13.1.x → 13.2</h5>' +
+  '<h3>13.0.x to 13.2</h3><h5>Path: 13.0.x → 13.2</h5>',
+)
+if (currentRoutes.length !== 2 || currentRoutes.map(route => route.fromPrefix).join() !== '13.1.,13.0.' ||
+    currentRoutes.some(route => route.families.join() !== route.label + ',13.2')) {
+  throw new Error('VBR KB2053 parser did not retain the two documented 13.x family routes to 13.2.')
+}
+
 console.log('VBR KB2053 upgrade-path adapter fixture test passed.')
