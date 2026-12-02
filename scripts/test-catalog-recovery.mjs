@@ -107,6 +107,23 @@ for (const mutate of [
 ]) assert.throws(() => parseSectionedSecurityArticle(mutate(modern('kb4957')), { id: 'kb4957' }, product))
 assert.throws(() => parseSectionedSecurityArticle(modern('kb4948'), { id: 'kb4948' }, { productId: 'vbr', productName: 'Veeam Backup & Replication' }), /kb4948/, 'Mixed products need a reviewed mapping')
 
+const kb4951 = { id: 'kb4951', url: '/kb4951', seoTitle: 'Veeam ONE 13.1 P1' }
+const cveSection = (cve, family, note) => `${cve} A vulnerability in Veeam ONE. Severity: High CVSS v4.0 Score: 8.5 CVSS: AV:N/AC:L Source: Reported through HackerOne. Affected Product Veeam ONE 13.1.0.7233 and all earlier version ${family} builds . Note: ${note} Solution This vulnerability was fixed starting in the following build: Veeam ONE 13.1 P1 (build 13.1.0.7940)`
+const olderBuildNote = 'Older versions (e.g., 13.0.x and 12.x) are not affected.'
+const branchNote = 'A fix will not be provided for version 13.0.x. Customers running version 13.0.x should upgrade to 13.1 Patch 1 or later. Older versions (e.g., 12.x) are not affected.'
+const update = 'The following vulnerabilities were also addressed in the Veeam ONE 13.1 Patch 1 release on October 27, 2026. While some of these impact Veeam ONE 13.0.2 P1, no security patch will be made available for 13.0.2 P1.'
+const revisedArticle = `Veeam ONE Issue Details ${cveSection('CVE-2026-107671', '13.1', olderBuildNote)} ${update} ${cveSection('CVE-2026-108137', '13', branchNote)}`
+const parseKb4951 = text => parseSectionedSecurityArticle(text, kb4951, { productName: 'Veeam ONE', productId: 'veeam-one' })
+const revised = parseKb4951(revisedArticle).records
+assert.deepEqual(revised.map(row => row.affectedBuildRanges), [
+  [{ versionPrefix: '13.1.', throughBuild: '13.1.0.7233' }],
+  [{ versionPrefix: '13.', throughBuild: '13.1.0.7233' }],
+])
+assert.equal(revised[1].fixedBuild, '13.1.0.7940')
+assert.match(revised[1].conditions.join(' '), /A fix will not be provided for version 13\.0\.x/)
+assert.throws(() => parseKb4951(revisedArticle.replace('no security patch', 'a security patch')), /unsupported fixed-build relationship/)
+assert.throws(() => parseKb4951(revisedArticle.replace('Veeam ONE 13.1 P1 (build 13.1.0.7940)', 'Veeam ONE 13.1 P1 (build 13.0.2.8000)')), /unsupported fixed-build relationship/)
+
 const prefix = 'Inventory KB ID: 4858 Product: Veeam ONE Published: 2026-01-01 Last Modified: 2026-01-01 Purpose Security Fixes and Improvements '
 const before = prefix + '13.1.0.7930 CVE-2026-10000 vulnerability was fixed.'
 const after = prefix + '13.1.0.7940 CVE-2026-107671 vulnerability was fixed. libxml2 upgraded to version 2.14.6 ' + before.slice(prefix.length)

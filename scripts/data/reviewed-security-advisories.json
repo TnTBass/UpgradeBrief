@@ -810,25 +810,345 @@
         }
       ],
       "remediation": "Upgrade Veeam Backup & Replication to 13.1.2.57 or 13.0.3.63, or a later release containing the fixes.",
-      "conditions": [
-        "Veeam lists Windows-based Veeam Backup & Replication and Veeam Software Appliance deployments. Older versions, including 12.x, are not affected."
-      ],
       "records": [
         {
           "cve": "CVE-2026-108142",
           "title": "A vulnerability allowing an unauthenticated attacker to bypass authorization on the CDP Coordinator Service.",
-          "cvssScore": 9.1
+          "cvssScore": 9.1,
+          "conditions": [
+            "Veeam lists Windows-based Veeam Backup & Replication and Veeam Software Appliance deployments. Older versions, including 12.x, are not affected."
+          ]
         },
         {
           "cve": "CVE-2026-108140",
           "title": "A vulnerability allowing an authenticated user with the Restore Operator role, who also controls the contents of a backed-up NAS share, to write attacker-controlled files to an arbitrary path on the backup server through relative path traversal.",
-          "cvssScore": 5.9
+          "cvssScore": 5.9,
+          "conditions": [
+            "Veeam lists Windows-based Veeam Backup & Replication and Veeam Software Appliance deployments. Older versions, including 12.x, are not affected."
+          ]
         },
         {
           "cve": "CVE-2026-108141",
           "title": "A vulnerability allowing an authenticated user with the Restore Operator role, who also controls the contents of a backed-up NAS share, to write attacker-controlled files to an arbitrary path on the backup server through relative path traversal.",
-          "cvssScore": 5.9
+          "cvssScore": 5.9,
+          "conditions": [
+            "Veeam lists Windows-based Veeam Backup & Replication and Veeam Software Appliance deployments. Older versions, including 12.x, are not affected."
+          ]
+        },
+        {
+          "cve": "CVE-2026-108557",
+          "title": "A vulnerability allowing an authenticated user with any role, including the Backup Viewer role, to execute arbitrary code on the mount server with the privileges of the Mount Service account.",
+          "cvssScore": 8.6,
+          "affectedBuildRanges": [
+            {
+              "versionPrefix": "13.",
+              "throughBuild": "13.1.1.18"
+            }
+          ],
+          "remediation": "Upgrade to Veeam Backup & Replication 13.1.2.57 or later. Veeam does not provide a fix for 13.0.x.",
+          "conditions": [
+            "Veeam lists Windows-based Veeam Backup & Replication and Veeam Software Appliance deployments."
+          ]
+        },
+        {
+          "cve": "CVE-2026-108556",
+          "title": "A vulnerability allowing a local attacker who can execute code as the Veeam Backup & Replication service account on the Veeam Software Appliance to escalate privileges to root.",
+          "cvssScore": 7.1,
+          "affectedBuildRanges": [
+            {
+              "versionPrefix": "13.",
+              "throughBuild": "13.1.1.18"
+            }
+          ],
+          "remediation": "Upgrade to Veeam Backup & Replication 13.1.2.57 or later. Veeam does not provide a fix for 13.0.x.",
+          "conditions": [
+            "Applies to the Veeam Software Appliance."
+          ]
+        },
+        {
+          "cve": "CVE-2026-108146",
+          "title": "A vulnerability allowing an authenticated user with a low-privileged role, such as Backup Operator or Security Administrator, to execute arbitrary commands on managed Linux hosts with the privileges of the stored SSH credential.",
+          "cvssScore": 8.5,
+          "affectedBuildRanges": [
+            {
+              "versionPrefix": "13.",
+              "throughBuild": "13.1.1.18"
+            },
+            {
+              "versionPrefix": "12.",
+              "throughBuild": "12.3.2.4934"
+            }
+          ],
+          "remediation": "Upgrade to Veeam Backup & Replication 13.1.2.57 or later. Veeam does not provide a fix for 12.x or 13.0.x.",
+          "conditions": [
+            "Veeam lists Windows-based Veeam Backup & Replication and Veeam Software Appliance deployments."
+          ]
+        },
+        {
+          "cve": "CVE-2026-108145",
+          "title": "A vulnerability allowing an authenticated user with the Backup Operator role to execute arbitrary commands on the Veeam Backup Server with the privileges of the Veeam Backup Service.",
+          "cvssScore": 9.4,
+          "affectedBuildRanges": [
+            {
+              "versionPrefix": "13.",
+              "throughBuild": "13.1.1.18"
+            }
+          ],
+          "remediation": "Upgrade to Veeam Backup & Replication 13.1.2.57 or later. Veeam does not provide a fix for 13.0.x.",
+          "conditions": [
+            "Veeam lists Windows-based Veeam Backup & Replication and Veeam Software Appliance deployments."
+          ]
+        },
+        {
+          "cve": "CVE-2026-108144",
+          "title": "A vulnerability allowing an unauthenticated remote attacker to obtain Backup Administrator privileges on a Windows-based Veeam Backup Server while a Veeam Backup Enterprise Manager registration is pending.",
+          "cvssScore": 9.5,
+          "affectedBuildRanges": [
+            {
+              "versionPrefix": "13.",
+              "throughBuild": "13.1.1.18"
+            }
+          ],
+          "remediation": "Upgrade to Veeam Backup & Replication 13.1.2.57 or later. Veeam does not provide a fix for 13.0.x.",
+          "conditions": [
+            "Applies to Windows-based Veeam Backup & Replication."
+          ]
+        },
+        {
+          "cve": "CVE-2026-108143",
+          "title": "A vulnerability allowing an attacker who controls a managed backup infrastructure host to obtain Backup Administrator access to the Veeam Backup Server.",
+          "cvssScore": 7.7,
+          "affectedBuildRanges": [
+            {
+              "versionPrefix": "13.",
+              "throughBuild": "13.1.1.18"
+            }
+          ],
+          "remediation": "Upgrade to Veeam Backup & Replication 13.1.2.57 or later. Veeam does not provide a fix for 13.0.x.",
+          "conditions": [
+            "Veeam lists Windows-based Veeam Backup & Replication and Veeam Software Appliance deployments."
+          ]
+        },
+        {
+          "cve": "CVE-2026-108139",
+          "title": "A vulnerability allowing an unauthenticated remote attacker to have untrusted data deserialized by the Veeam Backup Service on a Windows-based Veeam Backup Server.",
+          "cvssScore": 6.9,
+          "affectedBuildRanges": [
+            {
+              "versionPrefix": "13.",
+              "throughBuild": "13.1.1.18"
+            }
+          ],
+          "remediation": "Upgrade to Veeam Backup & Replication 13.1.2.57 or later. Veeam does not provide a fix for 13.0.x.",
+          "conditions": [
+            "Applies to Windows-based Veeam Backup & Replication."
+          ]
+        },
+        {
+          "cve": "CVE-2026-108138",
+          "title": "A vulnerability allowing an authenticated user with the Backup Administrator role to determine whether arbitrary files exist on the Veeam Backup Server and to disclose certificate metadata.",
+          "cvssScore": 5.1,
+          "affectedBuildRanges": [
+            {
+              "versionPrefix": "13.",
+              "throughBuild": "13.1.1.18"
+            }
+          ],
+          "remediation": "Upgrade to Veeam Backup & Replication 13.1.2.57 or later. Veeam does not provide a fix for 13.0.x.",
+          "conditions": [
+            "Veeam lists Windows-based Veeam Backup & Replication and Veeam Software Appliance deployments."
+          ]
+        },
+        {
+          "cve": "CVE-2026-105479",
+          "title": "A vulnerability in the Veeam Updater component allowing an attacker who holds an Updater token to execute arbitrary commands as root on Linux-based Veeam Backup Servers and the Veeam Software Appliance.",
+          "cvssScore": 9.3,
+          "affectedBuildRanges": [
+            {
+              "versionPrefix": "13.",
+              "throughBuild": "13.1.1.18"
+            }
+          ],
+          "remediation": "Upgrade to Veeam Backup & Replication 13.1.2.57 or later. Veeam does not provide a fix for 13.0.x.",
+          "conditions": [
+            "Applies to the Veeam Updater on Linux-based Veeam Backup & Replication and the Veeam Software Appliance."
+          ]
+        },
+        {
+          "cve": "CVE-2026-93027",
+          "title": "A vulnerability allowing an authenticated user with the Backup Viewer or Backup Operator role to misuse stored SSH credentials, including executing arbitrary commands as root on managed Linux hosts. This issue exists because of an incomplete fix for CVE-2026-21670.",
+          "cvssScore": 9.4,
+          "affectedBuildRanges": [
+            {
+              "versionPrefix": "13.",
+              "throughBuild": "13.1.1.18"
+            },
+            {
+              "versionPrefix": "12.",
+              "throughBuild": "12.3.2.4854"
+            }
+          ],
+          "remediation": "Upgrade to Veeam Backup & Replication 13.1.2.57 or 12.3.2.4934, or a later release containing the fixes. Veeam does not provide a fix for 13.0.x.",
+          "conditions": [
+            "Veeam lists Windows-based Veeam Backup & Replication and Veeam Software Appliance deployments.",
+            "Veeam cautions that unsupported versions were not tested and should be considered vulnerable."
+          ]
+        },
+        {
+          "cve": "CVE-2026-93025",
+          "title": "A vulnerability allowing an authenticated user with the Backup Viewer role to recover saved credentials stored in the configuration database.",
+          "cvssScore": 9.4,
+          "affectedBuildRanges": [
+            {
+              "versionPrefix": "13.",
+              "throughBuild": "13.1.1.18"
+            },
+            {
+              "versionPrefix": "12.",
+              "throughBuild": "12.3.2.4854"
+            }
+          ],
+          "remediation": "Upgrade to Veeam Backup & Replication 13.1.2.57 or 12.3.2.4934, or a later release containing the fixes. Veeam does not provide a fix for 13.0.x.",
+          "conditions": [
+            "Veeam lists Windows-based Veeam Backup & Replication and Veeam Software Appliance deployments.",
+            "Veeam cautions that unsupported versions were not tested and should be considered vulnerable."
+          ]
+        },
+        {
+          "cve": "CVE-2026-93023",
+          "title": "A vulnerability allowing an authenticated user with the Backup Operator role to expose the NTLM challenge-response of stored credentials, which can be cracked offline to recover their passwords.",
+          "cvssScore": 8.2,
+          "affectedBuildRanges": [
+            {
+              "versionPrefix": "13.",
+              "throughBuild": "13.1.1.18"
+            },
+            {
+              "versionPrefix": "12.",
+              "throughBuild": "12.3.2.4854"
+            }
+          ],
+          "remediation": "Upgrade to Veeam Backup & Replication 13.1.2.57 or 12.3.2.4934, or a later release containing the fixes. Veeam does not provide a fix for 13.0.x.",
+          "conditions": [
+            "Veeam lists Windows-based Veeam Backup & Replication and Veeam Software Appliance deployments.",
+            "Veeam cautions that unsupported versions were not tested and should be considered vulnerable."
+          ]
+        },
+        {
+          "cve": "CVE-2026-93022",
+          "title": "A vulnerability allowing an authenticated low-privileged user, such as a user with the Backup Viewer role, to disclose the NTLM hash of the Veeam Backup Server machine account.",
+          "cvssScore": 7.1,
+          "affectedBuildRanges": [
+            {
+              "versionPrefix": "13.",
+              "throughBuild": "13.1.1.18"
+            },
+            {
+              "versionPrefix": "12.",
+              "throughBuild": "12.3.2.4854"
+            }
+          ],
+          "remediation": "Upgrade to Veeam Backup & Replication 13.1.2.57 or 12.3.2.4934, or a later release containing the fixes. Veeam does not provide a fix for 13.0.x.",
+          "conditions": [
+            "Veeam lists Windows-based Veeam Backup & Replication and Veeam Software Appliance deployments.",
+            "Veeam cautions that unsupported versions were not tested and should be considered vulnerable."
+          ]
+        },
+        {
+          "cve": "CVE-2026-87905",
+          "title": "A vulnerability allowing an authenticated user with the Backup Viewer role to disclose the NTLMv2 hash of the Veeam Backup Server machine account.",
+          "cvssScore": 8.5,
+          "affectedBuildRanges": [
+            {
+              "versionPrefix": "13.",
+              "throughBuild": "13.1.1.18"
+            },
+            {
+              "versionPrefix": "12.",
+              "throughBuild": "12.3.2.4854"
+            }
+          ],
+          "remediation": "Upgrade to Veeam Backup & Replication 13.1.2.57 or 12.3.2.4934, or a later release containing the fixes. Veeam does not provide a fix for 13.0.x.",
+          "conditions": [
+            "Veeam lists Windows-based Veeam Backup & Replication and Veeam Software Appliance deployments.",
+            "Veeam cautions that unsupported versions were not tested and should be considered vulnerable."
+          ]
+        },
+        {
+          "cve": "CVE-2026-87904",
+          "title": "A vulnerability allowing an authenticated user with the Backup Operator role to execute arbitrary code as SYSTEM on the Veeam Backup Server.",
+          "cvssScore": 9.4,
+          "affectedBuildRanges": [
+            {
+              "versionPrefix": "13.",
+              "throughBuild": "13.1.1.18"
+            },
+            {
+              "versionPrefix": "12.",
+              "throughBuild": "12.3.2.4854"
+            }
+          ],
+          "remediation": "Upgrade to Veeam Backup & Replication 13.1.2.57 or 12.3.2.4934, or a later release containing the fixes. Veeam does not provide a fix for 13.0.x.",
+          "conditions": [
+            "Veeam lists Windows-based Veeam Backup & Replication and Veeam Software Appliance deployments.",
+            "Veeam cautions that unsupported versions were not tested and should be considered vulnerable."
+          ]
+        },
+        {
+          "cve": "CVE-2026-87903",
+          "title": "A vulnerability allowing an authenticated user with the Restore Operator role to execute arbitrary scripts as SYSTEM on the Veeam Backup Server.",
+          "cvssScore": 7.5,
+          "affectedBuildRanges": [
+            {
+              "versionPrefix": "13.",
+              "throughBuild": "13.1.1.18"
+            },
+            {
+              "versionPrefix": "12.",
+              "throughBuild": "12.3.2.4854"
+            }
+          ],
+          "remediation": "Upgrade to Veeam Backup & Replication 13.1.2.57 or 12.3.2.4934, or a later release containing the fixes. Veeam does not provide a fix for 13.0.x.",
+          "conditions": [
+            "Veeam lists Windows-based Veeam Backup & Replication and Veeam Software Appliance deployments.",
+            "Veeam cautions that unsupported versions were not tested and should be considered vulnerable."
+          ]
         }
+      ]
+    },
+    {
+      "articleId": "kb4948",
+      "productId": "enterprise-manager",
+      "source": {
+        "id": "kb4948",
+        "title": "Veeam KB4948: Vulnerabilities Resolved in Veeam Backup & Replication 13.1.2",
+        "url": "https://www.veeam.com/kb4948"
+      },
+      "affectedBuildRanges": [
+        {
+          "versionPrefix": "13.",
+          "throughBuild": "13.1.1.18"
+        },
+        {
+          "versionPrefix": "12.",
+          "throughBuild": "12.3.2.4854"
+        }
+      ],
+      "remediation": "Upgrade Veeam Backup Enterprise Manager using Veeam Backup & Replication 13.1.2.57 or 12.3.2.4934, or a later release containing the fixes. Veeam does not provide a fix for 13.0.x.",
+      "records": [
+        {
+          "cve": "CVE-2026-93028",
+          "title": "A vulnerability allowing an authenticated low-privileged Veeam Backup Enterprise Manager user to download files restored by another user.",
+          "cvssScore": 7.1
+        },
+        {
+          "cve": "CVE-2026-93020",
+          "title": "A vulnerability allowing an authenticated Veeam Backup Enterprise Manager administrator to probe internal hosts and ports through the SMTP settings validation feature.",
+          "cvssScore": 5.1
+        }
+      ],
+      "conditions": [
+        "Veeam cautions that unsupported versions were not tested and should be considered vulnerable."
       ]
     },
     {
@@ -990,7 +1310,23 @@
       "classification": "inventory",
       "productCves": {
         "vbr": [
-          "CVE-2021-35971"
+          "CVE-2021-35971",
+          "CVE-2026-105479",
+          "CVE-2026-108138",
+          "CVE-2026-108139",
+          "CVE-2026-108143",
+          "CVE-2026-108144",
+          "CVE-2026-108145",
+          "CVE-2026-108146",
+          "CVE-2026-108556",
+          "CVE-2026-108557",
+          "CVE-2026-87903",
+          "CVE-2026-87904",
+          "CVE-2026-87905",
+          "CVE-2026-93022",
+          "CVE-2026-93023",
+          "CVE-2026-93025",
+          "CVE-2026-93027"
         ]
       },
       "ignoredCveIds": [
@@ -1044,7 +1380,9 @@
         "CVE-2026-93026",
         "CVE-2026-108142",
         "CVE-2026-108140",
-        "CVE-2026-108141"
+        "CVE-2026-108141",
+        "CVE-2026-93028",
+        "CVE-2026-93020"
       ]
     },
     "kb4879": {
@@ -1287,7 +1625,7 @@
       },
       "allowNoCves": true,
       "informationalReason": "UNTRACKED_MANAGED_COMPONENT",
-      "contentFingerprint": "sha256:a2378cfad49493154f3e9530c9f01a9bdb531a75c135e68fee4ce9a3495b6a0c"
+      "contentFingerprint": "sha256:4f6fb7540bf7dbfdbd47900d9c0768a333f38cc9959674820cb2fbe857f74a85"
     },
     "kb4917": {
       "classification": "informational",
@@ -1296,7 +1634,7 @@
       },
       "allowNoCves": true,
       "informationalReason": "UNTRACKED_MANAGED_COMPONENT",
-      "contentFingerprint": "sha256:0e9c2bcce19f20fa7fbd5c64523076ec0c3cb8317c1117adfabfdbba304894f9"
+      "contentFingerprint": "sha256:03ebae3c323f399c35cc7e38fb0f4802482067b2137172d224b0d010c6bb6f15"
     },
     "kb4919": {
       "classification": "informational",
@@ -1305,7 +1643,7 @@
       },
       "allowNoCves": true,
       "informationalReason": "UNTRACKED_MANAGED_COMPONENT",
-      "contentFingerprint": "sha256:f001b6c1c48d55ad657188c35456e08a96e42123b0b0b413dd299136ca35646f"
+      "contentFingerprint": "sha256:00581029f35135525fcdece7cd5cb248175bea023de954e628c30e8c30366cbe"
     },
     "kb4920": {
       "classification": "informational",
@@ -1314,7 +1652,7 @@
       },
       "allowNoCves": true,
       "informationalReason": "UNTRACKED_MANAGED_COMPONENT",
-      "contentFingerprint": "sha256:6b49918d61c761bb0fb33f03cce81f5cb2bcadbfbbe16a75eab517ec9bb0cd0b"
+      "contentFingerprint": "sha256:b1eb3889416c9136acdd9fe50c30f0df9b572cc7849245e5a0371d3e1efe6299"
     },
     "kb4921": {
       "classification": "informational",
@@ -1323,7 +1661,7 @@
       },
       "allowNoCves": true,
       "informationalReason": "UNTRACKED_MANAGED_COMPONENT",
-      "contentFingerprint": "sha256:abc7e8d7870a23e1fa819420cbaeb733fcc7537e2289a9cdb458811666730455"
+      "contentFingerprint": "sha256:3d7d0c38a5418c4386b9bf660790a6b5b894758d51e1bbc14ebd598321923b95"
     },
     "kb4922": {
       "classification": "informational",
@@ -1332,7 +1670,7 @@
       },
       "allowNoCves": true,
       "informationalReason": "UNTRACKED_MANAGED_COMPONENT",
-      "contentFingerprint": "sha256:37c4a1151fe9b5339678989f1c1d49ff1744c84ee9c3b1c0f326040a303e9974"
+      "contentFingerprint": "sha256:afb5de0714ab1fc611c7b7e5d2e8ad2facb47b3d4e3c171b39854061e6417a3f"
     },
     "kb4923": {
       "classification": "informational",
@@ -1341,7 +1679,7 @@
       },
       "allowNoCves": true,
       "informationalReason": "UNTRACKED_MANAGED_COMPONENT",
-      "contentFingerprint": "sha256:06646d0504727a8860a69a0424a994a96b35a2da7bf1a952e3d87222dd8509ca"
+      "contentFingerprint": "sha256:dfaedc39c5a956803cd41cdd349dd785d2cbf30c8ebd1aa24d87b55405f32f54"
     },
     "kb4924": {
       "classification": "informational",
@@ -1350,7 +1688,7 @@
       },
       "allowNoCves": true,
       "informationalReason": "UNTRACKED_MANAGED_COMPONENT",
-      "contentFingerprint": "sha256:a6aaa391c61acf84faaa70559353d6d5160d8bf10aded375b197990d7e108f55"
+      "contentFingerprint": "sha256:15aa76afc4674936bfa2da9bb8dd8d63a1cb2a54c72298803e8f43d80c3309b3"
     },
     "kb4925": {
       "classification": "informational",
@@ -1359,7 +1697,7 @@
       },
       "allowNoCves": true,
       "informationalReason": "UNTRACKED_MANAGED_COMPONENT",
-      "contentFingerprint": "sha256:b99e32c0c53f1fe5dac7260c9256574c8b5a06795e01563b8ac0be80dded948a"
+      "contentFingerprint": "sha256:5f181fc1f8a697608f76d2fe2913c6844fd2bdc68b556e058c2e27a17bcd2992"
     },
     "kb4926": {
       "classification": "out-of-scope",
@@ -1373,7 +1711,7 @@
       },
       "allowNoCves": true,
       "informationalReason": "NO_VENDOR_VULNERABILITY_FINDING",
-      "contentFingerprint": "sha256:bfae1aea48667e6dbcf3c9f5591268251e97a062c8967c1516c661d0a6f58564"
+      "contentFingerprint": "sha256:e9b9b5d8f28d32fac1f9b09f757e50a83bac9a817da36e076663bd83a8bf4cec"
     },
     "kb4712": {
       "classification": "informational",
@@ -1429,13 +1767,37 @@
         "vbr": [
           "CVE-2026-108142",
           "CVE-2026-108140",
-          "CVE-2026-108141"
+          "CVE-2026-108141",
+          "CVE-2026-108557",
+          "CVE-2026-108556",
+          "CVE-2026-108146",
+          "CVE-2026-108145",
+          "CVE-2026-108144",
+          "CVE-2026-108143",
+          "CVE-2026-108139",
+          "CVE-2026-108138",
+          "CVE-2026-105479",
+          "CVE-2026-93027",
+          "CVE-2026-93025",
+          "CVE-2026-93023",
+          "CVE-2026-93022",
+          "CVE-2026-87905",
+          "CVE-2026-87904",
+          "CVE-2026-87903"
+        ],
+        "enterprise-manager": [
+          "CVE-2026-93028",
+          "CVE-2026-93020"
         ]
       },
       "ignoredCveIds": [
-        "CVE-2026-105477"
+        "CVE-2026-105477",
+        "CVE-2026-21670",
+        "CVE-2026-87906",
+        "CVE-2026-93021"
       ],
-      "multiProduct": true
+      "multiProduct": true,
+      "contentFingerprint": "sha256:5ad120087886a72d8d24b7ad4c1bbc87a6559540e6c3477114af436fff725a8f"
     },
     "kb4976": {
       "classification": "dedicated",
