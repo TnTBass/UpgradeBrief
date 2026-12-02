@@ -35,19 +35,23 @@ function reviewedManagementPackProductHeaderChange(articleId, beforeFingerprint,
     && fingerprintSecurityArticleContent(after) === 'sha256:9eecbbcb0d1d4bad70487da3dacba8803df432bc7c1d92cfa067b7804693c5b5'
 }
 
-// Issue #49 reviewed these exact forward changes for articles outside the review policy.
+// Issue #49 reviewed these forward inventory revisions. The second hashes for
+// KB3103, KB3108, and KB3109 include the live 13.2 Product header addition.
 const reviewedInventoryRevisions = {
   kb3103: [
     'sha256:4e75b025a224ca292fa1e6194e6c50216fb2ddef41453689dc1f8927eded1d0c',
     'sha256:44c940643b52856aabc4057add9cf6ccc0efcfd4d1607a0086bf7ad0f1dadea2',
+    'sha256:52e68246295ffb37aa2e76ad3d092a9b5a54045e8c4107431e9898a0ed3353bf',
   ],
   kb3108: [
     'sha256:2fbde7720f7bc4806005e7601286da4244c9d5e95a7e0e5cf4a10c993c1eb4f5',
     'sha256:9070be31d37c3c74bc1b5acd182cc82b36979e9859bb6e2d48c264a80e49f683',
+    'sha256:b262151ea67bbf0d8bc1cf1324744d722a025f0f3763537a59ac54cbf95d1bbe',
   ],
   kb3109: [
     'sha256:83de254dcded34ee2a6b3f41303005523c342b1c334a6136af91972a9fd6e742',
     'sha256:4cf4ebeaf8399721b704b1d4520f8849f270d51c6c78e147d20985fcc8dd2427',
+    'sha256:359ae56c4d85dc0fb2fa054487cd3e4dc0769cb8928437c8d9b0a9dc4b95d0ba',
   ],
   kb4858: [
     'sha256:6a331f76c90831dcad901a8649604193ad62f3a1f03523878a27b06dc8e27d8d',
@@ -60,8 +64,8 @@ const reviewedInventoryRevisions = {
 }
 
 function reviewedInventoryRevision(articleId, before, after) {
-  const revision = reviewedInventoryRevisions[articleId]
-  return revision?.[0] === before && revision?.[1] === fingerprintSecurityArticleContent(after)
+  const [previous, ...accepted] = reviewedInventoryRevisions[articleId] ?? []
+  return previous === before && accepted.includes(fingerprintSecurityArticleContent(after))
 }
 
 function canonicalNames(text, clouds = []) {
