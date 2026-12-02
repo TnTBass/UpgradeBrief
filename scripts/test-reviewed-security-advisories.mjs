@@ -118,6 +118,19 @@ assert.equal(merged.catalog.securityFindings.filter((finding) => finding.sourceI
 assert.equal(merged.catalog.securityFindings.filter((finding) => finding.sourceIds.includes('kb4541')).length, 2)
 assert.equal(merged.catalog.securityFindings.filter((finding) => finding.sourceIds.includes('kb4585')).length, 1)
 
+const kb4948Findings = merged.catalog.securityFindings.filter(finding => finding.sourceIds.includes('kb4948'))
+assert.equal(kb4948Findings.length, 23)
+assert.equal(new Set(kb4948Findings.map(finding => finding.id)).size, 23)
+assert.deepEqual(kb4948Findings.filter(finding => finding.productId === 'enterprise-manager').map(finding => finding.cves[0]).sort(),
+  ['CVE-2026-93020', 'CVE-2026-93028'])
+for (const cve of ['CVE-2026-87906', 'CVE-2026-93021']) {
+  const finding = kb4948Findings.find(item => item.cves.includes(cve))
+  assert.equal(finding.productId, 'vbr')
+  assert.deepEqual(finding.affectedBuildRanges, [{ versionPrefix: '12.', throughBuild: '12.3.2.4854' }])
+  assert.match(finding.remediation, /12\.3\.2\.4934/)
+}
+assert.equal(kb4948Findings.some(finding => finding.cves.some(cve => ['CVE-2026-21670', 'CVE-2026-105477'].includes(cve))), false)
+
 const kb4902Finding = merged.catalog.securityFindings.find((finding) => finding.id === 'vbr-cve-2026-58070')
 assert.deepEqual(kb4902Finding.affectedBuildRanges, [{ versionPrefix: '13.', throughBuild: '13.0.2.29' }])
 assert.equal(kb4902Finding.fixedReleaseId, 'vbr-build-13-1-0-411')
