@@ -10,7 +10,8 @@ export function reconcileComponentScope({ routes, pageStates, baselines, texts, 
   for (const [articleId, text] of Object.entries(texts)) {
     const previousText = baselines.articles[articleId]?.normalizedText
     // KB4948 added two Enterprise Manager findings in the body while its
-    // Product header stayed VBR. Only the reviewed text can expand ownership.
+    // Product header stayed VBR. Migrate the previous accepted VBR-only route
+    // once, from the pre-December 1 baseline. New routes already use the policy.
     if (articleId === 'kb4948' && previousText &&
       fingerprintSecurityArticleContent(previousText) === 'sha256:a7a9bc3176d2a435eee463e45c363d28a9e431922ee711e44bcb8d8f9a64c75e' &&
       fingerprintSecurityArticleContent(text) === policies[articleId]?.contentFingerprint) {

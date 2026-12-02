@@ -139,14 +139,15 @@ describe('catalog lookup', () => {
     expect(path.hopReleaseIds).toEqual([path.toReleaseId])
   })
 
-  it('routes VBR 13.1 directly to the current 13.1 update', () => {
+  it('routes VBR 13.1 directly to the current KB2053 target', () => {
     const release = findRelease(catalog, 'vbr', '13.1')!
     const path = findUpgradePath(catalog, release)!
 
     expect(path.toReleaseId).toBe(catalog.products.find((product) => product.id === 'vbr')!.recommendedReleaseId)
     expect(path.hopReleaseIds).toEqual([path.toReleaseId])
-    expect(path.howToSourceIds).toEqual(['vbr-update'])
-    expect(path.sourceIds).toEqual(expect.arrayContaining(['kb4738', 'vbr-update']))
+    expect(path.fromVersionPrefixes).toEqual(['13.1.'])
+    expect(path.howToSourceIds).toEqual(['vbr-checklist'])
+    expect(path.sourceIds).toContain('kb2053')
   })
 
   it('shows source-backed resolved-issue context for a VBR 13.0 point-release update without presenting it as a new feature', () => {
@@ -440,13 +441,13 @@ describe('catalog lookup', () => {
     const previousFixedRelease = findRelease(catalog, 'vbr', '13.0.2.29')!
 
     expect(target.id).toBe(currentTargetId)
-    expect(releaseMaterialSourceIds(catalog, 'vbr', target)).toContain('release-material-vbr-13-1-release-notes')
+    expect(releaseMaterialSourceIds(catalog, 'vbr', target)).toContain('release-material-vbr-13-2-release-notes')
     expect(documentedFixSourceIds(catalog, previousFixedRelease)).toContain('kb4852')
   })
 
   it('shows VBR 13.1 improvements when upgrading from 13.0.2', () => {
     const release = findRelease(catalog, 'vbr', '13.0.2.29')!
-    const target = upgradeTargetRelease(catalog, 'vbr', findUpgradePath(catalog, release))!
+    const target = findRelease(catalog, 'vbr', '13.1.2.57')!
 
     expect(releaseMaterialSourceIds(catalog, 'vbr', target)).toContain('release-material-vbr-13-1-whats-new')
     expect(upgradeHighlightsForRelease(catalog, release, target)).toEqual(expect.arrayContaining([

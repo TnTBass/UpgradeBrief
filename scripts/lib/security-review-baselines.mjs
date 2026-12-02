@@ -35,8 +35,9 @@ function reviewedManagementPackProductHeaderChange(articleId, beforeFingerprint,
     && fingerprintSecurityArticleContent(after) === 'sha256:9eecbbcb0d1d4bad70487da3dacba8803df432bc7c1d92cfa067b7804693c5b5'
 }
 
-// Issue #49 reviewed these forward inventory revisions. The second hashes for
-// KB3103, KB3108, and KB3109 include the live 13.2 Product header addition.
+// The first hash on each row is the previous accepted text. The remaining
+// hashes are the December 1 incident revision and, where present, the same
+// revision with the live 13.2 Product header addition.
 const reviewedInventoryRevisions = {
   kb3103: [
     'sha256:4e75b025a224ca292fa1e6194e6c50216fb2ddef41453689dc1f8927eded1d0c',

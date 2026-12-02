@@ -124,6 +124,8 @@ assert.match(revised[1].conditions.join(' '), /A fix will not be provided for ve
 assert.throws(() => parseKb4951(revisedArticle.replace('no security patch', 'a security patch')), /unsupported fixed-build relationship/)
 assert.throws(() => parseKb4951(revisedArticle.replace('Veeam ONE 13.1 P1 (build 13.1.0.7940)', 'Veeam ONE 13.1 P1 (build 13.0.2.8000)')), /unsupported fixed-build relationship/)
 
+assert.throws(() => parseKb4951(revisedArticle.replace(branchNote, branchNote.replace(' Older versions (e.g., 12.x) are not affected.', ''))), /missing older-version applicability/)
+
 const prefix = 'Inventory KB ID: 4858 Product: Veeam ONE Published: 2026-01-01 Last Modified: 2026-01-01 Purpose Security Fixes and Improvements '
 const before = prefix + '13.1.0.7930 CVE-2026-10000 vulnerability was fixed.'
 const after = prefix + '13.1.0.7940 CVE-2026-107671 vulnerability was fixed. libxml2 upgraded to version 2.14.6 ' + before.slice(prefix.length)

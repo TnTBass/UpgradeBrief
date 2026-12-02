@@ -1126,7 +1126,7 @@
           ],
           "remediation": "Upgrade Veeam Backup & Replication to 12.3.2.4934 or a later release containing the fix.",
           "conditions": [
-            "Applies to Veeam Agent for Linux as distributed with Veeam Backup & Replication. Standalone agent builds use the separate version ranges in KB4948.",
+            "This VBR finding covers Veeam Agent for Linux distributed with VBR 12.x. For Veeam Agent for Linux 13.x, KB4948 lists 13.1.1.4 and earlier version 13 builds as affected and 13.1.2.11 as the first fixed agent build.",
             "Veeam cautions that unsupported versions were not tested and should be considered vulnerable."
           ]
         },
@@ -1142,7 +1142,7 @@
           ],
           "remediation": "Upgrade Veeam Backup & Replication to 12.3.2.4934 or a later release containing the fix.",
           "conditions": [
-            "Applies to Veeam Agent for Mac as distributed with Veeam Backup & Replication. Standalone agent builds use the separate version ranges in KB4948.",
+            "This VBR finding covers Veeam Agent for Mac distributed with VBR 12.x. For Veeam Agent for Mac 13.x, KB4948 lists 13.1.1.3 and earlier version 13 builds as affected and 13.1.2.3 as the first fixed agent build.",
             "Veeam cautions that unsupported versions were not tested and should be considered vulnerable."
           ]
         }
