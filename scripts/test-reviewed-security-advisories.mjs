@@ -215,15 +215,13 @@ const kernelClassification = classifySecurityFeedArticles({
 assert.equal(kernelClassification.classification, 'dedicated')
 assert.deepEqual(kernelClassification.productIds, ['vbr', 'vro'])
 assert.equal(kernelClassification.multiProduct, true)
-const kernelText = reviewBaselines.articles.kb4966.normalizedText
-assert.equal(reviewBaselines.articles.kb4966.reviewedFingerprint, REVIEWED_SECURITY_OBSERVATION_POLICY.kb4966.contentFingerprint)
-assert.equal(fingerprintReviewedSecurityMainArticle(kernelText), reviewBaselines.articles.kb4966.contentFingerprint)
-const kernelOptions = { equivalentFingerprint: reviewBaselines.articles.kb4966.contentFingerprint }
-const kernelObservation = observeReviewedSecurityArticle('kb4966', kernelText, kernelOptions)
-assert.throws(() => observeReviewedSecurityArticle('kb4966', kernelText.replaceAll('12.3.2.4934', '12.3.2.9999'), kernelOptions), ReviewedSecurityObservationError, 'Changed patch prerequisites require review even when CVEs are unchanged')
-assert.throws(() => observeReviewedSecurityArticle('kb4966', kernelText + ' The private fix is no longer available.', kernelOptions), ReviewedSecurityObservationError)
-assert.throws(() => observeReviewedSecurityArticle('kb4966', kernelText + ' CVE-2099-12345', kernelOptions), ReviewedSecurityObservationError)
-assert.throws(() => observeReviewedSecurityArticle('kb4966', kernelText.replaceAll('CVE-2026-98432', ''), kernelOptions), ReviewedSecurityObservationError)
+const kernelText = (await readFile(new URL('./fixtures/catalog-repair/2026-12-04-kb4966.txt', import.meta.url), 'utf8')).trimEnd()
+assert.equal(fingerprintReviewedSecurityMainArticle(kernelText), REVIEWED_SECURITY_OBSERVATION_POLICY.kb4966.contentFingerprint)
+const kernelObservation = observeReviewedSecurityArticle('kb4966', kernelText)
+assert.throws(() => observeReviewedSecurityArticle('kb4966', kernelText.replaceAll('12.3.2.4934', '12.3.2.9999')), ReviewedSecurityObservationError, 'Changed patch prerequisites require review even when CVEs are unchanged')
+assert.throws(() => observeReviewedSecurityArticle('kb4966', kernelText + ' The private fix is no longer available.'), ReviewedSecurityObservationError)
+assert.throws(() => observeReviewedSecurityArticle('kb4966', kernelText + ' CVE-2099-12345'), ReviewedSecurityObservationError)
+assert.throws(() => observeReviewedSecurityArticle('kb4966', kernelText.replaceAll('CVE-2026-98432', '')), ReviewedSecurityObservationError)
 assert.deepEqual(kernelObservation.observedCvesByProduct, { vbr: ['CVE-2026-98432'], vro: ['CVE-2026-98432'] })
 assert.throws(() => observeReviewedSecurityArticle('kb4966', 'CVE-2026-98432 CVE-2099-12345'), ReviewedSecurityObservationError)
 assert.throws(() => observeReviewedSecurityArticle('kb4966', ''), ReviewedSecurityObservationError)
@@ -233,7 +231,11 @@ const kernelCoverage = inspectSecurityFeedCoverage({
   catalog: merged.catalog, parsedCoverage: REVIEWED_SECURITY_PARSED_COVERAGE,
 })
 assert.equal(kernelCoverage.report.ok, true, JSON.stringify(kernelCoverage.report))
-assert.deepEqual(merged.catalog.securityFindings.filter(finding => finding.cves.includes('CVE-2026-98432')).map(finding => finding.productId), ['vbr', 'vro'])
+const kernelFindings = merged.catalog.securityFindings.filter(finding => finding.cves.includes('CVE-2026-98432'))
+assert.deepEqual(kernelFindings.map(finding => [finding.productId, finding.affectedVersionPrefixes, finding.fixedReleaseId]), [
+  ['vbr', ['12.3.', '13.0.3.', '13.1.'], 'vbr-build-13-2-0-193'],
+  ['vro', ['13.1.'], undefined],
+])
 
 const nginxArticle = {
   id: 'kb4976', type: 'security', url: '/kb4976', seoTitle: 'NGINX2ROOT Impact Statement',

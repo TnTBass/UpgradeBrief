@@ -166,13 +166,23 @@ try {
   await rm(directory, { recursive: true, force: true })
 }
 
-// Every committed baseline must still match the catalogue and reviewed policy.
+// Every committed baseline must match the accepted catalogue. Exercise the
+// staged KB4966 policy transition against the captured next observation.
 const persisted = JSON.parse(await readFile(new URL('./data/security-review-baselines.json', import.meta.url), 'utf8'))
 const catalog = JSON.parse(await readFile(new URL('../src/data/catalog.snapshot.json', import.meta.url), 'utf8'))
 const ids = new Set(Object.keys(persisted.articles))
+const observedStates = catalog.securityFeedPageStates.filter(s => ids.has(s.articleId))
+const observedTexts = Object.fromEntries(Object.entries(persisted.articles).map(([id, value]) => [id, value.normalizedText]))
+const stagedKb4966 = persisted.articles.kb4966.reviewedFingerprint !== REVIEWED_SECURITY_OBSERVATION_POLICY.kb4966.contentFingerprint
+if (stagedKb4966) {
+  const text = (await readFile(new URL('./fixtures/catalog-repair/2026-12-04-kb4966.txt', import.meta.url), 'utf8')).trimEnd()
+  const index = observedStates.findIndex(s => s.articleId === 'kb4966')
+  observedStates[index] = { ...observedStates[index], contentFingerprint: fingerprintSecurityArticleContent(text) }
+  observedTexts.kb4966 = text
+}
 reconcileSecurityReviewBaselines({ baselines: persisted, previousStates: catalog.securityFeedPageStates,
-  states: catalog.securityFeedPageStates.filter(s => ids.has(s.articleId)),
-  texts: Object.fromEntries(Object.entries(persisted.articles).map(([id, value]) => [id, value.normalizedText])), policies: REVIEWED_SECURITY_OBSERVATION_POLICY })
+  states: observedStates, texts: observedTexts, policies: REVIEWED_SECURITY_OBSERVATION_POLICY,
+  allowReviewedPolicyTransition: stagedKb4966 && catalog.schemaVersion === 2 })
 
 // Replay both pinned issue #45 pages through the live refresh continuity and coverage gates.
 const vspcHeaderEvidence = JSON.parse(await readFile(new URL('./fixtures/catalog-repair/2026-11-28-vspc-product-header.json', import.meta.url), 'utf8'))
