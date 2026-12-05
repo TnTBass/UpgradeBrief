@@ -35,22 +35,26 @@ describe('catalog lookup', () => {
     expect(findUpgradePath(catalog, findRelease(catalog, 'vspc', version)!)).toBeUndefined()
   })
 
-  it('keeps KB4966 visible on current VBR builds until component patches are verified', () => {
-    for (const version of ['12.3.0.310', '12.3.2.4934', '13.1.0.411', '13.1.2.57']) {
+  it('shows KB4966 on affected VBR builds and links the documented 13.2 fix', () => {
+    for (const version of ['12.3.0.310', '12.3.2.4934', '13.0.3.63', '13.1.0.411', '13.1.2.57']) {
       const release = findRelease(catalog, 'vbr', version)!
       expect(release).toBeDefined()
       const finding = findingsForRelease(catalog, release).find(item => item.cves.includes('CVE-2026-98432'))!
       expect(finding).toBeDefined()
       expect(classifyUrgency(finding)).toBe('critical')
-      expect(finding.fixedReleaseId).toBeUndefined()
+      expect(finding.fixedReleaseId).toBe('vbr-build-13-2-0-193')
+      if (version === '13.0.3.63') expect(finding.remediation).toContain('VBR 13.0.3 is affected and Veeam will not provide a security patch')
       expect(finding.remediation).toContain('Veeam Updater')
       expect(finding.remediation).toContain('private fix')
       expect(finding.remediation).toContain('For VBR 12.3, install 12.3.2.4934 and the KB4966 private fix')
       expect(finding.remediation).toContain('Veeam Agent for Linux 13.1 or 6.3')
       expect(finding.remediation).toContain('Additional Downloads')
       expect(finding.remediation).not.toContain('pending')
-      expect(finding.conditions.join(' ')).toContain('separate verification')
+      expect(finding.conditions.join(' ')).toContain('verify appliance kernels and Windows private fixes separately')
     }
+    const fixed = findRelease(catalog, 'vbr', '13.2.0.193')!
+    expect(fixed.id).toBe('vbr-build-13-2-0-193')
+    expect(findingsForRelease(catalog, fixed).some(finding => finding.cves.includes('CVE-2026-98432'))).toBe(false)
     const findings = catalog.securityFindings.filter(item => item.cves.includes('CVE-2026-98432'))
     expect(findings.map(finding => finding.productId).sort()).toEqual(['vbr', 'vro'])
     const orchestrator = findRelease(catalog, 'vro', '13.1.2.25')!
