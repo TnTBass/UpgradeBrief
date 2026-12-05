@@ -80,12 +80,15 @@ export function buildRepairCandidate({ bundle, proposal, reviewedData, baselines
         continue
       }
       const component = semantic.model
-      if (component?.vbrReleaseGuidance && (route?.classification !== 'dedicated' || route.multiProduct !== true ||
-        page.hasOutOfScopeProduct !== true || !Array.isArray(route.productIds) || !Array.isArray(page.productIds) ||
-        canonicalJson([...route.productIds].sort()) !== canonicalJson(component.productIds) ||
-        canonicalJson([...page.productIds].sort()) !== canonicalJson(component.productIds))) {
-        blocked.push({ code: 'COMPONENT_SCOPE_MISMATCH', articleId: article.articleId })
-        continue
+      if (component?.vbrReleaseGuidance) {
+        const productScope = canonicalJson([...component.productIds].sort())
+        if (route?.classification !== 'dedicated' || route.multiProduct !== true ||
+          page.hasOutOfScopeProduct !== true || !Array.isArray(route.productIds) || !Array.isArray(page.productIds) ||
+          canonicalJson([...route.productIds].sort()) !== productScope ||
+          canonicalJson([...page.productIds].sort()) !== productScope) {
+          blocked.push({ code: 'COMPONENT_SCOPE_MISMATCH', articleId: article.articleId })
+          continue
+        }
       }
       if (!hasComponentReleaseEvidence(component, catalog)) {
         blocked.push({ code: 'MISSING_COMPONENT_RELEASE_EVIDENCE', articleId: article.articleId })

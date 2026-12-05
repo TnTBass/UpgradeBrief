@@ -141,7 +141,7 @@ assert.deepEqual(decemberChange.reviewedData.advisories.filter(a => a !== decemb
 
 for (const [from, to] of [
   ['13.0.3', '13.0.30'],
-  ['13.2', '13.2.0.999'],
+  ['Veeam Backup & Replication 13.2,', 'Veeam Backup & Replication 13.2.0.999,'],
   ['Veeam Agent for Linux 13.2', 'Veeam Agent for Linux 13.1'],
   ['and Veeam Agent for Linux 13.2.', 'and Veeam Recovery Orchestrator 13.2.'],
   ['are not affected by', 'are still affected by'],
