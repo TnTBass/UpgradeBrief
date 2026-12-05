@@ -15,6 +15,31 @@ const WORKER_ROW = 'Workers deployed by Veeam Plug-Ins for hypervisors Yes, unti
 const WORKER_ROW_CLARIFIED = 'Workers deployed by Veeam Plug-Ins for hypervisors Yes, until the worker is next launched Workers automatically update on launch. '
 const WORKER_DESCRIPTION = 'Workers Deployed by Veeam Plug-Ins for Hypervisors For Veeam Plug-Ins for hypervisors included with Veeam Backup & Replication 13.1, workers receive the updated kernel the next time they are launched.'
 const WORKER_DESCRIPTION_CLARIFIED = 'Workers Deployed by Veeam Plug-Ins for Hypervisors Workers deployed by Veeam Plug-Ins for hypervisors receive the updated kernel the next time they are launched.'
+const PLATFORM_RELEASE = 'Veeam Data Platform 13.2, released on December 1, 2026,'
+const KB4966_UPDATE = 'Update 2026-12-04: ' + PLATFORM_RELEASE + ' includes the fix for CVE-2026-98432.'
+const KB4966_RELEASE_GUIDANCE = PLATFORM_RELEASE + ' includes Veeam Backup & Replication 13.2, Veeam Software Appliance 13.2, Veeam Infrastructure Appliance 13.2, and Veeam Agent for Linux 13.2. These releases include the fixes described in this article and are not affected by CVE-2026-98432. While CVE-2026-98432 also impacts Veeam Backup & Replication 13.0.3, no security patch will be made available for 13.0.3.'
+
+// KB4966 names the product versions. KB2680 and KB4738 identify the VBR build.
+export const KB4966_VBR_RELEASE_GUIDANCE = Object.freeze({
+  unpatchedVersion: '13.0.3',
+  fixedVersion: '13.2',
+  fixedBuild: '13.2.0.193',
+  fixedReleaseId: 'vbr-build-13-2-0-193',
+})
+
+export function hasComponentReleaseEvidence(model, catalog) {
+  if (!model?.vbrReleaseGuidance) return true
+  const { fixedVersion, fixedBuild, fixedReleaseId } = model.vbrReleaseGuidance
+  return catalog.releases?.some(release => release.id === fixedReleaseId && release.productId === 'vbr'
+    && [fixedVersion, fixedBuild].every(alias => release.aliases?.includes(alias))
+    && ['kb2680', 'kb4738'].every(sourceId => release.sourceIds?.includes(sourceId))) === true
+}
+
+function versionPrefixes(productId, model) {
+  if (productId === 'vro') return ['13.1.']
+  const unpatchedVersion = model.vbrReleaseGuidance?.unpatchedVersion
+  return ['12.3.', ...(unpatchedVersion ? [unpatchedVersion + '.'] : []), '13.1.']
+}
 
 function once(text, expression) {
   const matches = [...text.matchAll(new RegExp(expression.source, expression.flags.replace('g', '') + 'g'))]
@@ -39,6 +64,13 @@ export function inspectComponentEnvelope(articleId, input) {
   const kernel = once(text, /\(kernel ([\w.+-]+) \)/)
   if (!kernel) return null
   const quotes = [score[0], kernel[0], ...redeployment.quotes]
+  let vbrReleaseGuidance
+  if (articleId === 'kb4966' && cve === 'CVE-2026-98432'
+    && text.includes(KB4966_UPDATE + ' Summary ') && text.includes(' ' + KB4966_RELEASE_GUIDANCE + ' Veeam components')) {
+    quotes.push(KB4966_UPDATE, KB4966_RELEASE_GUIDANCE)
+    text = text.replace(KB4966_UPDATE + ' ', '').replace(KB4966_RELEASE_GUIDANCE + ' ', '')
+    vbrReleaseGuidance = { ...KB4966_VBR_RELEASE_GUIDANCE }
+  }
   const workerUpdates = text.includes(WORKER_ROW_CLARIFIED) ? 'automatic-on-launch' : 'legacy-summary'
   const workerRow = workerUpdates === 'automatic-on-launch' ? WORKER_ROW_CLARIFIED : WORKER_ROW
   const workerDescription = workerUpdates === 'automatic-on-launch' ? WORKER_DESCRIPTION_CLARIFIED : WORKER_DESCRIPTION
@@ -101,8 +133,10 @@ export function inspectComponentEnvelope(articleId, input) {
     .replace(score[0], '(CVSS [score])').replace(kernel[0], '(kernel [version])')
   const model = { schemaVersion: 1, kind: 'linux-kernel-helper-appliances', cve, cvssScore: +score[1], kernel: kernel[1],
     productIds: orchestrator ? ['vbr', 'vro'] : ['vbr'], privateFixes, recoveryMedia, workerUpdates, orchestrator,
-    ...(redeployment.model ? { redeployment: redeployment.model } : {}) }
+    ...(redeployment.model ? { redeployment: redeployment.model } : {}),
+    ...(vbrReleaseGuidance ? { vbrReleaseGuidance } : {}) }
   if (model.redeployment && (model.redeployment.applianceVersion !== privateFixes[0].prerequisiteBuild || !orchestrator || recoveryMedia !== 'additional-downloads')) return null
+  if (vbrReleaseGuidance && !model.redeployment) return null
   return { model, quotes: quotes.filter(quote => sourceText.includes(quote)), envelopeHash: hash(text) }
 }
 
@@ -114,6 +148,11 @@ export function parseComponentAdvisory(articleId, text) {
 export function supportedComponentTransition(before, after) {
   if (!after) return false
   if (!before) return true
+  if (before.vbrReleaseGuidance && !same(before.vbrReleaseGuidance, after.vbrReleaseGuidance)) return false
+  if (after.vbrReleaseGuidance && !before.vbrReleaseGuidance) {
+    const { vbrReleaseGuidance, ...priorGuidance } = after
+    return same(before, priorGuidance)
+  }
   if (before.cve !== after.cve || before.cvssScore !== after.cvssScore || before.kernel !== after.kernel
     || (before.workerUpdates === 'automatic-on-launch' && after.workerUpdates !== 'automatic-on-launch')
     || (before.redeployment && !same(before.redeployment, after.redeployment))
@@ -137,16 +176,26 @@ export function componentAdvisories(articleId, model, existing = []) {
   const redeployment = model.redeployment ? ' For Azure helper appliances, the vendor-documented database procedure is an alternative to removing and re-adding appliances. For Cloud Connect deployments where the private fix was installed on VBR 13.1.2.57, also upgrade or redeploy provider and tenant network extension appliances as directed in ' + articleId.toUpperCase() + '. Deployments updated using the repacked ISO with the integrated fix require no further network-extension action.' : ''
   return model.productIds.map(productId => {
     const old = existing.find(record => record.productId === productId)
+    const releaseGuidance = productId === 'vbr' ? model.vbrReleaseGuidance : undefined
     const remediation = productId === 'vbr'
       ? 'For Software/Infrastructure Appliance 13.1, install the kernel update through Veeam Updater. For Windows VBR 13.1, install ' + private13.prerequisiteBuild + ' and the ' + articleId.toUpperCase() + ' private fix, or use the repacked installation ISO for a new installation. ' +
         (private12.status === 'pending' ? 'The VBR 12.3 private fix is pending.' : 'For VBR 12.3, install ' + private12.prerequisiteBuild + ' and the ' + articleId.toUpperCase() + ' private fix.') + ' Redeploy persistent helper appliances. ' + (model.workerUpdates === 'automatic-on-launch' ? 'Hypervisor workers automatically update when next launched. ' : '') + media
       : 'On existing Veeam Recovery Orchestrator ' + model.orchestrator.version + ' servers, install the VBR 13.1.2 private fix for the embedded VBR ' + model.orchestrator.embeddedBuild + ' component, as directed in ' + articleId.toUpperCase() + '. New installations use the repacked Veeam Data Platform Premium 13.1 ISO. Redeploy persistent helper appliances as directed in the advisory.'
     return {
       ...(old ?? { articleId, productId, source: { id: articleId, title: 'Veeam ' + articleId.toUpperCase() + ': ' + model.cve + ' Impact Statement', url: 'https://www.veeam.com/' + articleId },
-        affectedVersionPrefixes: productId === 'vbr' ? ['12.3.', '13.1.'] : ['13.1.'],
+        affectedVersionPrefixes: versionPrefixes(productId, model),
         conditions: ['Applies to the Linux helper appliances documented in the advisory. The product build alone does not establish remediation; component patches require separate verification.'],
         records: [{ cve: model.cve, title: SOURCE_TITLE, cvssScore: model.cvssScore }] }),
-      remediation: remediation + (productId === 'vbr' ? redeployment : ''),
+      ...(releaseGuidance ? {
+        affectedVersionPrefixes: versionPrefixes(productId, model),
+        fixedReleaseId: releaseGuidance.fixedReleaseId,
+        conditions: old?.conditions?.map(condition => condition === 'The VBR build number alone cannot establish remediation. Appliance kernels and Windows private fixes require separate verification.'
+          ? 'For older affected releases, verify appliance kernels and Windows private fixes separately from the VBR build.'
+          : condition) ?? ['Applies to the Linux helper appliances documented in the advisory. Verify component patch levels on older affected releases.'],
+      } : {}),
+      remediation: (releaseGuidance
+        ? 'VBR ' + releaseGuidance.unpatchedVersion + ' is affected and Veeam will not provide a security patch for it. Upgrade to VBR ' + releaseGuidance.fixedVersion + ' (build ' + releaseGuidance.fixedBuild + '). Veeam Data Platform 13.2 also includes the fixes for Veeam Software Appliance, Veeam Infrastructure Appliance, and Veeam Agent for Linux 13.2. '
+        : '') + remediation + (productId === 'vbr' ? redeployment : ''),
     }
   })
 }
@@ -157,11 +206,19 @@ export function inspectComponentChange(article, reviewedData) {
   if (!after || (article.before !== null && !before) || !supportedComponentTransition(before?.model, after.model)) return null
   const existing = reviewedData.advisories.filter(item => item.articleId === article.articleId)
   if (article.before === null && (existing.length || reviewedData.observationSpecs[article.articleId])) return null
-  if (existing.some(item => !before?.model.productIds.includes(item.productId) || item.fixedReleaseId ||
-    !same(item.affectedVersionPrefixes, item.productId === 'vbr' ? ['12.3.', '13.1.'] : ['13.1.']) ||
+  if (after.model.vbrReleaseGuidance) {
+    const spec = reviewedData.observationSpecs[article.articleId]
+    if (!before || existing.length !== before.model.productIds.length || spec?.classification !== 'dedicated' || spec.multiProduct !== true
+      || spec.contentFingerprint !== hash(article.before) || !same(spec.componentAdvisory, before.model)
+      || !same(spec.productCves, Object.fromEntries(before.model.productIds.map(id => [id, [before.model.cve]])))) return null
+  }
+  if (existing.some(item => !before?.model.productIds.includes(item.productId) ||
+    item.fixedReleaseId !== (item.productId === 'vbr' ? before.model.vbrReleaseGuidance?.fixedReleaseId : undefined) ||
+    !same(item.affectedVersionPrefixes, versionPrefixes(item.productId, before.model)) ||
     item.records.length !== 1 || item.records[0].cve !== after.model.cve || item.records[0].cvssScore !== after.model.cvssScore)) return null
   return { kind: 'component', model: after.model, quotes: after.quotes, records: [],
-    checks: ['recognized-component-advisory-envelope', 'explicit-component-product-mapping', 'private-fix-prerequisites-not-fixed-builds', 'no-removed-products-or-patch-regressions'],
+    checks: ['recognized-component-advisory-envelope', 'explicit-component-product-mapping', 'private-fix-prerequisites-not-fixed-builds', 'no-removed-products-or-patch-regressions',
+      ...(after.model.vbrReleaseGuidance ? ['explicit-unpatched-vbr-version-and-platform-fix'] : [])],
     summary: after.model.productIds.join(', ') + ': component patch instructions for ' + after.model.cve + '; private fix availability and recovery media independently verified.' }
 }
 
@@ -170,7 +227,14 @@ export function applyComponentChange(article, reviewedData) {
   if (!change) return null
   const next = structuredClone(reviewedData)
   const existing = next.advisories.filter(item => item.articleId === article.articleId)
-  next.advisories = [...next.advisories.filter(item => item.articleId !== article.articleId), ...componentAdvisories(article.articleId, change.model, existing)]
+  const updates = new Map(componentAdvisories(article.articleId, change.model, existing).map(item => [item.productId, item]))
+  next.advisories = next.advisories.map(item => {
+    if (item.articleId !== article.articleId || !updates.has(item.productId)) return item
+    const updated = updates.get(item.productId)
+    updates.delete(item.productId)
+    return updated
+  })
+  next.advisories.push(...updates.values())
   next.observationSpecs[article.articleId] = { classification: 'dedicated', productCves: Object.fromEntries(change.model.productIds.map(id => [id, [change.model.cve]])),
     multiProduct: true, contentFingerprint: hash(article.after), componentAdvisory: change.model }
   return { reviewedData: next, ...change }

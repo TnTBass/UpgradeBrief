@@ -1,7 +1,7 @@
 import { canonicalJson, classifyCatalogFailure, repairHash, validateRepairEvidence, validateRepairProposal } from './catalog-repair-evidence.mjs'
 import { requireCondition, validateReviewedSecurityData } from './reviewed-security-data.mjs'
 import { createSecurityReviewBaseline, normalizeSecurityReviewText } from './security-review-baselines.mjs'
-import { applyComponentChange } from './component-advisory.mjs'
+import { applyComponentChange, hasComponentReleaseEvidence } from './component-advisory.mjs'
 import { applySemanticChange } from './catalog-repair-semantics.mjs'
 
 export const REPAIR_OUTPUT_PATHS = Object.freeze([
@@ -77,6 +77,18 @@ export function buildRepairCandidate({ bundle, proposal, reviewedData, baselines
       const semantic = applySemanticChange({ article, reviewedData: nextData, extraction: extractions[article.articleId] })
       if (!semantic || semantic.kind !== proposed.kind) {
         blocked.push({ code: 'SEMANTIC_ADAPTER_REQUIRED', articleId: article.articleId, kind: proposed.kind })
+        continue
+      }
+      const component = semantic.model
+      if (component?.vbrReleaseGuidance && (route?.classification !== 'dedicated' || route.multiProduct !== true ||
+        page.hasOutOfScopeProduct !== true || !Array.isArray(route.productIds) || !Array.isArray(page.productIds) ||
+        canonicalJson([...route.productIds].sort()) !== canonicalJson(component.productIds) ||
+        canonicalJson([...page.productIds].sort()) !== canonicalJson(component.productIds))) {
+        blocked.push({ code: 'COMPONENT_SCOPE_MISMATCH', articleId: article.articleId })
+        continue
+      }
+      if (!hasComponentReleaseEvidence(component, catalog)) {
+        blocked.push({ code: 'MISSING_COMPONENT_RELEASE_EVIDENCE', articleId: article.articleId })
         continue
       }
       nextData = semantic.reviewedData

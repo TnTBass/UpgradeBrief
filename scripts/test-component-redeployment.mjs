@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
-import { applyComponentChange, parseComponentAdvisory } from './lib/component-advisory.mjs'
+import { applyComponentChange, parseComponentAdvisory, reviewedComponentScope } from './lib/component-advisory.mjs'
 import { validateReviewedSecurityData } from './lib/reviewed-security-data.mjs'
-import { createSecurityReviewBaseline } from './lib/security-review-baselines.mjs'
+import { createSecurityReviewBaseline, reconcileSecurityReviewBaselines } from './lib/security-review-baselines.mjs'
 import { createRepairEvidence } from './lib/catalog-repair-evidence.mjs'
 import { buildRepairCandidate } from './lib/catalog-repair-candidate.mjs'
 import { makeAiRequest } from './lib/catalog-repair-ai.mjs'
@@ -87,3 +87,82 @@ assert.equal(calls,beforeCalls,'Oversized review is rejected before spending bud
 assert.equal(buildRepairCandidate({bundle,proposal:{...proposal,articles:[{...proposal.articles[0],kind:'classification',unresolved:['Unknown semantic change']}]},
   reviewedData:beforeData,baselines,catalog,currentCommit:bundle.baseCommit,extractions:{[article.articleId]:complete}}).status,'blocked','AI section reviews cannot authorize publication')
 console.log('November 19 evidence replay, guarded redeployment guidance and bounded complete AI review checks passed.')
+
+const december = (await readFile(new URL('./fixtures/catalog-repair/2026-12-04-kb4966.txt', import.meta.url), 'utf8')).trimEnd()
+const decemberArticle = { ...article, before: article.after, after: december,
+  acceptedPageState: { ...article.acceptedPageState, contentFingerprint: article.afterHash } }
+const novemberData = repair.reviewedData
+const decemberSpec = currentData.observationSpecs.kb4966
+const decemberChange = applyComponentChange(decemberArticle, novemberData)
+assert.ok(decemberChange)
+assert.deepEqual(decemberChange.reviewedData.observationSpecs.kb4966, decemberSpec)
+assert.deepEqual(reviewedComponentScope({ articleId: 'kb4966', text: december, previousText: article.after, policy: decemberSpec }),
+  { productIds: ['vbr', 'vro'], hasOutOfScopeProduct: true })
+const novemberBaseline = { schemaVersion: 1, articles: { kb4966: createSecurityReviewBaseline('kb4966', article.after, article.afterHash) } }
+const observedPage = { ...decemberArticle.acceptedPageState, contentFingerprint: decemberSpec.contentFingerprint }
+const continuity = reconcileSecurityReviewBaselines({
+  baselines: novemberBaseline, previousStates: [decemberArticle.acceptedPageState], states: [observedPage],
+  texts: { kb4966: december }, policies: { kb4966: decemberSpec }, allowReviewedPolicyTransition: true,
+})
+assert.deepEqual(continuity.continuityStates, [observedPage])
+assert.equal(continuity.next.articles.kb4966.reviewedFingerprint, decemberSpec.contentFingerprint)
+
+const releaseCatalog = await read('../src/data/catalog.snapshot.json')
+const replayCatalog = {
+  ...releaseCatalog,
+  securityFeedRoutes: [decemberArticle.acceptedRoute],
+  securityFeedPageStates: [decemberArticle.acceptedPageState],
+}
+function replayDecember(change = decemberArticle, snapshot = replayCatalog) {
+  const report = { schemaVersion: 1, ok: false, error: {
+    message: 'Reviewed article changed', report: { findings: [{ code: 'REVIEWED_ARTICLE_CONTENT_CHANGED', articleId: 'kb4966' }] },
+  }, changes: [change] }
+  const bundle = createRepairEvidence({ report, policy: novemberData, baseCommit: incident.bundle.baseCommit,
+    runId: incident.bundle.runId, capturedAt: '2026-12-05T17:56:00Z' })
+  const proposal = { schemaVersion: 1, evidenceId: bundle.evidenceId, baseCommit: bundle.baseCommit, articles: [{
+    articleId: 'kb4966', kind: 'component', rationale: 'Reviewed VBR release guidance', unresolved: [],
+    evidence: [{ sectionId: 'article', start: 0, end: change.after.length, quote: change.after }],
+  }] }
+  return buildRepairCandidate({ bundle, proposal, reviewedData: novemberData, baselines: novemberBaseline, catalog: snapshot,
+    currentCommit: bundle.baseCommit })
+}
+const decemberCandidate = replayDecember()
+assert.equal(decemberCandidate.status, 'candidate-ready', JSON.stringify(decemberCandidate.blocked))
+assert.equal(decemberCandidate.eligibleForPublication, false)
+assert.deepEqual(Object.keys(decemberCandidate.files), ['scripts/data/reviewed-security-advisories.json'])
+const decemberVbr = decemberChange.reviewedData.advisories.find(a => a.articleId === 'kb4966' && a.productId === 'vbr')
+assert.deepEqual(decemberVbr.affectedVersionPrefixes, ['12.3.', '13.0.3.', '13.1.'])
+assert.equal(decemberVbr.fixedReleaseId, 'vbr-build-13-2-0-193')
+assert.match(decemberVbr.remediation, /13\.0\.3 is affected and Veeam will not provide a security patch/)
+assert.match(decemberVbr.remediation, /Veeam Software Appliance, Veeam Infrastructure Appliance, and Veeam Agent for Linux 13\.2/)
+assert.ok(decemberVbr.remediation.endsWith(newVbr.remediation))
+assert.deepEqual(decemberChange.reviewedData.advisories.filter(a => a !== decemberVbr),
+  novemberData.advisories.filter(a => a !== newVbr))
+
+for (const [from, to] of [
+  ['13.0.3', '13.0.30'],
+  ['13.2', '13.2.0.999'],
+  ['Veeam Agent for Linux 13.2', 'Veeam Agent for Linux 13.1'],
+  ['and Veeam Agent for Linux 13.2.', 'and Veeam Recovery Orchestrator 13.2.'],
+  ['are not affected by', 'are still affected by'],
+  ['no security patch will be made available', 'a security patch will be made available'],
+  ['Install the private fix Veeam Recovery Media', 'Private fix no longer available Veeam Recovery Media'],
+]) {
+  const after = december.replaceAll(from, to)
+  assert.notEqual(after, december, from)
+  const rejected = replayDecember({ ...decemberArticle, after })
+  assert.deepEqual(rejected.blocked.map(item => item.code), ['SEMANTIC_ADAPTER_REQUIRED'], from)
+  assert.deepEqual(rejected.files, {}, from)
+}
+const acceptedRoute = { ...decemberArticle.acceptedRoute, productIds: ['vbr'] }
+assert.deepEqual(replayDecember({ ...decemberArticle, acceptedRoute }, {
+  ...replayCatalog, securityFeedRoutes: [acceptedRoute],
+}).blocked.map(item => item.code), ['COMPONENT_SCOPE_MISMATCH'])
+const missingBuildEvidence = structuredClone(replayCatalog)
+missingBuildEvidence.releases.find(r => r.id === decemberVbr.fixedReleaseId).sourceIds = ['kb2680']
+assert.deepEqual(replayDecember(decemberArticle, missingBuildEvidence).blocked.map(item => item.code), ['MISSING_COMPONENT_RELEASE_EVIDENCE'])
+const badDecemberPolicy = structuredClone(currentData)
+badDecemberPolicy.observationSpecs.kb4966.componentAdvisory.vbrReleaseGuidance.fixedBuild = '13.2.0.999'
+assert.throws(() => validateReviewedSecurityData(badDecemberPolicy), /component VBR release guidance/)
+assert.equal(applyComponentChange({ ...decemberArticle, before: december, after: article.after }, decemberChange.reviewedData), null)
+console.log('December 4 KB4966 evidence replay, VBR release binding, and rejection checks passed.')
