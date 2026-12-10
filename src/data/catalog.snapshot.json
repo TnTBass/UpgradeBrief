@@ -1,54 +1,54 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-09T17:59:26.867Z",
+  "generatedAt": "2026-12-10T19:47:05.441Z",
   "sources": [
     {
       "id": "kb2680",
       "title": "Veeam KB2680: Veeam Backup & Replication build numbers",
       "url": "https://www.veeam.com/kb2680",
-      "checkedAt": "2026-12-09T17:59:26.867Z"
+      "checkedAt": "2026-12-10T19:47:05.441Z"
     },
     {
       "id": "kb4357",
       "title": "Veeam KB4357: Veeam ONE build numbers",
       "url": "https://www.veeam.com/kb4357",
-      "checkedAt": "2026-12-09T17:59:26.867Z"
+      "checkedAt": "2026-12-10T19:47:05.441Z"
     },
     {
       "id": "kb4358",
       "title": "Veeam KB4358: Veeam Recovery Orchestrator build numbers",
       "url": "https://www.veeam.com/kb4358",
-      "checkedAt": "2026-12-09T17:59:26.867Z"
+      "checkedAt": "2026-12-10T19:47:05.441Z"
     },
     {
       "id": "kb4464",
       "title": "Veeam KB4464: Veeam Service Provider Console build numbers",
       "url": "https://www.veeam.com/kb4464",
-      "checkedAt": "2026-12-09T17:59:26.867Z"
+      "checkedAt": "2026-12-10T19:47:05.441Z"
     },
     {
       "id": "kb4581",
       "title": "Veeam KB4581: Veeam Backup Enterprise Manager Vulnerabilities",
       "url": "https://www.veeam.com/kb4581",
-      "checkedAt": "2026-12-09T17:59:26.867Z"
+      "checkedAt": "2026-12-10T19:47:05.441Z"
     },
     {
       "id": "kb4585",
       "title": "Veeam KB4585: Veeam Recovery Orchestrator Vulnerability (CVE-2024-29855)",
       "url": "https://www.veeam.com/kb4585",
-      "checkedAt": "2026-12-09T17:59:26.867Z"
+      "checkedAt": "2026-12-10T19:47:05.441Z"
     },
     {
       "id": "kb4541",
       "title": "Veeam KB4541: Veeam Recovery Orchestrator Vulnerabilities",
       "url": "https://www.veeam.com/kb4541",
-      "checkedAt": "2026-12-09T17:59:26.867Z"
+      "checkedAt": "2026-12-10T19:47:05.441Z"
     },
     {
       "id": "kb4679",
       "title": "Veeam KB4679: Veeam Service Provider Console Vulnerability (CVE-2024-42448 | CVE-2024-42449)",
       "url": "https://www.veeam.com/kb4679",
-      "checkedAt": "2026-12-09T17:59:26.867Z"
+      "checkedAt": "2026-12-10T19:47:05.441Z"
     },
     {
       "id": "kb2053",
@@ -66,7 +66,7 @@
       "id": "lifecycle",
       "title": "Veeam Product Lifecycle",
       "url": "https://www.veeam.com/product-lifecycle.html",
-      "checkedAt": "2026-12-09T17:59:26.867Z"
+      "checkedAt": "2026-12-10T19:47:05.441Z"
     },
     {
       "id": "em-upgrade",
@@ -260,85 +260,85 @@
       "id": "vspc-upgrade",
       "title": "Veeam Service Provider Console deployment upgrade guide",
       "url": "https://helpcenter.veeam.com/docs/vac/deployment/upgrade.html?ver=9.3",
-      "checkedAt": "2026-12-09T17:59:26.867Z"
+      "checkedAt": "2026-12-10T19:47:05.441Z"
     },
     {
       "id": "security-kb",
       "title": "Veeam Knowledge Base security advisories",
       "url": "https://www.veeam.com/knowledge-base.html?type=security",
-      "checkedAt": "2026-12-09T17:59:26.867Z"
+      "checkedAt": "2026-12-10T19:47:05.441Z"
     },
     {
       "id": "kb4771",
       "title": "Veeam KB4771: Vulnerabilities Resolved in Veeam Backup & Replication 12.3.2.4165 Patch",
       "url": "https://www.veeam.com/kb4771",
-      "checkedAt": "2026-12-09T17:59:26.867Z"
+      "checkedAt": "2026-12-10T19:47:05.441Z"
     },
     {
       "id": "kb4649",
       "title": "Veeam KB4649: Veeam Security Bulletin (September 2024)",
       "url": "https://www.veeam.com/kb4649",
-      "checkedAt": "2026-12-09T17:59:26.867Z"
+      "checkedAt": "2026-12-10T19:47:05.441Z"
     },
     {
       "id": "cisa-kev",
       "title": "CISA Known Exploited Vulnerabilities Catalog",
       "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
-      "checkedAt": "2026-12-09T17:59:26.867Z"
+      "checkedAt": "2026-12-10T19:47:05.441Z"
     },
     {
       "id": "kb4852",
       "title": "Veeam KB4852: Vulnerabilities Resolved in Veeam Backup & Replication 13.0.2",
       "url": "https://www.veeam.com/kb4852",
-      "checkedAt": "2026-12-09T17:59:26.867Z"
+      "checkedAt": "2026-12-10T19:47:05.441Z"
     },
     {
       "id": "kb4831",
       "title": "Veeam KB4831: Vulnerabilities Resolved in Veeam Backup & Replication 13.0.1.2067",
       "url": "https://www.veeam.com/kb4831",
-      "checkedAt": "2026-12-09T17:59:26.867Z"
+      "checkedAt": "2026-12-10T19:47:05.441Z"
     },
     {
       "id": "kb4830",
       "title": "Veeam KB4830: Vulnerabilities Resolved in Veeam Backup & Replication 12.3.2.4465",
       "url": "https://www.veeam.com/kb4830",
-      "checkedAt": "2026-12-09T17:59:26.867Z"
+      "checkedAt": "2026-12-10T19:47:05.441Z"
     },
     {
       "id": "kb4869",
       "title": "Veeam KB4869: Vulnerability Resolved in Veeam Backup & Replication 12.3.2.4854",
       "url": "https://www.veeam.com/kb4869",
-      "checkedAt": "2026-12-09T17:59:26.867Z"
+      "checkedAt": "2026-12-10T19:47:05.441Z"
     },
     {
       "id": "kb4792",
       "title": "Veeam KB4792: Vulnerabilities Resolved in Veeam Backup & Replication 13.0.1.1071",
       "url": "https://www.veeam.com/kb4792",
-      "checkedAt": "2026-12-09T17:59:26.867Z"
+      "checkedAt": "2026-12-10T19:47:05.441Z"
     },
     {
       "id": "kb4693",
       "title": "Veeam KB4693: Vulnerabilities Resolved in Veeam Backup & Replication 12.3",
       "url": "https://www.veeam.com/kb4693",
-      "checkedAt": "2026-12-09T17:59:26.867Z"
+      "checkedAt": "2026-12-10T19:47:05.441Z"
     },
     {
       "id": "kb4696",
       "title": "Veeam KB4696: Release Information for Veeam Backup & Replication 12.3 and updates",
       "url": "https://www.veeam.com/kb4696",
-      "checkedAt": "2026-12-09T17:59:26.867Z"
+      "checkedAt": "2026-12-10T19:47:05.441Z"
     },
     {
       "id": "kb4738",
       "title": "Veeam KB4738: Release Information for Veeam Backup & Replication 13 and updates",
       "url": "https://www.veeam.com/kb4738",
-      "checkedAt": "2026-12-09T17:59:26.867Z"
+      "checkedAt": "2026-12-10T19:47:05.441Z"
     },
     {
       "id": "kb4853",
       "title": "Veeam KB4853: Vulnerability Resolved in Veeam Service Provider Console 9.2.1",
       "url": "https://www.veeam.com/kb4853",
-      "checkedAt": "2026-12-09T17:59:26.867Z"
+      "checkedAt": "2026-12-10T19:47:05.441Z"
     },
     {
       "id": "release-material-vbr-13-0-release-notes",
@@ -388,13 +388,13 @@
       "id": "kb4106",
       "title": "Veeam KB4106: Veeam Backup for Microsoft 365 build numbers",
       "url": "https://www.veeam.com/kb4106",
-      "checkedAt": "2026-12-09T17:59:26.867Z"
+      "checkedAt": "2026-12-10T19:47:05.441Z"
     },
     {
       "id": "kb4098",
       "title": "Veeam KB4098: Veeam Backup for Microsoft 365 upgrade paths",
       "url": "https://www.veeam.com/kb4098",
-      "checkedAt": "2026-12-09T17:59:26.867Z"
+      "checkedAt": "2026-12-10T19:47:05.441Z"
     },
     {
       "id": "vb365-upgrade",
@@ -412,7 +412,7 @@
       "id": "vb365-release-materials",
       "title": "Veeam Backup for Microsoft 365 release notes and What’s New",
       "url": "https://helpcenter.veeam.com/all-products-and-versions.html?prd=vbo365",
-      "checkedAt": "2026-12-09T17:59:26.867Z",
+      "checkedAt": "2026-12-10T19:47:05.441Z",
       "productId": "vb365"
     },
     {
@@ -437,7 +437,7 @@
       "id": "release-material-vb365-8-0-whats-new",
       "title": "Veeam Backup for Microsoft 365 8 What's New",
       "url": "https://www.veeam.com/veeam_backup_m365_8_whats_new_wn.pdf",
-      "checkedAt": "2026-12-09T17:59:26.867Z",
+      "checkedAt": "2026-12-10T19:47:05.441Z",
       "productId": "vb365",
       "releaseFamily": "8.0",
       "materialKind": "whats-new",
@@ -470,7 +470,7 @@
       "id": "release-material-vbr-13-0-whats-new",
       "title": "Veeam Recovery Orchestrator 13 Veeam Data Platform 13.2 What's New",
       "url": "https://helpcenter.veeam.com/wn/vdp/13.2/",
-      "checkedAt": "2026-12-09T17:59:26.867Z",
+      "checkedAt": "2026-12-10T19:47:05.441Z",
       "productId": "vro",
       "releaseFamily": "13.0",
       "materialKind": "whats-new",
@@ -514,7 +514,7 @@
       "id": "release-material-vspc-9-3-whats-new",
       "title": "Veeam Service Provider Console 9.3 What's New",
       "url": "https://www.veeam.com/veeam_console_9_3_whats_new_wn.pdf",
-      "checkedAt": "2026-12-09T17:59:26.867Z",
+      "checkedAt": "2026-12-10T19:47:05.441Z",
       "productId": "vspc",
       "releaseFamily": "9.3",
       "materialKind": "whats-new",
@@ -536,7 +536,7 @@
       "id": "release-material-vspc-9-3-release-notes",
       "title": "Veeam Service Provider Console 9.3 Release Notes",
       "url": "https://helpcenter.veeam.com/rn/vspc_9_3_release_notes.html",
-      "checkedAt": "2026-12-09T17:59:26.867Z",
+      "checkedAt": "2026-12-10T19:47:05.441Z",
       "productId": "vspc",
       "releaseFamily": "9.3",
       "materialKind": "release-notes",
@@ -547,115 +547,115 @@
       "id": "kb4892",
       "title": "Veeam KB4892: Vulnerabilities Resolved in Veeam ONE 13.1",
       "url": "https://www.veeam.com/kb4892",
-      "checkedAt": "2026-12-09T17:59:26.867Z"
+      "checkedAt": "2026-12-10T19:47:05.441Z"
     },
     {
       "id": "kb4858",
       "title": "Veeam KB4858: List of Security Fixes and Improvements in Veeam ONE",
       "url": "https://www.veeam.com/kb4858",
-      "checkedAt": "2026-12-09T17:59:26.867Z"
+      "checkedAt": "2026-12-10T19:47:05.441Z"
     },
     {
       "id": "kb4508",
       "title": "Veeam KB4508: CVE-2023-38547 | CVE-2023-38548 | CVE-2023-38549 | CVE-2023-41723",
       "url": "https://www.veeam.com/kb4508",
-      "checkedAt": "2026-12-09T17:59:26.867Z"
+      "checkedAt": "2026-12-10T19:47:05.441Z"
     },
     {
       "id": "kb3221",
       "title": "Veeam KB3221: Vulnerabilities Resolved in Veeam ONE 10a CVE-2020-15418 | CVE-2020-15419",
       "url": "https://www.veeam.com/kb3221",
-      "checkedAt": "2026-12-09T17:59:26.867Z"
+      "checkedAt": "2026-12-10T19:47:05.441Z"
     },
     {
       "id": "kb3144",
       "title": "Veeam KB3144: Vulnerabilities Resolved in Veeam ONE 10a CVE-2020-10914 | CVE-2020-10915",
       "url": "https://www.veeam.com/kb3144",
-      "checkedAt": "2026-12-09T17:59:26.867Z"
+      "checkedAt": "2026-12-10T19:47:05.441Z"
     },
     {
       "id": "kb4893",
       "title": "Veeam KB4893: Vulnerabilities Resolved in Veeam Service Provider Console 9.3",
       "url": "https://www.veeam.com/kb4893",
-      "checkedAt": "2026-12-09T17:59:26.867Z"
+      "checkedAt": "2026-12-10T19:47:05.441Z"
     },
     {
       "id": "kb4575",
       "title": "Veeam KB4575: Veeam Service Provider Console Vulnerability ( CVE-2024-29212 )",
       "url": "https://www.veeam.com/kb4575",
-      "checkedAt": "2026-12-09T17:59:26.867Z"
+      "checkedAt": "2026-12-10T19:47:05.441Z"
     },
     {
       "id": "kb4856",
       "title": "Veeam KB4856: List of Security Fixes and Improvements in Veeam Service Provider Console",
       "url": "https://www.veeam.com/kb4856",
-      "checkedAt": "2026-12-09T17:59:26.867Z"
+      "checkedAt": "2026-12-10T19:47:05.441Z"
     },
     {
       "id": "kb4743",
       "title": "Veeam KB4743: Vulnerabilities Resolved in Veeam Backup & Replication 12.3.2",
       "url": "https://www.veeam.com/kb4743",
-      "checkedAt": "2026-12-09T17:59:26.867Z"
+      "checkedAt": "2026-12-10T19:47:05.441Z"
     },
     {
       "id": "kb4724",
       "title": "Veeam KB4724: CVE-2025-23120",
       "url": "https://www.veeam.com/kb4724",
-      "checkedAt": "2026-12-09T17:59:26.867Z"
+      "checkedAt": "2026-12-10T19:47:05.441Z"
     },
     {
       "id": "kb4424",
       "title": "Veeam KB4424: CVE-2023-27532",
       "url": "https://www.veeam.com/kb4424",
-      "checkedAt": "2026-12-09T17:59:26.867Z"
+      "checkedAt": "2026-12-10T19:47:05.441Z"
     },
     {
       "id": "kb4290",
       "title": "Veeam KB4290: CVE-2022-26504",
       "url": "https://www.veeam.com/kb4290",
-      "checkedAt": "2026-12-09T17:59:26.867Z"
+      "checkedAt": "2026-12-10T19:47:05.441Z"
     },
     {
       "id": "kb4288",
       "title": "Veeam KB4288: CVE-2022-26500 and CVE-2022-26501",
       "url": "https://www.veeam.com/kb4288",
-      "checkedAt": "2026-12-09T17:59:26.867Z"
+      "checkedAt": "2026-12-10T19:47:05.441Z"
     },
     {
       "id": "kb2662",
       "title": "Veeam KB2662: Zip Slip Vulnerability",
       "url": "https://www.veeam.com/kb2662",
-      "checkedAt": "2026-12-09T17:59:26.867Z"
+      "checkedAt": "2026-12-10T19:47:05.441Z"
     },
     {
       "id": "kb2180",
       "title": "Veeam KB2180: Veeam Backup & Replication Local Privilege Escalation Vulnerability",
       "url": "https://www.veeam.com/kb2180",
-      "checkedAt": "2026-12-09T17:59:26.867Z"
+      "checkedAt": "2026-12-10T19:47:05.441Z"
     },
     {
       "id": "kb3103",
       "title": "Veeam KB3103: List of Security Fixes and Improvements in Veeam Backup & Replication",
       "url": "https://www.veeam.com/kb3103",
-      "checkedAt": "2026-12-09T17:59:26.867Z"
+      "checkedAt": "2026-12-10T19:47:05.441Z"
     },
     {
       "id": "kb4879",
       "title": "Veeam KB4879: Veeam Software Appliance and Veeam Infrastructure Appliance Updater Component Vulnerability",
       "url": "https://www.veeam.com/kb4879",
-      "checkedAt": "2026-12-09T17:59:26.867Z"
+      "checkedAt": "2026-12-10T19:47:05.441Z"
     },
     {
       "id": "kb4491",
       "title": "Veeam KB4491: Security Issue in Microsoft Azure Plug-In for Veeam Backup & Replication",
       "url": "https://www.veeam.com/kb4491",
-      "checkedAt": "2026-12-09T17:59:26.867Z"
+      "checkedAt": "2026-12-10T19:47:05.441Z"
     },
     {
       "id": "kb4682",
       "title": "Veeam KB4682: Veeam Backup Enterprise Manager Vulnerability (CVE-2024-40715)",
       "url": "https://www.veeam.com/kb4682",
-      "checkedAt": "2026-12-09T17:59:26.867Z"
+      "checkedAt": "2026-12-10T19:47:05.441Z"
     },
     {
       "id": "kb4857",
@@ -667,121 +667,121 @@
       "id": "kb4788",
       "title": "Veeam KB4788: Release Information for Veeam Service Provider Console 9 and Updates",
       "url": "https://www.veeam.com/kb4788",
-      "checkedAt": "2026-12-09T17:59:26.867Z"
+      "checkedAt": "2026-12-10T19:47:05.441Z"
     },
     {
       "id": "kb4277",
       "title": "Veeam KB4277: Release Information for Veeam Service Provider Console v6 Patch 1",
       "url": "https://www.veeam.com/kb4277",
-      "checkedAt": "2026-12-09T17:59:26.867Z"
+      "checkedAt": "2026-12-10T19:47:05.441Z"
     },
     {
       "id": "kb4223",
       "title": "Veeam KB4223: Veeam Service Provider Console v5 Patch 4",
       "url": "https://www.veeam.com/kb4223",
-      "checkedAt": "2026-12-09T17:59:26.867Z"
+      "checkedAt": "2026-12-10T19:47:05.441Z"
     },
     {
       "id": "kb4651",
       "title": "Veeam KB4651: Release History for Veeam Service Provider Console 8.1",
       "url": "https://www.veeam.com/kb4651",
-      "checkedAt": "2026-12-09T17:59:26.867Z"
+      "checkedAt": "2026-12-10T19:47:05.441Z"
     },
     {
       "id": "cve-record-cve-2024-29212",
       "title": "CVE-2024-29212 CVE Record",
       "url": "https://www.cve.org/CVERecord?id=CVE-2024-29212",
-      "checkedAt": "2026-12-09T17:59:26.867Z"
+      "checkedAt": "2026-12-10T19:47:05.441Z"
     },
     {
       "id": "cve-record-cve-2024-38650",
       "title": "CVE-2024-38650 CVE Record",
       "url": "https://www.cve.org/CVERecord?id=CVE-2024-38650",
-      "checkedAt": "2026-12-09T17:59:26.867Z"
+      "checkedAt": "2026-12-10T19:47:05.441Z"
     },
     {
       "id": "cve-record-cve-2024-38651",
       "title": "CVE-2024-38651 CVE Record",
       "url": "https://www.cve.org/CVERecord?id=CVE-2024-38651",
-      "checkedAt": "2026-12-09T17:59:26.867Z"
+      "checkedAt": "2026-12-10T19:47:05.441Z"
     },
     {
       "id": "cve-record-cve-2024-39714",
       "title": "CVE-2024-39714 CVE Record",
       "url": "https://www.cve.org/CVERecord?id=CVE-2024-39714",
-      "checkedAt": "2026-12-09T17:59:26.867Z"
+      "checkedAt": "2026-12-10T19:47:05.441Z"
     },
     {
       "id": "cve-record-cve-2024-39715",
       "title": "CVE-2024-39715 CVE Record",
       "url": "https://www.cve.org/CVERecord?id=CVE-2024-39715",
-      "checkedAt": "2026-12-09T17:59:26.867Z"
+      "checkedAt": "2026-12-10T19:47:05.441Z"
     },
     {
       "id": "cve-record-cve-2024-42448",
       "title": "CVE-2024-42448 CVE Record",
       "url": "https://www.cve.org/CVERecord?id=CVE-2024-42448",
-      "checkedAt": "2026-12-09T17:59:26.867Z"
+      "checkedAt": "2026-12-10T19:47:05.441Z"
     },
     {
       "id": "cve-record-cve-2024-42449",
       "title": "CVE-2024-42449 CVE Record",
       "url": "https://www.cve.org/CVERecord?id=CVE-2024-42449",
-      "checkedAt": "2026-12-09T17:59:26.867Z"
+      "checkedAt": "2026-12-10T19:47:05.441Z"
     },
     {
       "id": "cve-record-cve-2024-45206",
       "title": "CVE-2024-45206 CVE Record",
       "url": "https://www.cve.org/CVERecord?id=CVE-2024-45206",
-      "checkedAt": "2026-12-09T17:59:26.867Z"
+      "checkedAt": "2026-12-10T19:47:05.441Z"
     },
     {
       "id": "cve-record-cve-2026-32998",
       "title": "CVE-2026-32998 CVE Record",
       "url": "https://www.cve.org/CVERecord?id=CVE-2026-32998",
-      "checkedAt": "2026-12-09T17:59:26.867Z"
+      "checkedAt": "2026-12-10T19:47:05.441Z"
     },
     {
       "id": "cve-record-cve-2026-58067",
       "title": "CVE-2026-58067 CVE Record",
       "url": "https://www.cve.org/CVERecord?id=CVE-2026-58067",
-      "checkedAt": "2026-12-09T17:59:26.867Z"
+      "checkedAt": "2026-12-10T19:47:05.441Z"
     },
     {
       "id": "cve-record-cve-2026-58071",
       "title": "CVE-2026-58071 CVE Record",
       "url": "https://www.cve.org/CVERecord?id=CVE-2026-58071",
-      "checkedAt": "2026-12-09T17:59:26.867Z"
+      "checkedAt": "2026-12-10T19:47:05.441Z"
     },
     {
       "id": "cve-record-cve-2026-58072",
       "title": "CVE-2026-58072 CVE Record",
       "url": "https://www.cve.org/CVERecord?id=CVE-2026-58072",
-      "checkedAt": "2026-12-09T17:59:26.867Z"
+      "checkedAt": "2026-12-10T19:47:05.441Z"
     },
     {
       "id": "cve-record-cve-2026-58073",
       "title": "CVE-2026-58073 CVE Record",
       "url": "https://www.cve.org/CVERecord?id=CVE-2026-58073",
-      "checkedAt": "2026-12-09T17:59:26.867Z"
+      "checkedAt": "2026-12-10T19:47:05.441Z"
     },
     {
       "id": "cve-record-cve-2026-64635",
       "title": "CVE-2026-64635 CVE Record",
       "url": "https://www.cve.org/CVERecord?id=CVE-2026-64635",
-      "checkedAt": "2026-12-09T17:59:26.867Z"
+      "checkedAt": "2026-12-10T19:47:05.441Z"
     },
     {
       "id": "kb4902",
       "title": "Veeam KB4902: Vulnerabilities Resolved in Veeam Backup & Replication 13.1",
       "url": "https://www.veeam.com/kb4902",
-      "checkedAt": "2026-12-09T17:59:26.867Z"
+      "checkedAt": "2026-12-10T19:47:05.441Z"
     },
     {
       "id": "kb4905",
       "title": "Veeam KB4905: Vulnerability Resolved in Veeam ONE 13.1 Patch 0",
       "url": "https://www.veeam.com/kb4905",
-      "checkedAt": "2026-12-09T17:59:26.867Z"
+      "checkedAt": "2026-12-10T19:47:05.441Z"
     },
     {
       "id": "release-material-vb365-8-6-release-notes",
@@ -798,37 +798,37 @@
       "id": "kb4934",
       "title": "Veeam KB4934: Vulnerabilities Resolved in Veeam Backup & Replication 12.3.2 P4",
       "url": "https://www.veeam.com/kb4934",
-      "checkedAt": "2026-12-09T17:59:26.867Z"
+      "checkedAt": "2026-12-10T19:47:05.441Z"
     },
     {
       "id": "kb4953",
       "title": "Veeam KB4953: PHP2Shell",
       "url": "https://www.veeam.com/kb4953",
-      "checkedAt": "2026-12-09T17:59:26.867Z"
+      "checkedAt": "2026-12-10T19:47:05.441Z"
     },
     {
       "id": "kb4948",
       "title": "Veeam KB4948: Vulnerabilities Resolved in Veeam Backup & Replication 13.1.2",
       "url": "https://www.veeam.com/kb4948",
-      "checkedAt": "2026-12-09T17:59:26.867Z"
+      "checkedAt": "2026-12-10T19:47:05.441Z"
     },
     {
       "id": "kb4951",
       "title": "Veeam KB4951: Vulnerabilities Resolved in Veeam ONE 13.1 Patch 1",
       "url": "https://www.veeam.com/kb4951",
-      "checkedAt": "2026-12-09T17:59:26.867Z"
+      "checkedAt": "2026-12-10T19:47:05.441Z"
     },
     {
       "id": "kb4957",
       "title": "Veeam KB4957: Vulnerabilities Resolved in Veeam Backup for Microsoft 365 8.6",
       "url": "https://www.veeam.com/kb4957",
-      "checkedAt": "2026-12-09T17:59:26.867Z"
+      "checkedAt": "2026-12-10T19:47:05.441Z"
     },
     {
       "id": "kb4966",
       "title": "Veeam KB4966: CVE-2026-98432 Impact Statement",
       "url": "https://www.veeam.com/kb4966",
-      "checkedAt": "2026-12-09T17:59:26.867Z"
+      "checkedAt": "2026-12-10T19:47:05.441Z"
     },
     {
       "id": "vspc-upgrade-9.1",
@@ -840,24 +840,24 @@
       "id": "kb4976",
       "title": "Veeam KB4976: NGINX2ROOT Impact Statement",
       "url": "https://www.veeam.com/kb4976",
-      "checkedAt": "2026-12-09T17:59:26.867Z"
+      "checkedAt": "2026-12-10T19:47:05.441Z"
     },
     {
       "id": "release-material-vbr-13-2-release-notes",
       "title": "Veeam Backup & Replication 13 Release Notes",
       "url": "https://helpcenter.veeam.com/rn/veeam_backup_13_2_release_notes.html",
-      "checkedAt": "2026-12-09T17:59:26.867Z",
+      "checkedAt": "2026-12-10T19:47:05.441Z",
       "productId": "vbr",
       "releaseFamily": "13.2",
       "materialKind": "release-notes",
-      "contentHash": "31664523a3e9f647ced13282d8302cfceefe0d96cc9e540670c43c74593a2734",
-      "contentChangedAt": "2026-12-09T17:59:26.867Z"
+      "contentHash": "31c187cbffa71578676051470eeaa04f5099b9bb0175feab446e7e63fd61d552",
+      "contentChangedAt": "2026-12-10T19:47:05.441Z"
     },
     {
       "id": "release-material-veeam-one-13-2-release-notes",
       "title": "Veeam ONE 13 Release Notes",
       "url": "https://helpcenter.veeam.com/rn/veeam_one_13_2_release_notes.html",
-      "checkedAt": "2026-12-09T17:59:26.867Z",
+      "checkedAt": "2026-12-10T19:47:05.441Z",
       "productId": "veeam-one",
       "releaseFamily": "13.2",
       "materialKind": "release-notes",
@@ -868,7 +868,7 @@
       "id": "release-material-vro-13-2-release-notes",
       "title": "Veeam Recovery Orchestrator 13 Release Notes",
       "url": "https://helpcenter.veeam.com/rn/veeam_recovery_orchestrator_13_2_release_notes.html",
-      "checkedAt": "2026-12-09T17:59:26.867Z",
+      "checkedAt": "2026-12-10T19:47:05.441Z",
       "productId": "vro",
       "releaseFamily": "13.2",
       "materialKind": "release-notes",
@@ -879,7 +879,7 @@
       "id": "release-material-vb365-8-7-release-notes",
       "title": "Veeam Backup for Microsoft 365 8 Release Notes",
       "url": "https://helpcenter.veeam.com/rn/veeam_backup_m365_8_7_release_notes.html",
-      "checkedAt": "2026-12-09T17:59:26.867Z",
+      "checkedAt": "2026-12-10T19:47:05.441Z",
       "productId": "vb365",
       "releaseFamily": "8.7",
       "materialKind": "release-notes",
@@ -14099,13 +14099,13 @@
       "vb365"
     ]
   },
-  "assembledAt": "2026-12-09T17:59:26.867Z",
+  "assembledAt": "2026-12-10T19:47:05.441Z",
   "refreshPolicyHash": "43afd93d01e0f93f22eed251f4445202ec4cce66708c34e174a1890316afe176",
   "sourceObservations": [
     {
       "sourceId": "cve-record-cve-2024-29212",
       "url": "https://cveawg.mitre.org/api/cve/CVE-2024-29212",
-      "fetchedAt": "2026-12-09T18:03:29.895Z",
+      "fetchedAt": "2026-12-10T19:51:09.178Z",
       "status": "fetched",
       "digest": "ab4b808d48340eb48c5e33720fe25bc4face61f1245bd443ec8618cf0c79e8e9",
       "responseStatus": 200,
@@ -14117,7 +14117,7 @@
     {
       "sourceId": "cve-record-cve-2024-38650",
       "url": "https://cveawg.mitre.org/api/cve/CVE-2024-38650",
-      "fetchedAt": "2026-12-09T18:03:29.891Z",
+      "fetchedAt": "2026-12-10T19:51:09.202Z",
       "status": "fetched",
       "digest": "2375a538d1298a3b57d9d4a3c545bcececa10088490396b840150d4bb1f09885",
       "responseStatus": 200,
@@ -14129,7 +14129,7 @@
     {
       "sourceId": "cve-record-cve-2024-38651",
       "url": "https://cveawg.mitre.org/api/cve/CVE-2024-38651",
-      "fetchedAt": "2026-12-09T18:03:29.895Z",
+      "fetchedAt": "2026-12-10T19:51:09.200Z",
       "status": "fetched",
       "digest": "a1700ea849cbc814b52deaf9b5ec69933e14b302c978b836b2464089767f2b27",
       "responseStatus": 200,
@@ -14141,7 +14141,7 @@
     {
       "sourceId": "cve-record-cve-2024-39714",
       "url": "https://cveawg.mitre.org/api/cve/CVE-2024-39714",
-      "fetchedAt": "2026-12-09T18:03:29.897Z",
+      "fetchedAt": "2026-12-10T19:51:09.207Z",
       "status": "fetched",
       "digest": "74bc4c5679863036841eabd0f66b7f1024d2de813f627df470ccf9badfe2e6ad",
       "responseStatus": 200,
@@ -14153,7 +14153,7 @@
     {
       "sourceId": "cve-record-cve-2024-39715",
       "url": "https://cveawg.mitre.org/api/cve/CVE-2024-39715",
-      "fetchedAt": "2026-12-09T18:03:29.903Z",
+      "fetchedAt": "2026-12-10T19:51:09.270Z",
       "status": "fetched",
       "digest": "46f8b7c60fc20cbef7516022cd4e6da6dcf609a189ee097b78253d0d303a60fa",
       "responseStatus": 200,
@@ -14165,7 +14165,7 @@
     {
       "sourceId": "cve-record-cve-2024-42448",
       "url": "https://cveawg.mitre.org/api/cve/CVE-2024-42448",
-      "fetchedAt": "2026-12-09T18:03:29.910Z",
+      "fetchedAt": "2026-12-10T19:51:09.252Z",
       "status": "fetched",
       "digest": "f7e893e2f45328f31ba3973e9b2fd8129e1da01477827d7e1b8db68d89eb1e3b",
       "responseStatus": 200,
@@ -14177,7 +14177,7 @@
     {
       "sourceId": "cve-record-cve-2024-42449",
       "url": "https://cveawg.mitre.org/api/cve/CVE-2024-42449",
-      "fetchedAt": "2026-12-09T18:03:29.910Z",
+      "fetchedAt": "2026-12-10T19:51:09.313Z",
       "status": "fetched",
       "digest": "ee25488652a9d8172a3b1e9b3b6851284f6e15be5ff32e880bb8fccb3d185197",
       "responseStatus": 200,
@@ -14189,7 +14189,7 @@
     {
       "sourceId": "cve-record-cve-2024-45206",
       "url": "https://cveawg.mitre.org/api/cve/CVE-2024-45206",
-      "fetchedAt": "2026-12-09T18:03:29.909Z",
+      "fetchedAt": "2026-12-10T19:51:09.267Z",
       "status": "fetched",
       "digest": "00eecd5187546b0123a3d70e94370baab4956ab8bdc4bb259a15865aad2de4c9",
       "responseStatus": 200,
@@ -14201,7 +14201,7 @@
     {
       "sourceId": "cve-record-cve-2026-32998",
       "url": "https://cveawg.mitre.org/api/cve/CVE-2026-32998",
-      "fetchedAt": "2026-12-09T18:03:29.935Z",
+      "fetchedAt": "2026-12-10T19:51:09.280Z",
       "status": "fetched",
       "digest": "bfe5547aebc0febd6468a6b325a8802b64a78849513664b5e6256583a8ef3d73",
       "responseStatus": 200,
@@ -14213,7 +14213,7 @@
     {
       "sourceId": "cve-record-cve-2026-58067",
       "url": "https://cveawg.mitre.org/api/cve/CVE-2026-58067",
-      "fetchedAt": "2026-12-09T18:03:29.932Z",
+      "fetchedAt": "2026-12-10T19:51:09.313Z",
       "status": "fetched",
       "digest": "f080f332c1f5ad8348c0b25cc6d9517ab2cc221889d89770f3b0ba90ee6bb30d",
       "responseStatus": 200,
@@ -14225,7 +14225,7 @@
     {
       "sourceId": "cve-record-cve-2026-58071",
       "url": "https://cveawg.mitre.org/api/cve/CVE-2026-58071",
-      "fetchedAt": "2026-12-09T18:03:29.938Z",
+      "fetchedAt": "2026-12-10T19:51:09.296Z",
       "status": "fetched",
       "digest": "5c5bfd7cc3b65e80bd3abf1f73fb023c41a33288bf48e67d6d52a0c73f9efc70",
       "responseStatus": 200,
@@ -14237,7 +14237,7 @@
     {
       "sourceId": "cve-record-cve-2026-58072",
       "url": "https://cveawg.mitre.org/api/cve/CVE-2026-58072",
-      "fetchedAt": "2026-12-09T18:03:29.938Z",
+      "fetchedAt": "2026-12-10T19:51:09.329Z",
       "status": "fetched",
       "digest": "94502cc5c6757b37b439d015f637295d135b48432b6fb4e1520410d01eaea15d",
       "responseStatus": 200,
@@ -14249,7 +14249,7 @@
     {
       "sourceId": "cve-record-cve-2026-58073",
       "url": "https://cveawg.mitre.org/api/cve/CVE-2026-58073",
-      "fetchedAt": "2026-12-09T18:03:29.964Z",
+      "fetchedAt": "2026-12-10T19:51:09.366Z",
       "status": "fetched",
       "digest": "c29584925a3fdb7c84f6771fee8ddeef89173f5ac5b323a71c1a424b305238d6",
       "responseStatus": 200,
@@ -14261,7 +14261,7 @@
     {
       "sourceId": "cve-record-cve-2026-64635",
       "url": "https://cveawg.mitre.org/api/cve/CVE-2026-64635",
-      "fetchedAt": "2026-12-09T18:03:29.968Z",
+      "fetchedAt": "2026-12-10T19:51:09.382Z",
       "status": "fetched",
       "digest": "5315693900b8cc67b0ea1064a288a58cc2b217ae6ea0e87a7ea057d5db0943b0",
       "responseStatus": 200,
@@ -14273,7 +14273,7 @@
     {
       "sourceId": "vspc-upgrade",
       "url": "https://helpcenter.veeam.com/docs/vac/deployment/upgrade.html?ver=9.3",
-      "fetchedAt": "2026-12-09T18:03:29.631Z",
+      "fetchedAt": "2026-12-10T19:51:08.837Z",
       "status": "fetched",
       "digest": "c1d0c07f12f782188f588fb9e2d5c82bf2515b20741eacbf33f619cd7cdc1556",
       "responseStatus": 200,
@@ -14286,20 +14286,20 @@
     {
       "sourceId": "release-material-vbr-13.2-release-notes",
       "url": "https://helpcenter.veeam.com/rn/veeam_backup_13_2_release_notes.html",
-      "fetchedAt": "2026-12-09T18:03:11.632Z",
+      "fetchedAt": "2026-12-10T19:50:50.902Z",
       "status": "fetched",
-      "digest": "31664523a3e9f647ced13282d8302cfceefe0d96cc9e540670c43c74593a2734",
+      "digest": "31c187cbffa71578676051470eeaa04f5099b9bb0175feab446e7e63fd61d552",
       "responseStatus": 200,
       "headers": {
         "content-type": "text/html",
-        "etag": "W/\"883b7565e8d1ebaa93364bbff0e94fd5\"",
-        "last-modified": "Wed, 09 Dec 2026 17:15:07 GMT"
+        "etag": "W/\"79f50f14d269df032202b3f8c10c2df4\"",
+        "last-modified": "Thu, 10 Dec 2026 10:54:14 GMT"
       }
     },
     {
       "sourceId": "release-material-vb365-8.7-release-notes",
       "url": "https://helpcenter.veeam.com/rn/veeam_backup_m365_8_7_release_notes.html",
-      "fetchedAt": "2026-12-09T18:03:26.639Z",
+      "fetchedAt": "2026-12-10T19:51:05.864Z",
       "status": "fetched",
       "digest": "812cb4ee58f1cd58c619cdc9205ab4df6907ee66ddc68324b3e5d9b7f1028bce",
       "responseStatus": 200,
@@ -14312,7 +14312,7 @@
     {
       "sourceId": "release-material-veeam-one-13.2-release-notes",
       "url": "https://helpcenter.veeam.com/rn/veeam_one_13_2_release_notes.html",
-      "fetchedAt": "2026-12-09T18:03:17.678Z",
+      "fetchedAt": "2026-12-10T19:50:56.856Z",
       "status": "fetched",
       "digest": "f6f49ed353cef486e0f8400e24315020a859348412ff6b1ec3ee2fcc7ad74a79",
       "responseStatus": 200,
@@ -14325,7 +14325,7 @@
     {
       "sourceId": "release-material-vro-13.2-release-notes",
       "url": "https://helpcenter.veeam.com/rn/veeam_recovery_orchestrator_13_2_release_notes.html",
-      "fetchedAt": "2026-12-09T18:03:20.618Z",
+      "fetchedAt": "2026-12-10T19:50:59.881Z",
       "status": "fetched",
       "digest": "16a9cacf8c1f676eee5201d92d4c80eb923697d0a479b04962cb79214b87cfa3",
       "responseStatus": 200,
@@ -14338,7 +14338,7 @@
     {
       "sourceId": "release-material-vspc-9.3-release-notes",
       "url": "https://helpcenter.veeam.com/rn/vspc_9_3_release_notes.html",
-      "fetchedAt": "2026-12-09T18:03:23.659Z",
+      "fetchedAt": "2026-12-10T19:51:02.863Z",
       "status": "fetched",
       "digest": "a25da39d25695eef0a9d2eae29bce47005363d8ab246ca4524df945ebbfcebb8",
       "responseStatus": 200,
@@ -14351,9 +14351,9 @@
     {
       "sourceId": "release-materials-vb365",
       "url": "https://helpcenter.veeam.com/services/component/technical_documentation_table/select?productId=36&localeCode=en&isInitial=true",
-      "fetchedAt": "2026-12-09T18:03:08.774Z",
+      "fetchedAt": "2026-12-10T19:50:48.003Z",
       "status": "fetched",
-      "digest": "e474e1a1cdc407a83eea28d273a719e9940dbe95aafa7d4d0283e8067371be60",
+      "digest": "dfbf1a318dbc7b5ab7b65185be76f5dcf0ab85bccf83ff193dcf68beff05b6b4",
       "responseStatus": 200,
       "headers": {
         "content-type": "application/json;charset=utf-8"
@@ -14362,7 +14362,7 @@
     {
       "sourceId": "release-materials-vspc",
       "url": "https://helpcenter.veeam.com/services/component/technical_documentation_table/select?productId=49&localeCode=en&isInitial=true",
-      "fetchedAt": "2026-12-09T18:03:05.758Z",
+      "fetchedAt": "2026-12-10T19:50:44.973Z",
       "status": "fetched",
       "digest": "053a217851a3473b73ddb5447d61c9d85acf2c9ea97e6b7d91fa3ea55d2b18f3",
       "responseStatus": 200,
@@ -14373,7 +14373,7 @@
     {
       "sourceId": "release-materials-vro",
       "url": "https://helpcenter.veeam.com/services/component/technical_documentation_table/select?productId=51&localeCode=en&isInitial=true",
-      "fetchedAt": "2026-12-09T18:03:02.755Z",
+      "fetchedAt": "2026-12-10T19:50:41.949Z",
       "status": "fetched",
       "digest": "f6f408774a0f610586abe2982493bce943584e5041a2a900b5d48ab5f1dc7c43",
       "responseStatus": 200,
@@ -14384,9 +14384,9 @@
     {
       "sourceId": "release-materials-vbr",
       "url": "https://helpcenter.veeam.com/services/component/technical_documentation_table/select?productId=8&localeCode=en&isInitial=true",
-      "fetchedAt": "2026-12-09T18:02:56.845Z",
+      "fetchedAt": "2026-12-10T19:50:36.097Z",
       "status": "fetched",
-      "digest": "bc2d2fb128e7cd2f7f2d8bac537fcf27afe1ba3c6299516bda709b035139923d",
+      "digest": "4dc6ca54cc7bb85056c06e86a5cf8a0c86cdef0f90d82488498ba13ed3eb9fb4",
       "responseStatus": 200,
       "headers": {
         "content-type": "application/json;charset=utf-8"
@@ -14395,9 +14395,9 @@
     {
       "sourceId": "release-materials-veeam-one",
       "url": "https://helpcenter.veeam.com/services/component/technical_documentation_table/select?productId=9&localeCode=en&isInitial=true",
-      "fetchedAt": "2026-12-09T18:02:59.763Z",
+      "fetchedAt": "2026-12-10T19:50:38.934Z",
       "status": "fetched",
-      "digest": "1e33956bdb4c2be74884331af3df701dab095ac627a24fe68ce45d883063d327",
+      "digest": "63fc01cb271721d77552d0484f282fe35d6b8c0e119d2550402c18a56900c0f9",
       "responseStatus": 200,
       "headers": {
         "content-type": "application/json;charset=utf-8"
@@ -14406,7 +14406,7 @@
     {
       "sourceId": "release-material-vbr-13.0-whats-new",
       "url": "https://helpcenter.veeam.com/wn/vdp/13.2/",
-      "fetchedAt": "2026-12-09T18:03:14.754Z",
+      "fetchedAt": "2026-12-10T19:50:53.984Z",
       "status": "fetched",
       "digest": "cb2cb3d6efe4fb4601808dacf451861afcea9a80f1d524fa382b8385d387a495",
       "responseStatus": 200,
@@ -14419,20 +14419,20 @@
     {
       "sourceId": "cisa-kev",
       "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
-      "fetchedAt": "2026-12-09T17:55:58.955Z",
+      "fetchedAt": "2026-12-10T19:43:38.584Z",
       "status": "fetched",
-      "digest": "2772fdc73df81b32296918973ecf797ed865dfbafd96398d99ad4060a964b474",
+      "digest": "b26039de3706266456186c8e8325a1f189d018f18afd884020ceb018a6c6c436",
       "responseStatus": 200,
       "headers": {
         "content-type": "application/json",
-        "etag": "\"1d5edb-662362b63e150\"",
-        "last-modified": "Wed, 09 Dec 2026 16:44:15 GMT"
+        "etag": "\"1d8169-6624c45814058\"",
+        "last-modified": "Thu, 10 Dec 2026 19:06:23 GMT"
       }
     },
     {
       "sourceId": "vspc-kb-page-kb1471",
       "url": "https://www.veeam.com/kb1471",
-      "fetchedAt": "2026-12-09T18:02:55.935Z",
+      "fetchedAt": "2026-12-10T19:50:35.371Z",
       "status": "fetched",
       "digest": "bd5bda99c10535936a399d93c937f74b91f1a56b54ae06870ee0aa3e2a2952e2",
       "responseStatus": 200,
@@ -14443,7 +14443,7 @@
     {
       "sourceId": "vspc-kb-page-kb1974",
       "url": "https://www.veeam.com/kb1974",
-      "fetchedAt": "2026-12-09T18:02:53.854Z",
+      "fetchedAt": "2026-12-10T19:50:32.491Z",
       "status": "fetched",
       "digest": "ed8c6753c99f7163f0f0cfac76bde268a7866b4be8326ce3dd8698dfced667ca",
       "responseStatus": 200,
@@ -14454,7 +14454,7 @@
     {
       "sourceId": "vspc-kb-page-kb1975",
       "url": "https://www.veeam.com/kb1975",
-      "fetchedAt": "2026-12-09T18:02:50.854Z",
+      "fetchedAt": "2026-12-10T19:50:29.364Z",
       "status": "fetched",
       "digest": "36ae2bff9f095e7894168c9c05285d1806ddedcdddefd60b0a8b26c4635b1647",
       "responseStatus": 200,
@@ -14465,7 +14465,7 @@
     {
       "sourceId": "vspc-kb-page-kb2143",
       "url": "https://www.veeam.com/kb2143",
-      "fetchedAt": "2026-12-09T18:02:47.956Z",
+      "fetchedAt": "2026-12-10T19:50:26.484Z",
       "status": "fetched",
       "digest": "82ed80bb79010645178d754f930efddf03120540c7d59f9b2136f8c32673a264",
       "responseStatus": 200,
@@ -14476,7 +14476,7 @@
     {
       "sourceId": "vspc-kb-page-kb2157",
       "url": "https://www.veeam.com/kb2157",
-      "fetchedAt": "2026-12-09T18:02:43.931Z",
+      "fetchedAt": "2026-12-10T19:50:23.480Z",
       "status": "fetched",
       "digest": "a43e6bcb81ec6f686343e3d063151caa6ffc3f7e99533e8b74ed8346545dfef1",
       "responseStatus": 200,
@@ -14487,7 +14487,7 @@
     {
       "sourceId": "kb2180",
       "url": "https://www.veeam.com/kb2180",
-      "fetchedAt": "2026-12-09T17:59:22.896Z",
+      "fetchedAt": "2026-12-10T19:47:02.399Z",
       "status": "fetched",
       "digest": "0bc84f911033dc3634360a45d4e617bb493ae2d156c222cfb8bea5f9e2bc3690",
       "responseStatus": 200,
@@ -14498,7 +14498,7 @@
     {
       "sourceId": "vspc-kb-page-kb2261",
       "url": "https://www.veeam.com/kb2261",
-      "fetchedAt": "2026-12-09T18:02:42.159Z",
+      "fetchedAt": "2026-12-10T19:50:20.484Z",
       "status": "fetched",
       "digest": "11cd6b642870d8c8bd696a2f76f0ee7d91471247013405f9b797b81fd191187a",
       "responseStatus": 200,
@@ -14509,7 +14509,7 @@
     {
       "sourceId": "vspc-kb-page-kb2408",
       "url": "https://www.veeam.com/kb2408",
-      "fetchedAt": "2026-12-09T18:02:38.956Z",
+      "fetchedAt": "2026-12-10T19:50:17.359Z",
       "status": "fetched",
       "digest": "ac0493a478fb1762be1054cbd0b2451858e34e5c7316bb076f2f8b292a68dab5",
       "responseStatus": 200,
@@ -14520,7 +14520,7 @@
     {
       "sourceId": "vspc-kb-page-kb2418",
       "url": "https://www.veeam.com/kb2418",
-      "fetchedAt": "2026-12-09T18:02:36.012Z",
+      "fetchedAt": "2026-12-10T19:50:14.484Z",
       "status": "fetched",
       "digest": "9fb9f10e59c9ab4304337df7d90ef2b5e5e108a0d28cc08b173beccf71e6cc22",
       "responseStatus": 200,
@@ -14531,7 +14531,7 @@
     {
       "sourceId": "vspc-kb-page-kb2465",
       "url": "https://www.veeam.com/kb2465",
-      "fetchedAt": "2026-12-09T18:02:33.142Z",
+      "fetchedAt": "2026-12-10T19:50:11.357Z",
       "status": "fetched",
       "digest": "f9451b289b4ecd8770a5b78698d5a80a285f7cb5a7330b47502c9c46be101072",
       "responseStatus": 200,
@@ -14542,7 +14542,7 @@
     {
       "sourceId": "vspc-kb-page-kb2642",
       "url": "https://www.veeam.com/kb2642",
-      "fetchedAt": "2026-12-09T18:02:28.952Z",
+      "fetchedAt": "2026-12-10T19:50:08.494Z",
       "status": "fetched",
       "digest": "40b9279aa34a3d2b45dc76aad8dfa4ec5bfea63096cb4abc98c4a20048ddb6b4",
       "responseStatus": 200,
@@ -14553,7 +14553,7 @@
     {
       "sourceId": "vspc-kb-page-kb2644",
       "url": "https://www.veeam.com/kb2644",
-      "fetchedAt": "2026-12-09T18:02:27.035Z",
+      "fetchedAt": "2026-12-10T19:50:05.385Z",
       "status": "fetched",
       "digest": "c041f12cfa76ee658546b60870295e609ff0542224bc00a7ca245f6e817abeed",
       "responseStatus": 200,
@@ -14564,7 +14564,7 @@
     {
       "sourceId": "kb2662",
       "url": "https://www.veeam.com/kb2662",
-      "fetchedAt": "2026-12-09T17:59:19.927Z",
+      "fetchedAt": "2026-12-10T19:46:59.334Z",
       "status": "fetched",
       "digest": "ed1554151a84229bcac8f17c5373f37e7dd3a2f146d90c4be2cf52ec55275af4",
       "responseStatus": 200,
@@ -14575,7 +14575,7 @@
     {
       "sourceId": "vspc-kb-page-kb2665",
       "url": "https://www.veeam.com/kb2665",
-      "fetchedAt": "2026-12-09T18:02:22.972Z",
+      "fetchedAt": "2026-12-10T19:50:03.683Z",
       "status": "fetched",
       "digest": "9fdd4b25815932f1a6dc23b37695bc0370da11463d773ab3cfd7dd38fd542393",
       "responseStatus": 200,
@@ -14586,7 +14586,7 @@
     {
       "sourceId": "kb2680",
       "url": "https://www.veeam.com/kb2680",
-      "fetchedAt": "2026-12-09T17:59:28.902Z",
+      "fetchedAt": "2026-12-10T19:47:08.439Z",
       "status": "fetched",
       "digest": "63a49b4f29c10a1df736e26b6c624714f45dae525d98f1a2c7892f2faf1eee8b",
       "responseStatus": 200,
@@ -14597,7 +14597,7 @@
     {
       "sourceId": "vspc-kb-page-kb2694",
       "url": "https://www.veeam.com/kb2694",
-      "fetchedAt": "2026-12-09T18:02:20.951Z",
+      "fetchedAt": "2026-12-10T19:49:59.486Z",
       "status": "fetched",
       "digest": "ca8012ca4385fc4077859392462a3c5c7ed1170f4251b42829a150b5a275b66a",
       "responseStatus": 200,
@@ -14608,7 +14608,7 @@
     {
       "sourceId": "vspc-kb-page-kb2705",
       "url": "https://www.veeam.com/kb2705",
-      "fetchedAt": "2026-12-09T18:02:16.937Z",
+      "fetchedAt": "2026-12-10T19:49:56.469Z",
       "status": "fetched",
       "digest": "7e4b753f23df9e72896f3feebc3f5ed15319fe9fe57ab427546d1b56115c53b1",
       "responseStatus": 200,
@@ -14619,7 +14619,7 @@
     {
       "sourceId": "vspc-kb-page-kb2715",
       "url": "https://www.veeam.com/kb2715",
-      "fetchedAt": "2026-12-09T18:02:14.872Z",
+      "fetchedAt": "2026-12-10T19:49:54.341Z",
       "status": "fetched",
       "digest": "dfd9c065e7ee3611e60e45088594dedf126e19e7f3586a7d50ab5a0243136a21",
       "responseStatus": 200,
@@ -14630,7 +14630,7 @@
     {
       "sourceId": "vspc-kb-page-kb2766",
       "url": "https://www.veeam.com/kb2766",
-      "fetchedAt": "2026-12-09T18:02:08.983Z",
+      "fetchedAt": "2026-12-10T19:49:47.485Z",
       "status": "fetched",
       "digest": "2469dbfcb475383ae7a50743e7eb81a9436969be8df483d5468b2a91928f20e6",
       "responseStatus": 200,
@@ -14641,7 +14641,7 @@
     {
       "sourceId": "vspc-kb-page-kb2773",
       "url": "https://www.veeam.com/kb2773",
-      "fetchedAt": "2026-12-09T18:02:10.941Z",
+      "fetchedAt": "2026-12-10T19:49:50.473Z",
       "status": "fetched",
       "digest": "8e45eccd171e831ed7b7997e8ee275e4e6e49069fe151a6c5bd8d6adfb51642d",
       "responseStatus": 200,
@@ -14652,7 +14652,7 @@
     {
       "sourceId": "vspc-kb-page-kb2781",
       "url": "https://www.veeam.com/kb2781",
-      "fetchedAt": "2026-12-09T18:02:05.979Z",
+      "fetchedAt": "2026-12-10T19:49:44.472Z",
       "status": "fetched",
       "digest": "9b42c6c1e80f7970d5ce543532a74ef8e7dd47a07df8604409724c1856bae124",
       "responseStatus": 200,
@@ -14663,7 +14663,7 @@
     {
       "sourceId": "vspc-kb-page-kb2795",
       "url": "https://www.veeam.com/kb2795",
-      "fetchedAt": "2026-12-09T18:02:02.916Z",
+      "fetchedAt": "2026-12-10T19:49:41.474Z",
       "status": "fetched",
       "digest": "94bcaa466ed325d95ab59d586a0182908b1d269357b82b781322247eed90610c",
       "responseStatus": 200,
@@ -14674,7 +14674,7 @@
     {
       "sourceId": "vspc-kb-page-kb2835",
       "url": "https://www.veeam.com/kb2835",
-      "fetchedAt": "2026-12-09T18:01:58.932Z",
+      "fetchedAt": "2026-12-10T19:49:38.488Z",
       "status": "fetched",
       "digest": "4301208cb15a2d5f3fcc3b36e92b780c6f441149352c8048388e940181af692e",
       "responseStatus": 200,
@@ -14685,7 +14685,7 @@
     {
       "sourceId": "vspc-kb-page-kb2902",
       "url": "https://www.veeam.com/kb2902",
-      "fetchedAt": "2026-12-09T18:01:54.511Z",
+      "fetchedAt": "2026-12-10T19:49:32.470Z",
       "status": "fetched",
       "digest": "288d4ddd8bc0492b9d0f932a6842e224e2a7d02f2ded12faec0f55db76900ecb",
       "responseStatus": 200,
@@ -14696,7 +14696,7 @@
     {
       "sourceId": "vspc-kb-page-kb2913",
       "url": "https://www.veeam.com/kb2913",
-      "fetchedAt": "2026-12-09T18:01:56.779Z",
+      "fetchedAt": "2026-12-10T19:49:36.687Z",
       "status": "fetched",
       "digest": "3bf4c4dfe5db7ad7a4e38cabb454deedb59f5983735bfb9c4e05d4515c879d24",
       "responseStatus": 200,
@@ -14707,7 +14707,7 @@
     {
       "sourceId": "vspc-kb-page-kb2934",
       "url": "https://www.veeam.com/kb2934",
-      "fetchedAt": "2026-12-09T18:01:49.960Z",
+      "fetchedAt": "2026-12-10T19:49:29.485Z",
       "status": "fetched",
       "digest": "ffcba30e0aa7a9676460998c0c06a9587b62a760b6ceb03ef36ef4cf2b664fba",
       "responseStatus": 200,
@@ -14718,7 +14718,7 @@
     {
       "sourceId": "vspc-kb-page-kb2960",
       "url": "https://www.veeam.com/kb2960",
-      "fetchedAt": "2026-12-09T18:01:47.907Z",
+      "fetchedAt": "2026-12-10T19:49:26.467Z",
       "status": "fetched",
       "digest": "92d52ec5d91404d7502c16161b7a157fb97132615f3f577e62a0776bd4986d9d",
       "responseStatus": 200,
@@ -14729,7 +14729,7 @@
     {
       "sourceId": "vspc-kb-page-kb3003",
       "url": "https://www.veeam.com/kb3003",
-      "fetchedAt": "2026-12-09T18:01:44.890Z",
+      "fetchedAt": "2026-12-10T19:49:23.472Z",
       "status": "fetched",
       "digest": "217891e084aac93ade631defbc07bd7a311eb9b5132d12a8c9508450ac93cb9f",
       "responseStatus": 200,
@@ -14740,7 +14740,7 @@
     {
       "sourceId": "vspc-kb-page-kb3036",
       "url": "https://www.veeam.com/kb3036",
-      "fetchedAt": "2026-12-09T18:01:41.866Z",
+      "fetchedAt": "2026-12-10T19:49:21.502Z",
       "status": "fetched",
       "digest": "0a7911390355702fe6e760d06f9b46a3913449aa99ffca8ae7c479053bc901b7",
       "responseStatus": 200,
@@ -14751,7 +14751,7 @@
     {
       "sourceId": "vspc-kb-page-kb3040",
       "url": "https://www.veeam.com/kb3040",
-      "fetchedAt": "2026-12-09T18:01:37.924Z",
+      "fetchedAt": "2026-12-10T19:49:17.473Z",
       "status": "fetched",
       "digest": "6141d4dbd0cfac5413b70cd5a3438f8b72131a53f0c879ff13901a72c722e2be",
       "responseStatus": 200,
@@ -14762,7 +14762,7 @@
     {
       "sourceId": "kb3103",
       "url": "https://www.veeam.com/kb3103",
-      "fetchedAt": "2026-12-09T17:59:16.917Z",
+      "fetchedAt": "2026-12-10T19:46:56.434Z",
       "status": "fetched",
       "digest": "218b6d05db9180bab461eb02c08d181fecfcb006b9b0b8b42e03b1afe1db566d",
       "responseStatus": 200,
@@ -14773,7 +14773,7 @@
     {
       "sourceId": "kb3108",
       "url": "https://www.veeam.com/kb3108",
-      "fetchedAt": "2026-12-09T17:59:13.912Z",
+      "fetchedAt": "2026-12-10T19:46:53.426Z",
       "status": "fetched",
       "digest": "6071ea3c80f1de8f88c045919ed6a2d9aaed2010dd8e1febc873576240d4f572",
       "responseStatus": 200,
@@ -14784,7 +14784,7 @@
     {
       "sourceId": "kb3109",
       "url": "https://www.veeam.com/kb3109",
-      "fetchedAt": "2026-12-09T17:59:10.907Z",
+      "fetchedAt": "2026-12-10T19:46:50.304Z",
       "status": "fetched",
       "digest": "61a43e70c6f3892c2e54ac841d46092baad98f94478bff684f8e782e4f8948fe",
       "responseStatus": 200,
@@ -14795,7 +14795,7 @@
     {
       "sourceId": "vspc-kb-page-kb3138",
       "url": "https://www.veeam.com/kb3138",
-      "fetchedAt": "2026-12-09T18:01:35.756Z",
+      "fetchedAt": "2026-12-10T19:49:14.344Z",
       "status": "fetched",
       "digest": "3188f311bb0450427dbcab635dbd2e5b69e9c9982d3dc11c5eed21bf0df7f243",
       "responseStatus": 200,
@@ -14806,7 +14806,7 @@
     {
       "sourceId": "kb3144",
       "url": "https://www.veeam.com/kb3144",
-      "fetchedAt": "2026-12-09T17:59:07.922Z",
+      "fetchedAt": "2026-12-10T19:46:47.424Z",
       "status": "fetched",
       "digest": "adf33fd4bcea056c14481f490a508ef6a93551f8bbaa0becb3d91180f99ad452",
       "responseStatus": 200,
@@ -14817,7 +14817,7 @@
     {
       "sourceId": "vspc-kb-page-kb3158",
       "url": "https://www.veeam.com/kb3158",
-      "fetchedAt": "2026-12-09T18:01:31.959Z",
+      "fetchedAt": "2026-12-10T19:49:11.464Z",
       "status": "fetched",
       "digest": "6cc99a4a807314355a6dadf2872e209fe585c1a47fa4419a3787f06c996af897",
       "responseStatus": 200,
@@ -14828,7 +14828,7 @@
     {
       "sourceId": "vspc-kb-page-kb3170",
       "url": "https://www.veeam.com/kb3170",
-      "fetchedAt": "2026-12-09T18:01:29.839Z",
+      "fetchedAt": "2026-12-10T19:49:08.463Z",
       "status": "fetched",
       "digest": "8f68dc6787af8808f60d5ff7d72429d5b8bc3e8233417ec03bc7c6e4e870a617",
       "responseStatus": 200,
@@ -14839,7 +14839,7 @@
     {
       "sourceId": "vspc-kb-page-kb3200",
       "url": "https://www.veeam.com/kb3200",
-      "fetchedAt": "2026-12-09T18:01:23.896Z",
+      "fetchedAt": "2026-12-10T19:49:02.480Z",
       "status": "fetched",
       "digest": "c908540cd733ada9aff862aaa6d1a59770040248ada50ea2d59a00290e01455b",
       "responseStatus": 200,
@@ -14850,7 +14850,7 @@
     {
       "sourceId": "vspc-kb-page-kb3211",
       "url": "https://www.veeam.com/kb3211",
-      "fetchedAt": "2026-12-09T18:01:26.784Z",
+      "fetchedAt": "2026-12-10T19:49:06.270Z",
       "status": "fetched",
       "digest": "73f7a200429c28e2b1c253f67f97c5179c4cdbeba571f6d209337607d5c7712d",
       "responseStatus": 200,
@@ -14861,7 +14861,7 @@
     {
       "sourceId": "kb3221",
       "url": "https://www.veeam.com/kb3221",
-      "fetchedAt": "2026-12-09T17:59:05.973Z",
+      "fetchedAt": "2026-12-10T19:46:44.431Z",
       "status": "fetched",
       "digest": "0d5b781d38e52e44c790eadc6b0d154117919c4d12b17df9014aae7f3b4280c9",
       "responseStatus": 200,
@@ -14872,7 +14872,7 @@
     {
       "sourceId": "vspc-kb-page-kb3237",
       "url": "https://www.veeam.com/kb3237",
-      "fetchedAt": "2026-12-09T18:01:17.784Z",
+      "fetchedAt": "2026-12-10T19:48:57.409Z",
       "status": "fetched",
       "digest": "cf05cdf9a94ef8c5276a3c12efded4a6e1491a561597ea3f191c0bad9b98e34c",
       "responseStatus": 200,
@@ -14883,7 +14883,7 @@
     {
       "sourceId": "vspc-kb-page-kb3242",
       "url": "https://www.veeam.com/kb3242",
-      "fetchedAt": "2026-12-09T18:01:20.965Z",
+      "fetchedAt": "2026-12-10T19:48:59.467Z",
       "status": "fetched",
       "digest": "56f10f12626c4c2e061eaffa5daad87f2788c00f568b01565ea1d5f4aeaba900",
       "responseStatus": 200,
@@ -14894,7 +14894,7 @@
     {
       "sourceId": "vspc-kb-page-kb4069",
       "url": "https://www.veeam.com/kb4069",
-      "fetchedAt": "2026-12-09T18:01:13.920Z",
+      "fetchedAt": "2026-12-10T19:48:54.451Z",
       "status": "fetched",
       "digest": "f3b06ff5855aacda1d0ca0782144180f7e2b13a89f5a2f42586acb19652ddd60",
       "responseStatus": 200,
@@ -14905,7 +14905,7 @@
     {
       "sourceId": "kb4098",
       "url": "https://www.veeam.com/kb4098",
-      "fetchedAt": "2026-12-09T17:59:43.905Z",
+      "fetchedAt": "2026-12-10T19:47:23.441Z",
       "status": "fetched",
       "digest": "568d1375ac2d8fc927382601cc1f9b5393a20e7bc8f18678fa20d755e02e8a1f",
       "responseStatus": 200,
@@ -14916,7 +14916,7 @@
     {
       "sourceId": "kb4106",
       "url": "https://www.veeam.com/kb4106",
-      "fetchedAt": "2026-12-09T17:59:40.929Z",
+      "fetchedAt": "2026-12-10T19:47:20.315Z",
       "status": "fetched",
       "digest": "2fe8271eade0c1ce561baf252af9d33e8c882f00242819251dfc8782acb19c47",
       "responseStatus": 200,
@@ -14927,7 +14927,7 @@
     {
       "sourceId": "vspc-kb-page-kb4111",
       "url": "https://www.veeam.com/kb4111",
-      "fetchedAt": "2026-12-09T18:01:10.966Z",
+      "fetchedAt": "2026-12-10T19:48:50.468Z",
       "status": "fetched",
       "digest": "ec337a0476e235e399a225b9843b44b52810b92b63df8c9def77e256fcde095c",
       "responseStatus": 200,
@@ -14938,7 +14938,7 @@
     {
       "sourceId": "vspc-kb-page-kb4114",
       "url": "https://www.veeam.com/kb4114",
-      "fetchedAt": "2026-12-09T18:01:08.896Z",
+      "fetchedAt": "2026-12-10T19:48:47.473Z",
       "status": "fetched",
       "digest": "7deab5212b422f7bcb06b2b9ff1d505131aaff4ca9d5a3948d53dfe3d8be426e",
       "responseStatus": 200,
@@ -14949,7 +14949,7 @@
     {
       "sourceId": "vspc-kb-page-kb4116",
       "url": "https://www.veeam.com/kb4116",
-      "fetchedAt": "2026-12-09T18:01:04.941Z",
+      "fetchedAt": "2026-12-10T19:48:45.457Z",
       "status": "fetched",
       "digest": "1a6c00435e5366e52973e89659e63e6cc2a58e5ce84b401cc4b31d490a6126ac",
       "responseStatus": 200,
@@ -14960,7 +14960,7 @@
     {
       "sourceId": "vspc-kb-page-kb4127",
       "url": "https://www.veeam.com/kb4127",
-      "fetchedAt": "2026-12-09T18:01:02.813Z",
+      "fetchedAt": "2026-12-10T19:48:41.346Z",
       "status": "fetched",
       "digest": "309e0fdc026cc2663cbf8c2e797ebfa698713704db25e7b1407ff70c24e27f1c",
       "responseStatus": 200,
@@ -14971,7 +14971,7 @@
     {
       "sourceId": "vspc-kb-page-kb4130",
       "url": "https://www.veeam.com/kb4130",
-      "fetchedAt": "2026-12-09T18:00:59.807Z",
+      "fetchedAt": "2026-12-10T19:48:38.347Z",
       "status": "fetched",
       "digest": "4dcf4dbdf65d291b88c82be10df84908675f5fb7d61aab014f98fb007e3a37ca",
       "responseStatus": 200,
@@ -14982,7 +14982,7 @@
     {
       "sourceId": "vspc-kb-page-kb4132",
       "url": "https://www.veeam.com/kb4132",
-      "fetchedAt": "2026-12-09T18:00:55.954Z",
+      "fetchedAt": "2026-12-10T19:48:35.455Z",
       "status": "fetched",
       "digest": "33c39664ee1e159dcb48e2643c3deabc78a25d47c6fae47f2113d9cf37ffb21e",
       "responseStatus": 200,
@@ -14993,7 +14993,7 @@
     {
       "sourceId": "kb4163",
       "url": "https://www.veeam.com/kb4163",
-      "fetchedAt": "2026-12-09T17:59:01.926Z",
+      "fetchedAt": "2026-12-10T19:46:41.424Z",
       "status": "fetched",
       "digest": "09cdcbf5cd9097bad6e96f16e64df9c674832460bd46f064706464e8626dc736",
       "responseStatus": 200,
@@ -15004,7 +15004,7 @@
     {
       "sourceId": "vspc-kb-page-kb4189",
       "url": "https://www.veeam.com/kb4189",
-      "fetchedAt": "2026-12-09T18:00:52.999Z",
+      "fetchedAt": "2026-12-10T19:48:32.465Z",
       "status": "fetched",
       "digest": "f5c771c2277bc0bd1e98a7335374fcb7e1b1999649f69abbfd931029841571a6",
       "responseStatus": 200,
@@ -15015,7 +15015,7 @@
     {
       "sourceId": "vspc-kb-page-kb4195",
       "url": "https://www.veeam.com/kb4195",
-      "fetchedAt": "2026-12-09T18:00:51.020Z",
+      "fetchedAt": "2026-12-10T19:48:29.467Z",
       "status": "fetched",
       "digest": "9cfe5555cb894b8e233f590bd55b6ff9d2014c6ae3d393821d8f39a3f5ed65a1",
       "responseStatus": 200,
@@ -15026,7 +15026,7 @@
     {
       "sourceId": "vspc-kb-page-kb4210",
       "url": "https://www.veeam.com/kb4210",
-      "fetchedAt": "2026-12-09T18:00:48.259Z",
+      "fetchedAt": "2026-12-10T19:48:26.427Z",
       "status": "fetched",
       "digest": "4e9f8225eb0f0ac64c27c9fc3a67ec68f388d33b256df56089ac61f3d3c3fd07",
       "responseStatus": 200,
@@ -15037,7 +15037,7 @@
     {
       "sourceId": "vspc-kb-page-kb4212",
       "url": "https://www.veeam.com/kb4212",
-      "fetchedAt": "2026-12-09T18:00:44.920Z",
+      "fetchedAt": "2026-12-10T19:48:23.465Z",
       "status": "fetched",
       "digest": "08cf90f33a9993f8a216f43d08dd19dd7302570781669cc0b881ca019cd611ae",
       "responseStatus": 200,
@@ -15048,7 +15048,7 @@
     {
       "sourceId": "vspc-kb-page-kb4223",
       "url": "https://www.veeam.com/kb4223",
-      "fetchedAt": "2026-12-09T18:00:40.952Z",
+      "fetchedAt": "2026-12-10T19:48:20.329Z",
       "status": "fetched",
       "digest": "9c74c8c0cddf2825acb5c5ad53e63caf5819bf84b17def2a69c7d7c3809f396f",
       "responseStatus": 200,
@@ -15059,7 +15059,7 @@
     {
       "sourceId": "kb4231",
       "url": "https://www.veeam.com/kb4231",
-      "fetchedAt": "2026-12-09T17:58:58.920Z",
+      "fetchedAt": "2026-12-10T19:46:38.428Z",
       "status": "fetched",
       "digest": "f928e577ed9d9ddb10da5e7c1e597bac2c2daf32f604601f5cd257ce43d72274",
       "responseStatus": 200,
@@ -15070,7 +15070,7 @@
     {
       "sourceId": "kb4233",
       "url": "https://www.veeam.com/kb4233",
-      "fetchedAt": "2026-12-09T17:58:55.889Z",
+      "fetchedAt": "2026-12-10T19:46:35.463Z",
       "status": "fetched",
       "digest": "74af237ad910c0fafe2906d722f63e1436f8c341b0e5fb8da09a4f142f0cf201",
       "responseStatus": 200,
@@ -15081,7 +15081,7 @@
     {
       "sourceId": "kb4236",
       "url": "https://www.veeam.com/kb4236",
-      "fetchedAt": "2026-12-09T17:58:52.908Z",
+      "fetchedAt": "2026-12-10T19:46:32.297Z",
       "status": "fetched",
       "digest": "1ea429a9a3d52b1f20cda5905755318946877c3498b8ba645e72f47992bab7a0",
       "responseStatus": 200,
@@ -15092,7 +15092,7 @@
     {
       "sourceId": "kb4254",
       "url": "https://www.veeam.com/kb4254",
-      "fetchedAt": "2026-12-09T17:58:49.894Z",
+      "fetchedAt": "2026-12-10T19:46:29.322Z",
       "status": "fetched",
       "digest": "0c030bd77a8a64a84333b0fb4eee5694a8b8f2ae2507e290f2149c80d46213dd",
       "responseStatus": 200,
@@ -15103,7 +15103,7 @@
     {
       "sourceId": "vspc-kb-page-kb4255",
       "url": "https://www.veeam.com/kb4255",
-      "fetchedAt": "2026-12-09T18:00:33.044Z",
+      "fetchedAt": "2026-12-10T19:48:11.452Z",
       "status": "fetched",
       "digest": "63fafba09d9ab73e9075dc659ce071d5327e9edfa361fc51dc5017735e937a0b",
       "responseStatus": 200,
@@ -15114,7 +15114,7 @@
     {
       "sourceId": "kb4261",
       "url": "https://www.veeam.com/kb4261",
-      "fetchedAt": "2026-12-09T17:58:48.094Z",
+      "fetchedAt": "2026-12-10T19:46:26.305Z",
       "status": "fetched",
       "digest": "1de70cb90c6b80077beedf7528b3976afbf8ea3ffbe3dd4c24989074c2198b77",
       "responseStatus": 200,
@@ -15125,7 +15125,7 @@
     {
       "sourceId": "vspc-kb-page-kb4269",
       "url": "https://www.veeam.com/kb4269",
-      "fetchedAt": "2026-12-09T18:00:39.137Z",
+      "fetchedAt": "2026-12-10T19:48:17.356Z",
       "status": "fetched",
       "digest": "bec19320d4a08b8ef24568aab8cb65b33be9db42a81cb985a29aa7091913e347",
       "responseStatus": 200,
@@ -15136,7 +15136,7 @@
     {
       "sourceId": "vspc-kb-page-kb4277",
       "url": "https://www.veeam.com/kb4277",
-      "fetchedAt": "2026-12-09T18:00:35.892Z",
+      "fetchedAt": "2026-12-10T19:48:14.465Z",
       "status": "fetched",
       "digest": "563b2d45835de6106319ff31a282e56fc417387fea2b09c4024636e7f5c3e620",
       "responseStatus": 200,
@@ -15147,7 +15147,7 @@
     {
       "sourceId": "kb4288",
       "url": "https://www.veeam.com/kb4288",
-      "fetchedAt": "2026-12-09T17:58:44.936Z",
+      "fetchedAt": "2026-12-10T19:46:23.422Z",
       "status": "fetched",
       "digest": "2bbed0de4c8592b3d7b9dbebc0ca5b6ce877f29afdb9262d088823a51a003a28",
       "responseStatus": 200,
@@ -15158,7 +15158,7 @@
     {
       "sourceId": "kb4289",
       "url": "https://www.veeam.com/kb4289",
-      "fetchedAt": "2026-12-09T17:58:37.889Z",
+      "fetchedAt": "2026-12-10T19:46:17.416Z",
       "status": "fetched",
       "digest": "3c3551b33e579a5a7443a217154dcd49d3a9bfcdc3f728ffd859e19ca6480122",
       "responseStatus": 200,
@@ -15169,7 +15169,7 @@
     {
       "sourceId": "kb4290",
       "url": "https://www.veeam.com/kb4290",
-      "fetchedAt": "2026-12-09T17:58:40.888Z",
+      "fetchedAt": "2026-12-10T19:46:20.430Z",
       "status": "fetched",
       "digest": "050f4aa55fb953a9398c5c9e2a7f5e3abe79b232a138b2a025c571b814cb101d",
       "responseStatus": 200,
@@ -15180,7 +15180,7 @@
     {
       "sourceId": "vspc-kb-page-kb4311",
       "url": "https://www.veeam.com/kb4311",
-      "fetchedAt": "2026-12-09T18:00:28.916Z",
+      "fetchedAt": "2026-12-10T19:48:08.489Z",
       "status": "fetched",
       "digest": "4eee8f236d19f875d858789105201cfbf47100deda0ff32959c5a4725bf0f822",
       "responseStatus": 200,
@@ -15191,7 +15191,7 @@
     {
       "sourceId": "kb4338",
       "url": "https://www.veeam.com/kb4338",
-      "fetchedAt": "2026-12-09T17:58:36.017Z",
+      "fetchedAt": "2026-12-10T19:46:14.416Z",
       "status": "fetched",
       "digest": "7f4cdee5f4672d4027e063997a907562263cb3bdb3edfdd8d56bf078b6cb2d61",
       "responseStatus": 200,
@@ -15202,7 +15202,7 @@
     {
       "sourceId": "kb4357",
       "url": "https://www.veeam.com/kb4357",
-      "fetchedAt": "2026-12-09T17:59:31.901Z",
+      "fetchedAt": "2026-12-10T19:47:11.314Z",
       "status": "fetched",
       "digest": "9dc58964fa3172ed9c5df0de83b30ab950693609f9bd884acb106b84dcf884ff",
       "responseStatus": 200,
@@ -15213,7 +15213,7 @@
     {
       "sourceId": "kb4358",
       "url": "https://www.veeam.com/kb4358",
-      "fetchedAt": "2026-12-09T17:59:34.926Z",
+      "fetchedAt": "2026-12-10T19:47:14.404Z",
       "status": "fetched",
       "digest": "fa82f0be996aeae044a52e187b8f992c15bc2aef276cc864a7958713c2e221f6",
       "responseStatus": 200,
@@ -15224,7 +15224,7 @@
     {
       "sourceId": "kb4374",
       "url": "https://www.veeam.com/kb4374",
-      "fetchedAt": "2026-12-09T17:58:32.924Z",
+      "fetchedAt": "2026-12-10T19:46:11.419Z",
       "status": "fetched",
       "digest": "d68adf9329a2955127090eb08b39bd53b936fae97a5b10c6955eb38b80ee11b1",
       "responseStatus": 200,
@@ -15235,7 +15235,7 @@
     {
       "sourceId": "kb4424",
       "url": "https://www.veeam.com/kb4424",
-      "fetchedAt": "2026-12-09T17:58:28.882Z",
+      "fetchedAt": "2026-12-10T19:46:08.414Z",
       "status": "fetched",
       "digest": "b89f23e21d911261301d302340c6ca763c5b75a77a0a5aef905f140b95105fa6",
       "responseStatus": 200,
@@ -15246,7 +15246,7 @@
     {
       "sourceId": "vspc-kb-page-kb4431",
       "url": "https://www.veeam.com/kb4431",
-      "fetchedAt": "2026-12-09T18:00:27.222Z",
+      "fetchedAt": "2026-12-10T19:48:05.368Z",
       "status": "fetched",
       "digest": "47d4270fa5f09acfaf82e5bded9617e8ac0d6ce64b27c420d3ed59123111a670",
       "responseStatus": 200,
@@ -15257,7 +15257,7 @@
     {
       "sourceId": "vspc-kb-page-kb4441",
       "url": "https://www.veeam.com/kb4441",
-      "fetchedAt": "2026-12-09T18:00:23.967Z",
+      "fetchedAt": "2026-12-10T19:48:02.450Z",
       "status": "fetched",
       "digest": "38e45c4add621286cbed7b73c4aef8e17325349873959728f6ce9992eb6cf9d8",
       "responseStatus": 200,
@@ -15268,7 +15268,7 @@
     {
       "sourceId": "kb4464",
       "url": "https://www.veeam.com/kb4464",
-      "fetchedAt": "2026-12-09T17:59:37.899Z",
+      "fetchedAt": "2026-12-10T19:47:17.406Z",
       "status": "fetched",
       "digest": "7ce47869ab598a5979d166fdc8471925aac653b60ffef584307c2152dba73bd0",
       "responseStatus": 200,
@@ -15279,7 +15279,7 @@
     {
       "sourceId": "kb4491",
       "url": "https://www.veeam.com/kb4491",
-      "fetchedAt": "2026-12-09T17:58:25.934Z",
+      "fetchedAt": "2026-12-10T19:46:05.426Z",
       "status": "fetched",
       "digest": "a4c4975b1abc0b6bbec231024a3d963511d0ceb788ba3072590b2b21775c5ae0",
       "responseStatus": 200,
@@ -15290,7 +15290,7 @@
     {
       "sourceId": "kb4508",
       "url": "https://www.veeam.com/kb4508",
-      "fetchedAt": "2026-12-09T17:58:23.934Z",
+      "fetchedAt": "2026-12-10T19:46:02.419Z",
       "status": "fetched",
       "digest": "e8baab5604a216fcbf293dadcf918b37b3f34c0b1a65cba0f7bb0ba14a4353ad",
       "responseStatus": 200,
@@ -15301,7 +15301,7 @@
     {
       "sourceId": "vspc-kb-page-kb4509",
       "url": "https://www.veeam.com/kb4509",
-      "fetchedAt": "2026-12-09T18:00:19.914Z",
+      "fetchedAt": "2026-12-10T19:47:59.338Z",
       "status": "fetched",
       "digest": "49bc3cb462388318723e79eb3d06e6101a097840f06ec3b2718667eccae89188",
       "responseStatus": 200,
@@ -15312,7 +15312,7 @@
     {
       "sourceId": "vspc-kb-page-kb4534",
       "url": "https://www.veeam.com/kb4534",
-      "fetchedAt": "2026-12-09T18:00:13.911Z",
+      "fetchedAt": "2026-12-10T19:47:53.447Z",
       "status": "fetched",
       "digest": "e32610696753e6b98222dba3dbfbed9dcf8ef25c8b1697b5cf2b7c9200b2a3ce",
       "responseStatus": 200,
@@ -15323,7 +15323,7 @@
     {
       "sourceId": "vspc-kb-page-kb4539",
       "url": "https://www.veeam.com/kb4539",
-      "fetchedAt": "2026-12-09T18:00:10.910Z",
+      "fetchedAt": "2026-12-10T19:47:50.450Z",
       "status": "fetched",
       "digest": "01f391059eda78f54df78d3ccbfc89e22ec5f40a024970d6df5e64af11912265",
       "responseStatus": 200,
@@ -15334,7 +15334,7 @@
     {
       "sourceId": "kb4541",
       "url": "https://www.veeam.com/kb4541",
-      "fetchedAt": "2026-12-09T17:58:20.912Z",
+      "fetchedAt": "2026-12-10T19:45:59.317Z",
       "status": "fetched",
       "digest": "d848bbf7695c97df0c31568372bf396acdb1d5ac46f5b9c9d5c4a8123fca4c5f",
       "responseStatus": 200,
@@ -15345,7 +15345,7 @@
     {
       "sourceId": "vspc-kb-page-kb4544",
       "url": "https://www.veeam.com/kb4544",
-      "fetchedAt": "2026-12-09T18:00:16.935Z",
+      "fetchedAt": "2026-12-10T19:47:56.450Z",
       "status": "fetched",
       "digest": "453c66a9544fd670193a0b54deaca4c2993545efdaab54d622538cd6777020b8",
       "responseStatus": 200,
@@ -15356,7 +15356,7 @@
     {
       "sourceId": "kb4575",
       "url": "https://www.veeam.com/kb4575",
-      "fetchedAt": "2026-12-09T17:58:17.943Z",
+      "fetchedAt": "2026-12-10T19:45:56.284Z",
       "status": "fetched",
       "digest": "20285c581f4c2cd26bfebc62ca8014e6cf2b5376a5329a14020eae89559db161",
       "responseStatus": 200,
@@ -15367,7 +15367,7 @@
     {
       "sourceId": "kb4581",
       "url": "https://www.veeam.com/kb4581",
-      "fetchedAt": "2026-12-09T17:58:10.898Z",
+      "fetchedAt": "2026-12-10T19:45:50.405Z",
       "status": "fetched",
       "digest": "2f040cc079a7c15ba5ec5c441811e3d10af0b51a818a43924ca0b63f9bb8bef1",
       "responseStatus": 200,
@@ -15378,7 +15378,7 @@
     {
       "sourceId": "kb4582",
       "url": "https://www.veeam.com/kb4582",
-      "fetchedAt": "2026-12-09T17:58:13.909Z",
+      "fetchedAt": "2026-12-10T19:45:53.411Z",
       "status": "fetched",
       "digest": "36cfef1881b481a0847e020c061c5db3d4f6c873b5cc1b1f6ef2b012fecdc280",
       "responseStatus": 200,
@@ -15389,7 +15389,7 @@
     {
       "sourceId": "kb4585",
       "url": "https://www.veeam.com/kb4585",
-      "fetchedAt": "2026-12-09T17:58:07.900Z",
+      "fetchedAt": "2026-12-10T19:45:47.281Z",
       "status": "fetched",
       "digest": "18e3be43959a46faabed06606e3196f882e70e15cea700c32aa54475e8d08032",
       "responseStatus": 200,
@@ -15400,7 +15400,7 @@
     {
       "sourceId": "kb4649",
       "url": "https://www.veeam.com/kb4649",
-      "fetchedAt": "2026-12-09T17:58:04.905Z",
+      "fetchedAt": "2026-12-10T19:45:44.402Z",
       "status": "fetched",
       "digest": "75e92daaf16eb5b39be0dc9c61fd272bb2796c0d43ebb739955a4a134e16e11b",
       "responseStatus": 200,
@@ -15411,7 +15411,7 @@
     {
       "sourceId": "vspc-kb-page-kb4651",
       "url": "https://www.veeam.com/kb4651",
-      "fetchedAt": "2026-12-09T18:00:08.964Z",
+      "fetchedAt": "2026-12-10T19:47:47.445Z",
       "status": "fetched",
       "digest": "8f73669259f225b001ff8990b6c8c50b5090b165109269647189d715bca4c650",
       "responseStatus": 200,
@@ -15422,7 +15422,7 @@
     {
       "sourceId": "vspc-kb-page-kb4670",
       "url": "https://www.veeam.com/kb4670",
-      "fetchedAt": "2026-12-09T18:00:04.943Z",
+      "fetchedAt": "2026-12-10T19:47:44.481Z",
       "status": "fetched",
       "digest": "bfc24cf47822235f5c41a13a338c1e3894e3804bd6b9c3472594ed1473c31fa2",
       "responseStatus": 200,
@@ -15433,7 +15433,7 @@
     {
       "sourceId": "kb4679",
       "url": "https://www.veeam.com/kb4679",
-      "fetchedAt": "2026-12-09T17:57:58.878Z",
+      "fetchedAt": "2026-12-10T19:45:38.400Z",
       "status": "fetched",
       "digest": "2624b5c802ac42f703e44db2b88ed878cc0ca21d36fa822b412326d2a704fbbe",
       "responseStatus": 200,
@@ -15444,7 +15444,7 @@
     {
       "sourceId": "kb4682",
       "url": "https://www.veeam.com/kb4682",
-      "fetchedAt": "2026-12-09T17:58:01.908Z",
+      "fetchedAt": "2026-12-10T19:45:41.405Z",
       "status": "fetched",
       "digest": "6ac647fd3d5af9f8accb16988e5fa919e83713292b64f308da715b145e65c784",
       "responseStatus": 200,
@@ -15455,7 +15455,7 @@
     {
       "sourceId": "kb4693",
       "url": "https://www.veeam.com/kb4693",
-      "fetchedAt": "2026-12-09T17:57:55.877Z",
+      "fetchedAt": "2026-12-10T19:45:35.395Z",
       "status": "fetched",
       "digest": "0e6580b5b653d32012236df682d1ad7c679f0ac217d9eba0cc520c43a9e86ed6",
       "responseStatus": 200,
@@ -15466,7 +15466,7 @@
     {
       "sourceId": "kb4696",
       "url": "https://www.veeam.com/kb4696",
-      "fetchedAt": "2026-12-09T17:59:46.917Z",
+      "fetchedAt": "2026-12-10T19:47:26.346Z",
       "status": "fetched",
       "digest": "861f2107fe3ff88f276a79c9a998e45152dfd226623725de1bae64c9cdfa4b73",
       "responseStatus": 200,
@@ -15477,7 +15477,7 @@
     {
       "sourceId": "kb4709",
       "url": "https://www.veeam.com/kb4709",
-      "fetchedAt": "2026-12-09T17:57:52.873Z",
+      "fetchedAt": "2026-12-10T19:45:32.395Z",
       "status": "fetched",
       "digest": "c1d752f33428840ae246d9d33afe430ce0c588a1f9afcd86efe2a3db8123f0bd",
       "responseStatus": 200,
@@ -15488,7 +15488,7 @@
     {
       "sourceId": "kb4712",
       "url": "https://www.veeam.com/kb4712",
-      "fetchedAt": "2026-12-09T17:57:49.879Z",
+      "fetchedAt": "2026-12-10T19:45:29.303Z",
       "status": "fetched",
       "digest": "37377d0ae347a8d67fd28e0782c2e0df8099d5e909ba42bd313526e7d0dabcba",
       "responseStatus": 200,
@@ -15499,7 +15499,7 @@
     {
       "sourceId": "kb4724",
       "url": "https://www.veeam.com/kb4724",
-      "fetchedAt": "2026-12-09T17:57:46.905Z",
+      "fetchedAt": "2026-12-10T19:45:26.294Z",
       "status": "fetched",
       "digest": "c75a2ed5ea66d3b0521841c53fc3e9c714dc69f262c744923067670be1c84559",
       "responseStatus": 200,
@@ -15510,7 +15510,7 @@
     {
       "sourceId": "kb4738",
       "url": "https://www.veeam.com/kb4738",
-      "fetchedAt": "2026-12-09T17:59:49.935Z",
+      "fetchedAt": "2026-12-10T19:47:29.319Z",
       "status": "fetched",
       "digest": "ddd094b24765ce418bfaf02edfefdaa85f5fdc9e6c6fa97b9beb53d7d14b67b8",
       "responseStatus": 200,
@@ -15521,7 +15521,7 @@
     {
       "sourceId": "kb4743",
       "url": "https://www.veeam.com/kb4743",
-      "fetchedAt": "2026-12-09T17:57:43.872Z",
+      "fetchedAt": "2026-12-10T19:45:23.398Z",
       "status": "fetched",
       "digest": "dc951b956438566ad56eae91e4a19ddbb20d46da399dc55ef0f617c91b4dc860",
       "responseStatus": 200,
@@ -15532,7 +15532,7 @@
     {
       "sourceId": "kb4771",
       "url": "https://www.veeam.com/kb4771",
-      "fetchedAt": "2026-12-09T17:57:40.899Z",
+      "fetchedAt": "2026-12-10T19:45:20.300Z",
       "status": "fetched",
       "digest": "253ec583487494ee846726581eccd840fc3935e19dc5ae77f21804441f2eed2f",
       "responseStatus": 200,
@@ -15543,7 +15543,7 @@
     {
       "sourceId": "vspc-kb-page-kb4788",
       "url": "https://www.veeam.com/kb4788",
-      "fetchedAt": "2026-12-09T18:00:01.938Z",
+      "fetchedAt": "2026-12-10T19:47:41.442Z",
       "status": "fetched",
       "digest": "0752ae51582ea83a94556163b554884cbea85a06aa1fe970ddd14d9b6b16b29b",
       "responseStatus": 200,
@@ -15554,7 +15554,7 @@
     {
       "sourceId": "kb4792",
       "url": "https://www.veeam.com/kb4792",
-      "fetchedAt": "2026-12-09T17:57:37.894Z",
+      "fetchedAt": "2026-12-10T19:45:17.394Z",
       "status": "fetched",
       "digest": "d9a57393a4899bbe8acf714c4106772b75b6defb7070a30bb2bf74c5384e0543",
       "responseStatus": 200,
@@ -15565,7 +15565,7 @@
     {
       "sourceId": "kb4830",
       "url": "https://www.veeam.com/kb4830",
-      "fetchedAt": "2026-12-09T17:57:34.907Z",
+      "fetchedAt": "2026-12-10T19:45:14.389Z",
       "status": "fetched",
       "digest": "92419c147b380514bcab6ffc8dff080567d1fa2a606f6bfd858ad157967a5fa4",
       "responseStatus": 200,
@@ -15576,7 +15576,7 @@
     {
       "sourceId": "kb4831",
       "url": "https://www.veeam.com/kb4831",
-      "fetchedAt": "2026-12-09T17:57:31.880Z",
+      "fetchedAt": "2026-12-10T19:45:11.293Z",
       "status": "fetched",
       "digest": "268a151d1c808244ffaa9829f7b70a4b6d7b1f27df7ae096b4116e28409df36d",
       "responseStatus": 200,
@@ -15587,7 +15587,7 @@
     {
       "sourceId": "kb4852",
       "url": "https://www.veeam.com/kb4852",
-      "fetchedAt": "2026-12-09T17:57:25.877Z",
+      "fetchedAt": "2026-12-10T19:45:05.389Z",
       "status": "fetched",
       "digest": "7bd45c92983402d15be0f0a26b57833ae964929538bc2370f239d000333909dd",
       "responseStatus": 200,
@@ -15598,7 +15598,7 @@
     {
       "sourceId": "kb4853",
       "url": "https://www.veeam.com/kb4853",
-      "fetchedAt": "2026-12-09T17:57:28.869Z",
+      "fetchedAt": "2026-12-10T19:45:08.288Z",
       "status": "fetched",
       "digest": "7465eb0b972c580a35f5feb8ad3ce075725518322206d88aa970546840058e74",
       "responseStatus": 200,
@@ -15609,7 +15609,7 @@
     {
       "sourceId": "kb4856",
       "url": "https://www.veeam.com/kb4856",
-      "fetchedAt": "2026-12-09T17:57:22.870Z",
+      "fetchedAt": "2026-12-10T19:45:02.382Z",
       "status": "fetched",
       "digest": "158e982b24591653955fa7f7d4050ba79eec7ee9b760d4b8801a5622319dabe8",
       "responseStatus": 200,
@@ -15620,7 +15620,7 @@
     {
       "sourceId": "kb4857",
       "url": "https://www.veeam.com/kb4857",
-      "fetchedAt": "2026-12-09T17:59:26.856Z",
+      "fetchedAt": "2026-12-10T19:47:05.433Z",
       "status": "fetched",
       "digest": "9261ff741d4b50db547f31b4c1d38763979a1ff5dc3dda8965478d706c9897be",
       "responseStatus": 200,
@@ -15631,7 +15631,7 @@
     {
       "sourceId": "kb4858",
       "url": "https://www.veeam.com/kb4858",
-      "fetchedAt": "2026-12-09T17:57:19.887Z",
+      "fetchedAt": "2026-12-10T19:44:59.385Z",
       "status": "fetched",
       "digest": "771a334f02ab5b5064ef0dffe3b79af6d93102b293c813a963ea4b3d99502230",
       "responseStatus": 200,
@@ -15642,7 +15642,7 @@
     {
       "sourceId": "kb4869",
       "url": "https://www.veeam.com/kb4869",
-      "fetchedAt": "2026-12-09T17:57:16.871Z",
+      "fetchedAt": "2026-12-10T19:44:56.260Z",
       "status": "fetched",
       "digest": "54ece6f90b4e413fe04da91eda2dde6f68fe4fce8e121a7b2e3d81e806d9e70e",
       "responseStatus": 200,
@@ -15653,7 +15653,7 @@
     {
       "sourceId": "kb4879",
       "url": "https://www.veeam.com/kb4879",
-      "fetchedAt": "2026-12-09T17:57:13.866Z",
+      "fetchedAt": "2026-12-10T19:44:53.380Z",
       "status": "fetched",
       "digest": "84fdd2744c743f2296216fae55315a469258db7da45a17ec53a2746032692d07",
       "responseStatus": 200,
@@ -15664,7 +15664,7 @@
     {
       "sourceId": "kb4892",
       "url": "https://www.veeam.com/kb4892",
-      "fetchedAt": "2026-12-09T17:57:07.896Z",
+      "fetchedAt": "2026-12-10T19:44:47.381Z",
       "status": "fetched",
       "digest": "5df29be3a8d5fe0186738bf95ebc93709717638bdbb589ee60017bc280a3ba2e",
       "responseStatus": 200,
@@ -15675,7 +15675,7 @@
     {
       "sourceId": "kb4893",
       "url": "https://www.veeam.com/kb4893",
-      "fetchedAt": "2026-12-09T17:57:10.874Z",
+      "fetchedAt": "2026-12-10T19:44:50.382Z",
       "status": "fetched",
       "digest": "86df11029ace0fd34c0c32b6e02966712456e223a4a769312598302178f66e5b",
       "responseStatus": 200,
@@ -15686,7 +15686,7 @@
     {
       "sourceId": "kb4902",
       "url": "https://www.veeam.com/kb4902",
-      "fetchedAt": "2026-12-09T17:57:01.862Z",
+      "fetchedAt": "2026-12-10T19:44:41.382Z",
       "status": "fetched",
       "digest": "e0595ba5fa612f1d96cc8ef18579d5dc48c80c1bb934b4e1e85acb11d0420d29",
       "responseStatus": 200,
@@ -15697,7 +15697,7 @@
     {
       "sourceId": "kb4905",
       "url": "https://www.veeam.com/kb4905",
-      "fetchedAt": "2026-12-09T17:57:05.918Z",
+      "fetchedAt": "2026-12-10T19:44:44.378Z",
       "status": "fetched",
       "digest": "0fa78d5c4fcfc21986f49a1f29db0a5e5a66ccde88cc3f112ee30ca20a293223",
       "responseStatus": 200,
@@ -15708,7 +15708,7 @@
     {
       "sourceId": "vspc-kb-page-kb4908",
       "url": "https://www.veeam.com/kb4908",
-      "fetchedAt": "2026-12-09T17:59:58.954Z",
+      "fetchedAt": "2026-12-10T19:47:38.325Z",
       "status": "fetched",
       "digest": "4cdb2c1386926dfc2fbd7f47373a8160226908d31c2b71c5cf8a7107899e79aa",
       "responseStatus": 200,
@@ -15719,7 +15719,7 @@
     {
       "sourceId": "kb4917",
       "url": "https://www.veeam.com/kb4917",
-      "fetchedAt": "2026-12-09T17:56:43.867Z",
+      "fetchedAt": "2026-12-10T19:44:23.261Z",
       "status": "fetched",
       "digest": "39fe5fee2cef3aa6c3bf83612266dfea75ff64b8f1fc2f91993af51cdd52b24d",
       "responseStatus": 200,
@@ -15730,7 +15730,7 @@
     {
       "sourceId": "kb4919",
       "url": "https://www.veeam.com/kb4919",
-      "fetchedAt": "2026-12-09T17:56:37.871Z",
+      "fetchedAt": "2026-12-10T19:44:17.258Z",
       "status": "fetched",
       "digest": "5ab2e3b8063779512cc32e5fb96d43e9326dbbae703e897072424f323ff34d21",
       "responseStatus": 200,
@@ -15741,7 +15741,7 @@
     {
       "sourceId": "kb4920",
       "url": "https://www.veeam.com/kb4920",
-      "fetchedAt": "2026-12-09T17:56:34.876Z",
+      "fetchedAt": "2026-12-10T19:44:14.254Z",
       "status": "fetched",
       "digest": "c503ad31857b966fe8761acb8f9287cbf6b151ee383c5df6c5ab47eccbbe5548",
       "responseStatus": 200,
@@ -15752,7 +15752,7 @@
     {
       "sourceId": "kb4921",
       "url": "https://www.veeam.com/kb4921",
-      "fetchedAt": "2026-12-09T17:56:40.872Z",
+      "fetchedAt": "2026-12-10T19:44:20.256Z",
       "status": "fetched",
       "digest": "32fad0aff62d9e1fbf7ad663b81c262c94787c650c0f46b6b6f8fc58075f1d65",
       "responseStatus": 200,
@@ -15763,7 +15763,7 @@
     {
       "sourceId": "kb4922",
       "url": "https://www.veeam.com/kb4922",
-      "fetchedAt": "2026-12-09T17:56:49.891Z",
+      "fetchedAt": "2026-12-10T19:44:29.254Z",
       "status": "fetched",
       "digest": "06f1d01992765b26010630912ec0aad20089811b226494b37a172867315bbca2",
       "responseStatus": 200,
@@ -15774,7 +15774,7 @@
     {
       "sourceId": "kb4923",
       "url": "https://www.veeam.com/kb4923",
-      "fetchedAt": "2026-12-09T17:56:46.883Z",
+      "fetchedAt": "2026-12-10T19:44:26.260Z",
       "status": "fetched",
       "digest": "2a9bf86afc055ad2efda3f2424b12a31342e6d36f76df606cb61aa75f6620cfd",
       "responseStatus": 200,
@@ -15785,7 +15785,7 @@
     {
       "sourceId": "kb4924",
       "url": "https://www.veeam.com/kb4924",
-      "fetchedAt": "2026-12-09T17:56:52.858Z",
+      "fetchedAt": "2026-12-10T19:44:32.258Z",
       "status": "fetched",
       "digest": "a733e0b714575be1085fefc52a0dafadca25f8671d6efc901a2399f00b28e7c9",
       "responseStatus": 200,
@@ -15796,7 +15796,7 @@
     {
       "sourceId": "kb4925",
       "url": "https://www.veeam.com/kb4925",
-      "fetchedAt": "2026-12-09T17:56:55.860Z",
+      "fetchedAt": "2026-12-10T19:44:35.259Z",
       "status": "fetched",
       "digest": "c2266b86070be2e0570061fcc0aab9cfeea3fbc539c8c0c2196e6f637d74e6f2",
       "responseStatus": 200,
@@ -15807,7 +15807,7 @@
     {
       "sourceId": "kb4926",
       "url": "https://www.veeam.com/kb4926",
-      "fetchedAt": "2026-12-09T17:56:58.859Z",
+      "fetchedAt": "2026-12-10T19:44:38.297Z",
       "status": "fetched",
       "digest": "197738018da07cbe0bf8f54b2eb7aeb11b18e362fb7f29c540ddd8b3d1df318c",
       "responseStatus": 200,
@@ -15818,7 +15818,7 @@
     {
       "sourceId": "vspc-kb-page-kb4930",
       "url": "https://www.veeam.com/kb4930",
-      "fetchedAt": "2026-12-09T17:59:57.081Z",
+      "fetchedAt": "2026-12-10T19:47:35.446Z",
       "status": "fetched",
       "digest": "2e2c10129a85bcf8b5c0b26e797ca1cf24239ddff27c5ced148e6e90d770e552",
       "responseStatus": 200,
@@ -15829,7 +15829,7 @@
     {
       "sourceId": "kb4934",
       "url": "https://www.veeam.com/kb4934",
-      "fetchedAt": "2026-12-09T17:56:31.880Z",
+      "fetchedAt": "2026-12-10T19:44:11.301Z",
       "status": "fetched",
       "digest": "fadff6a9b51a5d64d78e737fe13ba01497c2c24656e681f0be7fcbdcdd044dda",
       "responseStatus": 200,
@@ -15840,7 +15840,7 @@
     {
       "sourceId": "kb4948",
       "url": "https://www.veeam.com/kb4948",
-      "fetchedAt": "2026-12-09T17:56:19.846Z",
+      "fetchedAt": "2026-12-10T19:43:59.253Z",
       "status": "fetched",
       "digest": "304c543a14bea466b1f512e67ca529e4e1d7879cb4639967879f85f9835a25b3",
       "responseStatus": 200,
@@ -15851,7 +15851,7 @@
     {
       "sourceId": "kb4951",
       "url": "https://www.veeam.com/kb4951",
-      "fetchedAt": "2026-12-09T17:56:22.850Z",
+      "fetchedAt": "2026-12-10T19:44:02.380Z",
       "status": "fetched",
       "digest": "34b12f40ecd79d56a02652936aa5c7b946b4a76c6bf55266dadb0d73983559df",
       "responseStatus": 200,
@@ -15862,7 +15862,7 @@
     {
       "sourceId": "vspc-kb-page-kb4952",
       "url": "https://www.veeam.com/kb4952",
-      "fetchedAt": "2026-12-09T17:59:52.937Z",
+      "fetchedAt": "2026-12-10T19:47:32.348Z",
       "status": "fetched",
       "digest": "225c386a25afba43dcf2cd826ae07f09cc79221a8dfdf806ceea18c0e8c8f5af",
       "responseStatus": 200,
@@ -15873,7 +15873,7 @@
     {
       "sourceId": "kb4953",
       "url": "https://www.veeam.com/kb4953",
-      "fetchedAt": "2026-12-09T17:56:28.858Z",
+      "fetchedAt": "2026-12-10T19:44:08.384Z",
       "status": "fetched",
       "digest": "c17f31bb545733027c81362fea6de42186bca7d0c1ba4616bef60a7a16695192",
       "responseStatus": 200,
@@ -15884,7 +15884,7 @@
     {
       "sourceId": "kb4957",
       "url": "https://www.veeam.com/kb4957",
-      "fetchedAt": "2026-12-09T17:56:25.874Z",
+      "fetchedAt": "2026-12-10T19:44:05.381Z",
       "status": "fetched",
       "digest": "36cbc051617e27537646d868458f3d54346cc5e3745fc3625268c0c7d8590612",
       "responseStatus": 200,
@@ -15895,7 +15895,7 @@
     {
       "sourceId": "kb4961",
       "url": "https://www.veeam.com/kb4961",
-      "fetchedAt": "2026-12-09T17:56:13.842Z",
+      "fetchedAt": "2026-12-10T19:43:53.369Z",
       "status": "fetched",
       "digest": "84930baa9e3c7f3e3b994d739f3cd14e1d83310b041b0b5c6148cc93b41112a8",
       "responseStatus": 200,
@@ -15906,7 +15906,7 @@
     {
       "sourceId": "kb4962",
       "url": "https://www.veeam.com/kb4962",
-      "fetchedAt": "2026-12-09T17:56:16.876Z",
+      "fetchedAt": "2026-12-10T19:43:56.246Z",
       "status": "fetched",
       "digest": "d6cd8acb9fc4512b455a243ada10d84e99c3535c7815389ff7ca7770775d6eb4",
       "responseStatus": 200,
@@ -15917,7 +15917,7 @@
     {
       "sourceId": "kb4966",
       "url": "https://www.veeam.com/kb4966",
-      "fetchedAt": "2026-12-09T17:56:10.842Z",
+      "fetchedAt": "2026-12-10T19:43:50.246Z",
       "status": "fetched",
       "digest": "af84510df444a1a94b5386e43b09ce6c9323f2fba68fa0de1aae8c3a3343068a",
       "responseStatus": 200,
@@ -15928,7 +15928,7 @@
     {
       "sourceId": "kb4976",
       "url": "https://www.veeam.com/kb4976",
-      "fetchedAt": "2026-12-09T17:56:07.867Z",
+      "fetchedAt": "2026-12-10T19:43:47.380Z",
       "status": "fetched",
       "digest": "e4efe724e9acc023db4f1ecf58c3422092f8ee39c8d564b93f81400b30c880f9",
       "responseStatus": 200,
@@ -15939,7 +15939,7 @@
     {
       "sourceId": "lifecycle",
       "url": "https://www.veeam.com/product-lifecycle.html",
-      "fetchedAt": "2026-12-09T17:56:04.867Z",
+      "fetchedAt": "2026-12-10T19:43:44.373Z",
       "status": "fetched",
       "digest": "7734a44a69b3730b072d00fdf4c766d37be766a749b46cc27a446deb2656ff5d",
       "responseStatus": 200,
@@ -15950,7 +15950,7 @@
     {
       "sourceId": "vspc-kb-inventory-0",
       "url": "https://www.veeam.com/services/kb-articles?product=VAC&offset=0&limit=100",
-      "fetchedAt": "2026-12-09T17:56:01.856Z",
+      "fetchedAt": "2026-12-10T19:43:41.243Z",
       "status": "fetched",
       "digest": "7065659a2d045d84ca530e6e4d3a3eac9b390ce869e0f343a81a3dcec66cf9c5",
       "responseStatus": 200,
@@ -15961,7 +15961,7 @@
     {
       "sourceId": "security-kb-0",
       "url": "https://www.veeam.com/services/kb-articles?type=security&offset=0&limit=100",
-      "fetchedAt": "2026-12-09T17:55:58.943Z",
+      "fetchedAt": "2026-12-10T19:43:38.444Z",
       "status": "fetched",
       "digest": "c6807a7ed49e08aa0e356dcf9c9fbb5b7a870c93b8d22dcc43e4548ff2e1144f",
       "responseStatus": 200,
@@ -15972,36 +15972,36 @@
     {
       "sourceId": "release-material-vb365-8.0-whats-new",
       "url": "https://www.veeam.com/veeam_backup_m365_8_whats_new_wn.pdf",
-      "fetchedAt": "2026-12-09T18:03:11.948Z",
+      "fetchedAt": "2026-12-10T19:50:51.137Z",
       "status": "fetched",
       "digest": "ea6be9fad023d0655ba38250b4b1a85573e963f4a445e7daf7f6284d189c30a6",
       "responseStatus": 200,
       "headers": {
         "content-type": "application/pdf",
-        "etag": "W/\"ac282-6623745ac4a6b-gzip\"",
-        "last-modified": "Wed, 09 Dec 2026 18:03:11 GMT"
+        "etag": "\"ac282-6624ccfb8d096-gzip\"",
+        "last-modified": "Thu, 10 Dec 2026 19:45:02 GMT"
       }
     },
     {
       "sourceId": "release-material-vspc-9.3-whats-new",
       "url": "https://www.veeam.com/veeam_console_9_3_whats_new_wn.pdf",
-      "fetchedAt": "2026-12-09T18:03:08.896Z",
+      "fetchedAt": "2026-12-10T19:50:48.401Z",
       "status": "fetched",
       "digest": "e52116bf6e3bb7fe30d58cea9b8557b85e1d8e34da82013373d31a4f347850c0",
       "responseStatus": 200,
       "headers": {
         "content-type": "application/pdf",
-        "etag": "\"fa998-662363d59231c-gzip\"",
-        "last-modified": "Wed, 09 Dec 2026 16:49:17 GMT"
+        "etag": "\"fa998-6624a6deb99e9-gzip\"",
+        "last-modified": "Thu, 10 Dec 2026 16:54:31 GMT"
       }
     }
   ],
   "productValidation": [
     {
       "productId": "vbr",
-      "transactionId": "6cd04728fd8b679b4ea7b04cdcd99606c7d6fc7fb9c8621b6716086f1cadeb61",
-      "validatedAt": "2026-12-09T17:59:26.867Z",
-      "attemptedAt": "2026-12-09T17:59:26.867Z",
+      "transactionId": "9c03b3e0ccaa3b6741df19e0f1153beb8ccd8be9ab51c34e427dc6bf099712ec",
+      "validatedAt": "2026-12-10T19:47:05.441Z",
+      "attemptedAt": "2026-12-10T19:47:05.441Z",
       "state": "validated",
       "evidenceIds": [
         "010cddeb5889b5de47f8282088b5f2f1822d316030c7f9e0a26e6275e5651b7f",
@@ -16032,7 +16032,6 @@
         "27c44824e26f7b13158efbd2efc9adbf2560a41f310cff61c3a9c215bbbb5b16",
         "2a738bf1821f40cd04b708f00a1489d33ca10b3e234e708b66b94d4fffc1d288",
         "2ad0312ceb4ab2431fb146bdb24c7a13f9c34bf908d0f0d133f603788126cae8",
-        "2c51ab6e894df03ae6775aa84e84eaffc2248930d02a9c2dd6134ccf27f6d012",
         "2f09d764703a5c32bfad9d1f0915f62697732388048d5a910c43db633e07dd2b",
         "2f7a15b2f16656f8c193f62142d1c4fe86f561339a056abceeef20486bcd881f",
         "30f71c239adc2eb7f05569efe551442f3748f7c23b6cf5330e2a2138618796a4",
@@ -16057,6 +16056,7 @@
         "49c1849af9edc48a48f2d9a9bde2a906507191fe28e9d8d1eb7e449eb7f343c5",
         "4b8dea94bc4817894d4a5940c15ed40204b3f2038c8778ccaad7f5c01e2a7e40",
         "4d0d9dadc4646357adc598f6a62f08907dd84d13fdf0d3c08827989800ba808d",
+        "4e3a90797ca243f6e1ef552af036d5bd19885539ba39410ebe4ba09888a4f86a",
         "4f6c5ab364480c1c2c968857ef50721cb528f2376049f368c17f18345b8bc23a",
         "5276848022e5b7024cebc77b3b9315144f2160bc91c851f583a1cf6fde3bc0bd",
         "52b59a1afc953a77ca47cc4f8b6b6ffd120234f465535a2521b4865ecde24f82",
@@ -16064,16 +16064,13 @@
         "556cd11e994bda2ca60556bbbc3a6aa5973f85e164d3565561e864bdc379d00a",
         "5b62a9b56fccf313f3bfe47a17a55000e326161598e0c5887ed57d9b180f331c",
         "5d70b30d3c8f7bb4d9fe2b6daa27a53f68ebf1f14af5dd6881f736f5c96c0f3d",
-        "5d811d336349e2654ad1b554efce5305bc331a973e193cb94f1374245f3f7d0b",
         "5e548ca166ace81e0cd4836c1872e73b5b80586480e94798b83f5e1d174966bd",
         "5e6176d2dc1964c26f876a961ae7aa4a78dfa90fde54e316cf2982d427c0a0e3",
         "5ef3fa48402502dfa84d6d5273a7fe3fc8f2f351cc93e9bb48fecdf976b0ff76",
         "5f2d55f69d735cd12f8b892ad08ce51500b0389fc2a4588b3c35dccbb5b1cd16",
         "5f6444925746d36ccd2e9914cb99f9cdb8b45221ad2d2fcda7a3768fe884ca07",
         "5fdf17fc7116eb5447ab58cab4c9a35f7b1c1fa3297d8f8868ff4fb24fd484ac",
-        "603c0688f768a9a0f42f3d8eb74d4699fb2df0c08e4f9aeead56f1134d3b0e62",
         "62bb066654227143b497846feb7c844513ac4f9322e520ff7c752c4f169fa705",
-        "654a8ae6c6baee19035e7415a1e4971033b6f642e1e093629a43a2606dafe971",
         "65d771fb36b3efd0cf9e819155d9f4551c36828644092191c4ebf02841fd0ead",
         "6635b5cf2671c38912ce4ca86ef7ec071708647f880793a37e5c5c6ecc77408a",
         "667ac600a3bb7704b8bc29411c65dd7e028f7cd14ebc10e41af911aa10e2e1c7",
@@ -16093,8 +16090,8 @@
         "743ae7b97c676d2c31c5a66f8c564e0f0e63d6a4e6fc95feb21231d7dfeb47b2",
         "75f09252fe1777a4d19b9f9e56360202349e1828ef1b988b81c2bd19df8a6b23",
         "775187c5096d6c6bf2019f414ad7a84e742284fb5747d625fa077c2a5bd310a1",
+        "77db7486ee6bae4cc3b7a9fce809bc3241142542d85ba54b4822a920b137323f",
         "7aaae84a4022908fe877d97f206471adaa23688e144b77e42c9036ab692a8c59",
-        "7dcb50cb7ccf8deffc4027a62e62312a6e70327d3af087529ba6942e50f0a856",
         "7e5b165bec6604f573cbb8c05d514787c507feaecaa34e85008c16a393c2feff",
         "82077655a505a4ce4d2b645b9161bfdf05d8901ef1e8f36afb3dc631fcfddcc3",
         "826895a765b1d993e98bf5c099761222175dce56c5027d30933e25d8d7da5de2",
@@ -16128,6 +16125,7 @@
         "a7dfa2e7ca1c6658b230b46cb6f4ee43d079433e1c00d1b04062668f696fc564",
         "a881a4c8b0917944acce52099f151af91efcc0c9d301bcfb9a4c7c7a2bf9a805",
         "a91c2b6a0778ae75222a9cabadd1a49998799d8c4e642715d71def9db92bfe77",
+        "a944be1b6d197dbc94a7859a51dc6ed8b9e2306b0fff10b6cbbf1beda12b05c9",
         "a9b0d987125c254fcf97ce90effdbb03433c872aeb4928cc246118fa05535a12",
         "ac526c07c48c4cf22b703ec4aeec8b27a715e041cd6aebc73b6de7b9eb6a356d",
         "acbab73078b50300556acbcc807abea4a342184805dcc699b6d4ec76a82a36a4",
@@ -16143,10 +16141,12 @@
         "bac8954b1e36d286122eaa778c84317afad15a8ee4780e1357839c33282b32e9",
         "bb0a59d36508cd5b51336bf031f5305c2b245dc35954f21e8b6794f17b621df1",
         "bbb707912cd24ac83c569681187e46bf00517a9ab02001e22617658448644c9a",
+        "bda93c97af79367b5a2f225085ef0744dd7100a88824176c6b1c9590915ccf59",
         "bdc08d2a322f2954b470fe0dd2c7841aa60f9bdab6f60a435ff27a02b3f62837",
         "be02672ecfe244fb74285ea85aba294c32424e87e845d89f1c99e9506489ff33",
         "be0a999d3bcfcd7e9265f7a2fe338f06b6ff922a8bc77e15cc923fb117bbffe2",
         "bebd91a20f0d5147f0102ccb794bf06486e1cefdf5103bf5908afc03abb676af",
+        "c0abc29e23a239de6ff571dfed14eca38ea895e5d8141578f70aed53bfe6e9f5",
         "c62b204fc16a0486917b8526681301a76f8b32b73deb1b81e3537d3e6cecec05",
         "c6ff07cd63df38fcd2ca3911e83841b9feddd7509ddf9b2daea89bd7c19db4f2",
         "c7805d431d2fdc654819a74443734d00e86f1dfbac0b842c29a56dc3dbf5a202",
@@ -16174,7 +16174,6 @@
         "ddfd6fa2612ccedeea1818da7c772ad287fd8056426e2d80d9963d4e51774bd8",
         "dece64c34ad623e632c4dec5ca168b4ac5c35872264df01a8d02daa2c236fd41",
         "dfffd54d2a8f27faee03c3b65bec03d9c745ab0b3302fdc55c889dd3f33ea3cf",
-        "e1273d5b5faed4f9005c4dcfa5d46e8b361b6ab3a4471982d89ac7badd41fc2d",
         "e1bffbd0ba5beb7fec4ccf182ab57dd221d4e5285575c0413ec95c2487ccfd82",
         "eb3ec284c398b3d3ea390a42350f62158a0a306ef272866e750d3278cee32008",
         "eee489058cc1365a24b9eefd0d8364a1ca373ea04c42bd72ced71c68a8dc7637",
@@ -16183,18 +16182,19 @@
         "f2492fcfec920fbb6325fd77a1cf0bfbc103c0f580807da61645fe3754b9793a",
         "f9f8887a061150ec0861fe665868ac631dd82aeece3d7bc81af9d17c3e229cf6",
         "fb9a1f59799469c8cb7512062c1c8a38a914e26d9ab3cdb0ea5aaadc388ce40f",
+        "fd567890465d71445686301471e2473959914c8d0b4783b97b3e8e371484d57f",
         "fdac08d5811aa9014c95a866037fe91459165389065513280fe66b2c2fc52c6b",
         "fef3b5b76fe77ee03bef3707281b93cdf78c83391e495a6fa4338e2d3f19fba2",
         "ffb08fba20aa4ba4fdd7207e5a988acc0f81a6fb7e954060cc0682d55ede2ce1"
       ],
       "failureCodes": [],
-      "partitionHash": "fe81a7dcc103f69f34dca6e8a8ceca3cbc68739f339730fb3dad4e63dd649aa3"
+      "partitionHash": "c420f28b8928f8234e85c0570123e9c4d861c43827408a530cfc8bfb35d78fcb"
     },
     {
       "productId": "enterprise-manager",
-      "transactionId": "6cd04728fd8b679b4ea7b04cdcd99606c7d6fc7fb9c8621b6716086f1cadeb61",
-      "validatedAt": "2026-12-09T17:59:26.867Z",
-      "attemptedAt": "2026-12-09T17:59:26.867Z",
+      "transactionId": "9c03b3e0ccaa3b6741df19e0f1153beb8ccd8be9ab51c34e427dc6bf099712ec",
+      "validatedAt": "2026-12-10T19:47:05.441Z",
+      "attemptedAt": "2026-12-10T19:47:05.441Z",
       "state": "validated",
       "evidenceIds": [
         "00d0e79d543765bbdc2f432b3e682f6e11a91b7c126d87d2cbd09a37e2ea2e08",
@@ -16227,7 +16227,6 @@
         "24af61a650fd1d8ca6e9719e72445e08c38ed03ed4f26db6e371d6f52b1b76d6",
         "2a738bf1821f40cd04b708f00a1489d33ca10b3e234e708b66b94d4fffc1d288",
         "2b14b688c61d2d87c951160ab47d7525cb28528bac5297cbacb4e5b2808f505a",
-        "2c51ab6e894df03ae6775aa84e84eaffc2248930d02a9c2dd6134ccf27f6d012",
         "2f09d764703a5c32bfad9d1f0915f62697732388048d5a910c43db633e07dd2b",
         "2f7a15b2f16656f8c193f62142d1c4fe86f561339a056abceeef20486bcd881f",
         "30f71c239adc2eb7f05569efe551442f3748f7c23b6cf5330e2a2138618796a4",
@@ -16250,6 +16249,7 @@
         "474435e6c37e8cd05519bd0d7b9daedf1b19f729fee9774382255dc6def76187",
         "499b5d0ffaf74e3823a36ce35a3df47040eba180318b03164ff35901b5b0b897",
         "49c1849af9edc48a48f2d9a9bde2a906507191fe28e9d8d1eb7e449eb7f343c5",
+        "4e3a90797ca243f6e1ef552af036d5bd19885539ba39410ebe4ba09888a4f86a",
         "5276848022e5b7024cebc77b3b9315144f2160bc91c851f583a1cf6fde3bc0bd",
         "54d1dd2c281b93f2114dadafce77e1d73f38f81ed09768dbfc37d6adf94d32e9",
         "556cd11e994bda2ca60556bbbc3a6aa5973f85e164d3565561e864bdc379d00a",
@@ -16258,15 +16258,12 @@
         "59df0ab8818563f83232db6c2c4c492d23c2f1a1db3018e4647c01c86ca7f844",
         "5b62a9b56fccf313f3bfe47a17a55000e326161598e0c5887ed57d9b180f331c",
         "5d70b30d3c8f7bb4d9fe2b6daa27a53f68ebf1f14af5dd6881f736f5c96c0f3d",
-        "5d811d336349e2654ad1b554efce5305bc331a973e193cb94f1374245f3f7d0b",
         "5e548ca166ace81e0cd4836c1872e73b5b80586480e94798b83f5e1d174966bd",
         "5ef3fa48402502dfa84d6d5273a7fe3fc8f2f351cc93e9bb48fecdf976b0ff76",
         "5f2d55f69d735cd12f8b892ad08ce51500b0389fc2a4588b3c35dccbb5b1cd16",
         "5f6444925746d36ccd2e9914cb99f9cdb8b45221ad2d2fcda7a3768fe884ca07",
         "5fdf17fc7116eb5447ab58cab4c9a35f7b1c1fa3297d8f8868ff4fb24fd484ac",
-        "603c0688f768a9a0f42f3d8eb74d4699fb2df0c08e4f9aeead56f1134d3b0e62",
         "62bb066654227143b497846feb7c844513ac4f9322e520ff7c752c4f169fa705",
-        "654a8ae6c6baee19035e7415a1e4971033b6f642e1e093629a43a2606dafe971",
         "65d771fb36b3efd0cf9e819155d9f4551c36828644092191c4ebf02841fd0ead",
         "6635b5cf2671c38912ce4ca86ef7ec071708647f880793a37e5c5c6ecc77408a",
         "667ac600a3bb7704b8bc29411c65dd7e028f7cd14ebc10e41af911aa10e2e1c7",
@@ -16286,9 +16283,9 @@
         "74b82d0b406ba1b0371553392b6c4e8266fb4908af8e9da8fe4a9b188c3f5d7f",
         "75f09252fe1777a4d19b9f9e56360202349e1828ef1b988b81c2bd19df8a6b23",
         "775187c5096d6c6bf2019f414ad7a84e742284fb5747d625fa077c2a5bd310a1",
+        "77db7486ee6bae4cc3b7a9fce809bc3241142542d85ba54b4822a920b137323f",
         "7aaae84a4022908fe877d97f206471adaa23688e144b77e42c9036ab692a8c59",
         "7cefc2fb738ca502ae7889ce6a906aa77652f71c10c3c9c5fefb08b8699450ad",
-        "7dcb50cb7ccf8deffc4027a62e62312a6e70327d3af087529ba6942e50f0a856",
         "82077655a505a4ce4d2b645b9161bfdf05d8901ef1e8f36afb3dc631fcfddcc3",
         "828697a54cdd4fb191ef5529f24db9b938434b2da01e9c2b6ebfca983bc88613",
         "8551288d1dd16b091dc89fd26e3bb2650eb172162414d3bfb4227ed776caedae",
@@ -16316,6 +16313,7 @@
         "a7dfa2e7ca1c6658b230b46cb6f4ee43d079433e1c00d1b04062668f696fc564",
         "a881a4c8b0917944acce52099f151af91efcc0c9d301bcfb9a4c7c7a2bf9a805",
         "a91c2b6a0778ae75222a9cabadd1a49998799d8c4e642715d71def9db92bfe77",
+        "a944be1b6d197dbc94a7859a51dc6ed8b9e2306b0fff10b6cbbf1beda12b05c9",
         "acbab73078b50300556acbcc807abea4a342184805dcc699b6d4ec76a82a36a4",
         "ad1cc54f3179211d55eba7b28ea0215f04bc562dcca5583814e224ea78482377",
         "af81ff4dfcf594996ce6c2a7b7c20487704105d2691407bf85c9681dd2929d7d",
@@ -16331,6 +16329,7 @@
         "bbb707912cd24ac83c569681187e46bf00517a9ab02001e22617658448644c9a",
         "bc6fb78f78e7e343cc2df27c1e21176fcc1ee20fd05e4983b101695634434512",
         "bd4c175d13cdbc0ec6eef018df7d0e05f5c1bac14e186d58db8dcb1f8ac14387",
+        "bda93c97af79367b5a2f225085ef0744dd7100a88824176c6b1c9590915ccf59",
         "bdc08d2a322f2954b470fe0dd2c7841aa60f9bdab6f60a435ff27a02b3f62837",
         "be02672ecfe244fb74285ea85aba294c32424e87e845d89f1c99e9506489ff33",
         "bebd91a20f0d5147f0102ccb794bf06486e1cefdf5103bf5908afc03abb676af",
@@ -16369,17 +16368,18 @@
         "f34d535489a1ba300acf1ff4c182520b319de2ca218827acf9153aaa7d9ea7eb",
         "fb9a1f59799469c8cb7512062c1c8a38a914e26d9ab3cdb0ea5aaadc388ce40f",
         "fd11fffe630f8cc2b2a71a2d4d60bf048e3519557cec332bbc086d3ad2082cce",
+        "fd567890465d71445686301471e2473959914c8d0b4783b97b3e8e371484d57f",
         "fd674429f83a19b760a3a9b0fb12435f7bcfa8aad1399287fcc7468e195b98c2",
         "ffb08fba20aa4ba4fdd7207e5a988acc0f81a6fb7e954060cc0682d55ede2ce1"
       ],
       "failureCodes": [],
-      "partitionHash": "29caeaa825db7a8ef2cac8fea7f402767b6c1c5093b9ab055a047c21eb9c502c"
+      "partitionHash": "6916684f15555c4b792e235fc519102daa2afb013f3cfe4cb07308ea05f9ef2a"
     },
     {
       "productId": "veeam-one",
-      "transactionId": "6cd04728fd8b679b4ea7b04cdcd99606c7d6fc7fb9c8621b6716086f1cadeb61",
-      "validatedAt": "2026-12-09T17:59:26.867Z",
-      "attemptedAt": "2026-12-09T17:59:26.867Z",
+      "transactionId": "9c03b3e0ccaa3b6741df19e0f1153beb8ccd8be9ab51c34e427dc6bf099712ec",
+      "validatedAt": "2026-12-10T19:47:05.441Z",
+      "attemptedAt": "2026-12-10T19:47:05.441Z",
       "state": "validated",
       "evidenceIds": [
         "00d0e79d543765bbdc2f432b3e682f6e11a91b7c126d87d2cbd09a37e2ea2e08",
@@ -16411,7 +16411,6 @@
         "2a738bf1821f40cd04b708f00a1489d33ca10b3e234e708b66b94d4fffc1d288",
         "2ad0312ceb4ab2431fb146bdb24c7a13f9c34bf908d0f0d133f603788126cae8",
         "2b14b688c61d2d87c951160ab47d7525cb28528bac5297cbacb4e5b2808f505a",
-        "2c51ab6e894df03ae6775aa84e84eaffc2248930d02a9c2dd6134ccf27f6d012",
         "2f09d764703a5c32bfad9d1f0915f62697732388048d5a910c43db633e07dd2b",
         "2f7a15b2f16656f8c193f62142d1c4fe86f561339a056abceeef20486bcd881f",
         "30f71c239adc2eb7f05569efe551442f3748f7c23b6cf5330e2a2138618796a4",
@@ -16435,6 +16434,7 @@
         "474435e6c37e8cd05519bd0d7b9daedf1b19f729fee9774382255dc6def76187",
         "4b8dea94bc4817894d4a5940c15ed40204b3f2038c8778ccaad7f5c01e2a7e40",
         "4df455209b97ce556d347ae5cd25257f731e4905a01f5a5dabebe06d41ffca08",
+        "4e3a90797ca243f6e1ef552af036d5bd19885539ba39410ebe4ba09888a4f86a",
         "5276848022e5b7024cebc77b3b9315144f2160bc91c851f583a1cf6fde3bc0bd",
         "54d1dd2c281b93f2114dadafce77e1d73f38f81ed09768dbfc37d6adf94d32e9",
         "556cd11e994bda2ca60556bbbc3a6aa5973f85e164d3565561e864bdc379d00a",
@@ -16443,16 +16443,13 @@
         "59df0ab8818563f83232db6c2c4c492d23c2f1a1db3018e4647c01c86ca7f844",
         "5b62a9b56fccf313f3bfe47a17a55000e326161598e0c5887ed57d9b180f331c",
         "5d70b30d3c8f7bb4d9fe2b6daa27a53f68ebf1f14af5dd6881f736f5c96c0f3d",
-        "5d811d336349e2654ad1b554efce5305bc331a973e193cb94f1374245f3f7d0b",
         "5e548ca166ace81e0cd4836c1872e73b5b80586480e94798b83f5e1d174966bd",
         "5ef3fa48402502dfa84d6d5273a7fe3fc8f2f351cc93e9bb48fecdf976b0ff76",
         "5f2d55f69d735cd12f8b892ad08ce51500b0389fc2a4588b3c35dccbb5b1cd16",
         "5f6444925746d36ccd2e9914cb99f9cdb8b45221ad2d2fcda7a3768fe884ca07",
         "5fdf17fc7116eb5447ab58cab4c9a35f7b1c1fa3297d8f8868ff4fb24fd484ac",
-        "603c0688f768a9a0f42f3d8eb74d4699fb2df0c08e4f9aeead56f1134d3b0e62",
         "62bb066654227143b497846feb7c844513ac4f9322e520ff7c752c4f169fa705",
         "637dd876dd01375e8074857ba692fb0ae2b83331fb737d4ed262bface70a18cb",
-        "654a8ae6c6baee19035e7415a1e4971033b6f642e1e093629a43a2606dafe971",
         "659e530e4371ce94e50d7eb598e29f59f62cbc763d02641995883ffcbd0b8a20",
         "65d771fb36b3efd0cf9e819155d9f4551c36828644092191c4ebf02841fd0ead",
         "6635b5cf2671c38912ce4ca86ef7ec071708647f880793a37e5c5c6ecc77408a",
@@ -16472,9 +16469,9 @@
         "743ae7b97c676d2c31c5a66f8c564e0f0e63d6a4e6fc95feb21231d7dfeb47b2",
         "74b82d0b406ba1b0371553392b6c4e8266fb4908af8e9da8fe4a9b188c3f5d7f",
         "75f09252fe1777a4d19b9f9e56360202349e1828ef1b988b81c2bd19df8a6b23",
+        "77db7486ee6bae4cc3b7a9fce809bc3241142542d85ba54b4822a920b137323f",
         "7aaae84a4022908fe877d97f206471adaa23688e144b77e42c9036ab692a8c59",
         "7cefc2fb738ca502ae7889ce6a906aa77652f71c10c3c9c5fefb08b8699450ad",
-        "7dcb50cb7ccf8deffc4027a62e62312a6e70327d3af087529ba6942e50f0a856",
         "82077655a505a4ce4d2b645b9161bfdf05d8901ef1e8f36afb3dc631fcfddcc3",
         "828697a54cdd4fb191ef5529f24db9b938434b2da01e9c2b6ebfca983bc88613",
         "8375b6cbbacd9f5727a99e3c400bd9621b1d73d53a580dcdb47fbae81e0ec46f",
@@ -16505,6 +16502,7 @@
         "a881a4c8b0917944acce52099f151af91efcc0c9d301bcfb9a4c7c7a2bf9a805",
         "a8989b9aa73cf1ae078b687a631814239b19ea5ac833bad0f2ff51c4e40b360f",
         "a91c2b6a0778ae75222a9cabadd1a49998799d8c4e642715d71def9db92bfe77",
+        "a944be1b6d197dbc94a7859a51dc6ed8b9e2306b0fff10b6cbbf1beda12b05c9",
         "ab51a26adb572d48e23992e77ecb778934821695da4ac31596b06a14f88bb591",
         "acbab73078b50300556acbcc807abea4a342184805dcc699b6d4ec76a82a36a4",
         "ad1cc54f3179211d55eba7b28ea0215f04bc562dcca5583814e224ea78482377",
@@ -16520,6 +16518,7 @@
         "bac8954b1e36d286122eaa778c84317afad15a8ee4780e1357839c33282b32e9",
         "bc6fb78f78e7e343cc2df27c1e21176fcc1ee20fd05e4983b101695634434512",
         "bd4c175d13cdbc0ec6eef018df7d0e05f5c1bac14e186d58db8dcb1f8ac14387",
+        "bda93c97af79367b5a2f225085ef0744dd7100a88824176c6b1c9590915ccf59",
         "bdc08d2a322f2954b470fe0dd2c7841aa60f9bdab6f60a435ff27a02b3f62837",
         "bebd91a20f0d5147f0102ccb794bf06486e1cefdf5103bf5908afc03abb676af",
         "c7073ffe69466a2caeba5312eec6bae9df7b5676f193efeb52acdbf51fd0b12d",
@@ -16558,16 +16557,17 @@
         "f8c48598eb16bec531dcf67eed8589ab53ea6bbc9a273bfcd601fbe713b57b00",
         "fb9a1f59799469c8cb7512062c1c8a38a914e26d9ab3cdb0ea5aaadc388ce40f",
         "fd11fffe630f8cc2b2a71a2d4d60bf048e3519557cec332bbc086d3ad2082cce",
+        "fd567890465d71445686301471e2473959914c8d0b4783b97b3e8e371484d57f",
         "ffb08fba20aa4ba4fdd7207e5a988acc0f81a6fb7e954060cc0682d55ede2ce1"
       ],
       "failureCodes": [],
-      "partitionHash": "1a916df4ae2eaa23cfa447de0d01f2a5c366b454fe6d85ce8b2ee70e40f6a084"
+      "partitionHash": "036b2623838c3de482d7234170a2b1855245bcf74160b45a0df6c5616b33b680"
     },
     {
       "productId": "vro",
-      "transactionId": "6cd04728fd8b679b4ea7b04cdcd99606c7d6fc7fb9c8621b6716086f1cadeb61",
-      "validatedAt": "2026-12-09T17:59:26.867Z",
-      "attemptedAt": "2026-12-09T17:59:26.867Z",
+      "transactionId": "9c03b3e0ccaa3b6741df19e0f1153beb8ccd8be9ab51c34e427dc6bf099712ec",
+      "validatedAt": "2026-12-10T19:47:05.441Z",
+      "attemptedAt": "2026-12-10T19:47:05.441Z",
       "state": "validated",
       "evidenceIds": [
         "00d0e79d543765bbdc2f432b3e682f6e11a91b7c126d87d2cbd09a37e2ea2e08",
@@ -16596,7 +16596,6 @@
         "2a738bf1821f40cd04b708f00a1489d33ca10b3e234e708b66b94d4fffc1d288",
         "2ad0312ceb4ab2431fb146bdb24c7a13f9c34bf908d0f0d133f603788126cae8",
         "2b14b688c61d2d87c951160ab47d7525cb28528bac5297cbacb4e5b2808f505a",
-        "2c51ab6e894df03ae6775aa84e84eaffc2248930d02a9c2dd6134ccf27f6d012",
         "2f09d764703a5c32bfad9d1f0915f62697732388048d5a910c43db633e07dd2b",
         "2f7a15b2f16656f8c193f62142d1c4fe86f561339a056abceeef20486bcd881f",
         "316ef74331132666a4982bfac134f9554298b5aa91136eccd5d7933903507e6d",
@@ -16619,6 +16618,7 @@
         "46c01297f582d35ff1a06838569541e8de25cc5296c5754eb247b97b078a278f",
         "474435e6c37e8cd05519bd0d7b9daedf1b19f729fee9774382255dc6def76187",
         "4df455209b97ce556d347ae5cd25257f731e4905a01f5a5dabebe06d41ffca08",
+        "4e3a90797ca243f6e1ef552af036d5bd19885539ba39410ebe4ba09888a4f86a",
         "5276848022e5b7024cebc77b3b9315144f2160bc91c851f583a1cf6fde3bc0bd",
         "54d1dd2c281b93f2114dadafce77e1d73f38f81ed09768dbfc37d6adf94d32e9",
         "556cd11e994bda2ca60556bbbc3a6aa5973f85e164d3565561e864bdc379d00a",
@@ -16629,16 +16629,13 @@
         "5b62a9b56fccf313f3bfe47a17a55000e326161598e0c5887ed57d9b180f331c",
         "5be574d808f651550a2512428a7af97228f0beac9e170b840fec367f008fa97c",
         "5d70b30d3c8f7bb4d9fe2b6daa27a53f68ebf1f14af5dd6881f736f5c96c0f3d",
-        "5d811d336349e2654ad1b554efce5305bc331a973e193cb94f1374245f3f7d0b",
         "5dc0724fb6211f3fc1d1450a583683dd62f2a8a2775216474b15030f6ea130b7",
         "5dd874f6455a99fb9cf820ff8e2d998962002ea17ef630d71a95a84800a2420b",
         "5e548ca166ace81e0cd4836c1872e73b5b80586480e94798b83f5e1d174966bd",
         "5ef3fa48402502dfa84d6d5273a7fe3fc8f2f351cc93e9bb48fecdf976b0ff76",
         "5f6444925746d36ccd2e9914cb99f9cdb8b45221ad2d2fcda7a3768fe884ca07",
         "5fdf17fc7116eb5447ab58cab4c9a35f7b1c1fa3297d8f8868ff4fb24fd484ac",
-        "603c0688f768a9a0f42f3d8eb74d4699fb2df0c08e4f9aeead56f1134d3b0e62",
         "637dd876dd01375e8074857ba692fb0ae2b83331fb737d4ed262bface70a18cb",
-        "654a8ae6c6baee19035e7415a1e4971033b6f642e1e093629a43a2606dafe971",
         "65d771fb36b3efd0cf9e819155d9f4551c36828644092191c4ebf02841fd0ead",
         "6635b5cf2671c38912ce4ca86ef7ec071708647f880793a37e5c5c6ecc77408a",
         "667ac600a3bb7704b8bc29411c65dd7e028f7cd14ebc10e41af911aa10e2e1c7",
@@ -16659,10 +16656,10 @@
         "74b82d0b406ba1b0371553392b6c4e8266fb4908af8e9da8fe4a9b188c3f5d7f",
         "75f09252fe1777a4d19b9f9e56360202349e1828ef1b988b81c2bd19df8a6b23",
         "775187c5096d6c6bf2019f414ad7a84e742284fb5747d625fa077c2a5bd310a1",
+        "77db7486ee6bae4cc3b7a9fce809bc3241142542d85ba54b4822a920b137323f",
         "784d0f2d872b6d55cda328a38d1231fc81b1af7c720e79ef0860f3e5c49977e3",
         "7aaae84a4022908fe877d97f206471adaa23688e144b77e42c9036ab692a8c59",
         "7cefc2fb738ca502ae7889ce6a906aa77652f71c10c3c9c5fefb08b8699450ad",
-        "7dcb50cb7ccf8deffc4027a62e62312a6e70327d3af087529ba6942e50f0a856",
         "82077655a505a4ce4d2b645b9161bfdf05d8901ef1e8f36afb3dc631fcfddcc3",
         "828697a54cdd4fb191ef5529f24db9b938434b2da01e9c2b6ebfca983bc88613",
         "8551288d1dd16b091dc89fd26e3bb2650eb172162414d3bfb4227ed776caedae",
@@ -16692,6 +16689,7 @@
         "a7dfa2e7ca1c6658b230b46cb6f4ee43d079433e1c00d1b04062668f696fc564",
         "a881a4c8b0917944acce52099f151af91efcc0c9d301bcfb9a4c7c7a2bf9a805",
         "a91c2b6a0778ae75222a9cabadd1a49998799d8c4e642715d71def9db92bfe77",
+        "a944be1b6d197dbc94a7859a51dc6ed8b9e2306b0fff10b6cbbf1beda12b05c9",
         "ac036ab7d5bf28ea5691872b4373aa85760911c8b4b24f96c190221827653bab",
         "acbab73078b50300556acbcc807abea4a342184805dcc699b6d4ec76a82a36a4",
         "ad1cc54f3179211d55eba7b28ea0215f04bc562dcca5583814e224ea78482377",
@@ -16707,6 +16705,7 @@
         "bac8954b1e36d286122eaa778c84317afad15a8ee4780e1357839c33282b32e9",
         "bc6fb78f78e7e343cc2df27c1e21176fcc1ee20fd05e4983b101695634434512",
         "bd4c175d13cdbc0ec6eef018df7d0e05f5c1bac14e186d58db8dcb1f8ac14387",
+        "bda93c97af79367b5a2f225085ef0744dd7100a88824176c6b1c9590915ccf59",
         "bdc08d2a322f2954b470fe0dd2c7841aa60f9bdab6f60a435ff27a02b3f62837",
         "be02672ecfe244fb74285ea85aba294c32424e87e845d89f1c99e9506489ff33",
         "bebd91a20f0d5147f0102ccb794bf06486e1cefdf5103bf5908afc03abb676af",
@@ -16746,16 +16745,17 @@
         "f34d535489a1ba300acf1ff4c182520b319de2ca218827acf9153aaa7d9ea7eb",
         "fb9a1f59799469c8cb7512062c1c8a38a914e26d9ab3cdb0ea5aaadc388ce40f",
         "fd11fffe630f8cc2b2a71a2d4d60bf048e3519557cec332bbc086d3ad2082cce",
+        "fd567890465d71445686301471e2473959914c8d0b4783b97b3e8e371484d57f",
         "ffb08fba20aa4ba4fdd7207e5a988acc0f81a6fb7e954060cc0682d55ede2ce1"
       ],
       "failureCodes": [],
-      "partitionHash": "6c3bda8c3221556919221bcff048ad87db347dd0cb902d5d415eab08dbb7345a"
+      "partitionHash": "e18c94a4af318f8452e4dcdc7d8596943b47951eabc1c0d4bc81e428c7dd15df"
     },
     {
       "productId": "vspc",
-      "transactionId": "6cd04728fd8b679b4ea7b04cdcd99606c7d6fc7fb9c8621b6716086f1cadeb61",
-      "validatedAt": "2026-12-09T17:59:26.867Z",
-      "attemptedAt": "2026-12-09T17:59:26.867Z",
+      "transactionId": "9c03b3e0ccaa3b6741df19e0f1153beb8ccd8be9ab51c34e427dc6bf099712ec",
+      "validatedAt": "2026-12-10T19:47:05.441Z",
+      "attemptedAt": "2026-12-10T19:47:05.441Z",
       "state": "validated",
       "evidenceIds": [
         "00d0e79d543765bbdc2f432b3e682f6e11a91b7c126d87d2cbd09a37e2ea2e08",
@@ -16788,7 +16788,6 @@
         "2a738bf1821f40cd04b708f00a1489d33ca10b3e234e708b66b94d4fffc1d288",
         "2ad0312ceb4ab2431fb146bdb24c7a13f9c34bf908d0f0d133f603788126cae8",
         "2b14b688c61d2d87c951160ab47d7525cb28528bac5297cbacb4e5b2808f505a",
-        "2c51ab6e894df03ae6775aa84e84eaffc2248930d02a9c2dd6134ccf27f6d012",
         "2f09d764703a5c32bfad9d1f0915f62697732388048d5a910c43db633e07dd2b",
         "2f7a15b2f16656f8c193f62142d1c4fe86f561339a056abceeef20486bcd881f",
         "30f71c239adc2eb7f05569efe551442f3748f7c23b6cf5330e2a2138618796a4",
@@ -16816,6 +16815,7 @@
         "49c1849af9edc48a48f2d9a9bde2a906507191fe28e9d8d1eb7e449eb7f343c5",
         "4b8dea94bc4817894d4a5940c15ed40204b3f2038c8778ccaad7f5c01e2a7e40",
         "4df455209b97ce556d347ae5cd25257f731e4905a01f5a5dabebe06d41ffca08",
+        "4e3a90797ca243f6e1ef552af036d5bd19885539ba39410ebe4ba09888a4f86a",
         "5276848022e5b7024cebc77b3b9315144f2160bc91c851f583a1cf6fde3bc0bd",
         "52f0b2a5d16212203744b7b6821245c97a87f494f7d257f06fad5f8f1f8588bf",
         "54d1dd2c281b93f2114dadafce77e1d73f38f81ed09768dbfc37d6adf94d32e9",
@@ -16825,17 +16825,14 @@
         "59df0ab8818563f83232db6c2c4c492d23c2f1a1db3018e4647c01c86ca7f844",
         "5b62a9b56fccf313f3bfe47a17a55000e326161598e0c5887ed57d9b180f331c",
         "5d70b30d3c8f7bb4d9fe2b6daa27a53f68ebf1f14af5dd6881f736f5c96c0f3d",
-        "5d811d336349e2654ad1b554efce5305bc331a973e193cb94f1374245f3f7d0b",
         "5e548ca166ace81e0cd4836c1872e73b5b80586480e94798b83f5e1d174966bd",
         "5ef3fa48402502dfa84d6d5273a7fe3fc8f2f351cc93e9bb48fecdf976b0ff76",
         "5f2d55f69d735cd12f8b892ad08ce51500b0389fc2a4588b3c35dccbb5b1cd16",
         "5fdf17fc7116eb5447ab58cab4c9a35f7b1c1fa3297d8f8868ff4fb24fd484ac",
-        "603c0688f768a9a0f42f3d8eb74d4699fb2df0c08e4f9aeead56f1134d3b0e62",
         "60a4ff6413b994248092cdff777c1f118648a561c78e93ef956facb6f636a782",
         "62bb066654227143b497846feb7c844513ac4f9322e520ff7c752c4f169fa705",
         "637dd876dd01375e8074857ba692fb0ae2b83331fb737d4ed262bface70a18cb",
         "6468dfd51e051fc9a308b5928f62cdb83192e836493217a91c797bd8efc4a4a9",
-        "654a8ae6c6baee19035e7415a1e4971033b6f642e1e093629a43a2606dafe971",
         "65d771fb36b3efd0cf9e819155d9f4551c36828644092191c4ebf02841fd0ead",
         "6635b5cf2671c38912ce4ca86ef7ec071708647f880793a37e5c5c6ecc77408a",
         "667ac600a3bb7704b8bc29411c65dd7e028f7cd14ebc10e41af911aa10e2e1c7",
@@ -16854,9 +16851,9 @@
         "74b82d0b406ba1b0371553392b6c4e8266fb4908af8e9da8fe4a9b188c3f5d7f",
         "757ed6c74d2e5fd369187add37b69d3807b1da5ec692c22de884e1d631345518",
         "775187c5096d6c6bf2019f414ad7a84e742284fb5747d625fa077c2a5bd310a1",
+        "77db7486ee6bae4cc3b7a9fce809bc3241142542d85ba54b4822a920b137323f",
         "7aaae84a4022908fe877d97f206471adaa23688e144b77e42c9036ab692a8c59",
         "7cefc2fb738ca502ae7889ce6a906aa77652f71c10c3c9c5fefb08b8699450ad",
-        "7dcb50cb7ccf8deffc4027a62e62312a6e70327d3af087529ba6942e50f0a856",
         "82077655a505a4ce4d2b645b9161bfdf05d8901ef1e8f36afb3dc631fcfddcc3",
         "86614b624694737becf3cbb08de6993c8900304e6b499cab93de1b6663ae9a69",
         "8a0355c3204d90771f025abc86149454a353104803513f032ca3a3bc2776000a",
@@ -16879,6 +16876,7 @@
         "a3e7beddd187e306432a12fa5391fbccff44dfc851ee5de312815d383ed9e416",
         "a6e4bf1dcfa300ef114e52e1f0822f04f16fcad696baf1159e7de11a317c9a3f",
         "a7dfa2e7ca1c6658b230b46cb6f4ee43d079433e1c00d1b04062668f696fc564",
+        "a944be1b6d197dbc94a7859a51dc6ed8b9e2306b0fff10b6cbbf1beda12b05c9",
         "a9b80cf78753d056f1ed8c718e57171e0bacd7eef8628bf2476c7b6f7a31a676",
         "ad1cc54f3179211d55eba7b28ea0215f04bc562dcca5583814e224ea78482377",
         "ae24adf1f42a2097c0aeb4a1a4e2144ac910bf91bf72db86d2bdd271e8d629c6",
@@ -16895,6 +16893,7 @@
         "bad2948abdb6892aec29b585fd2e54d3434909695af4458e7069780e83f9ec2d",
         "bc6fb78f78e7e343cc2df27c1e21176fcc1ee20fd05e4983b101695634434512",
         "bd4c175d13cdbc0ec6eef018df7d0e05f5c1bac14e186d58db8dcb1f8ac14387",
+        "bda93c97af79367b5a2f225085ef0744dd7100a88824176c6b1c9590915ccf59",
         "bdc08d2a322f2954b470fe0dd2c7841aa60f9bdab6f60a435ff27a02b3f62837",
         "bde26b3fc6811346035aa6b4dd12066fcc94597b24e79ad72d29be46325a02ae",
         "be02672ecfe244fb74285ea85aba294c32424e87e845d89f1c99e9506489ff33",
@@ -16937,16 +16936,17 @@
         "fa9fc97ba6a8712dcadc3c50e181f2eb2028972adb9ea0a5d5c456a3e7d385aa",
         "fb9a1f59799469c8cb7512062c1c8a38a914e26d9ab3cdb0ea5aaadc388ce40f",
         "fd11fffe630f8cc2b2a71a2d4d60bf048e3519557cec332bbc086d3ad2082cce",
+        "fd567890465d71445686301471e2473959914c8d0b4783b97b3e8e371484d57f",
         "ffb08fba20aa4ba4fdd7207e5a988acc0f81a6fb7e954060cc0682d55ede2ce1"
       ],
       "failureCodes": [],
-      "partitionHash": "ce5e048ad9ba62f13dfdddc51ab8ca709ac789c04a8713bcb86a22b47c8430b1"
+      "partitionHash": "715d82e0c2d36010a818099d2f27aa1b1a602c3944bbf04c7ecf2705a8895396"
     },
     {
       "productId": "vb365",
-      "transactionId": "6cd04728fd8b679b4ea7b04cdcd99606c7d6fc7fb9c8621b6716086f1cadeb61",
-      "validatedAt": "2026-12-09T17:59:26.867Z",
-      "attemptedAt": "2026-12-09T17:59:26.867Z",
+      "transactionId": "9c03b3e0ccaa3b6741df19e0f1153beb8ccd8be9ab51c34e427dc6bf099712ec",
+      "validatedAt": "2026-12-10T19:47:05.441Z",
+      "attemptedAt": "2026-12-10T19:47:05.441Z",
       "state": "validated",
       "evidenceIds": [
         "00d0e79d543765bbdc2f432b3e682f6e11a91b7c126d87d2cbd09a37e2ea2e08",
@@ -16980,7 +16980,6 @@
         "2a738bf1821f40cd04b708f00a1489d33ca10b3e234e708b66b94d4fffc1d288",
         "2ad0312ceb4ab2431fb146bdb24c7a13f9c34bf908d0f0d133f603788126cae8",
         "2b14b688c61d2d87c951160ab47d7525cb28528bac5297cbacb4e5b2808f505a",
-        "2c51ab6e894df03ae6775aa84e84eaffc2248930d02a9c2dd6134ccf27f6d012",
         "2d14e578ed5f0676ddb4fcb8e6fc5f7a27c5369a2f8ea6be40f1fc96affa2547",
         "2f09d764703a5c32bfad9d1f0915f62697732388048d5a910c43db633e07dd2b",
         "2f7a15b2f16656f8c193f62142d1c4fe86f561339a056abceeef20486bcd881f",
@@ -17004,6 +17003,7 @@
         "474435e6c37e8cd05519bd0d7b9daedf1b19f729fee9774382255dc6def76187",
         "49c1849af9edc48a48f2d9a9bde2a906507191fe28e9d8d1eb7e449eb7f343c5",
         "4df455209b97ce556d347ae5cd25257f731e4905a01f5a5dabebe06d41ffca08",
+        "4e3a90797ca243f6e1ef552af036d5bd19885539ba39410ebe4ba09888a4f86a",
         "5276848022e5b7024cebc77b3b9315144f2160bc91c851f583a1cf6fde3bc0bd",
         "54d1dd2c281b93f2114dadafce77e1d73f38f81ed09768dbfc37d6adf94d32e9",
         "556cd11e994bda2ca60556bbbc3a6aa5973f85e164d3565561e864bdc379d00a",
@@ -17013,16 +17013,13 @@
         "59df0ab8818563f83232db6c2c4c492d23c2f1a1db3018e4647c01c86ca7f844",
         "5b62a9b56fccf313f3bfe47a17a55000e326161598e0c5887ed57d9b180f331c",
         "5d70b30d3c8f7bb4d9fe2b6daa27a53f68ebf1f14af5dd6881f736f5c96c0f3d",
-        "5d811d336349e2654ad1b554efce5305bc331a973e193cb94f1374245f3f7d0b",
         "5e548ca166ace81e0cd4836c1872e73b5b80586480e94798b83f5e1d174966bd",
         "5ef3fa48402502dfa84d6d5273a7fe3fc8f2f351cc93e9bb48fecdf976b0ff76",
         "5f2d55f69d735cd12f8b892ad08ce51500b0389fc2a4588b3c35dccbb5b1cd16",
         "5f6444925746d36ccd2e9914cb99f9cdb8b45221ad2d2fcda7a3768fe884ca07",
         "5fdf17fc7116eb5447ab58cab4c9a35f7b1c1fa3297d8f8868ff4fb24fd484ac",
-        "603c0688f768a9a0f42f3d8eb74d4699fb2df0c08e4f9aeead56f1134d3b0e62",
         "62bb066654227143b497846feb7c844513ac4f9322e520ff7c752c4f169fa705",
         "637dd876dd01375e8074857ba692fb0ae2b83331fb737d4ed262bface70a18cb",
-        "654a8ae6c6baee19035e7415a1e4971033b6f642e1e093629a43a2606dafe971",
         "65d771fb36b3efd0cf9e819155d9f4551c36828644092191c4ebf02841fd0ead",
         "6635b5cf2671c38912ce4ca86ef7ec071708647f880793a37e5c5c6ecc77408a",
         "683af8cff2d4e44217d2d76dedc0afe941b9cdb22fe223ea4f900102a19c99bf",
@@ -17041,9 +17038,9 @@
         "74b82d0b406ba1b0371553392b6c4e8266fb4908af8e9da8fe4a9b188c3f5d7f",
         "75f09252fe1777a4d19b9f9e56360202349e1828ef1b988b81c2bd19df8a6b23",
         "775187c5096d6c6bf2019f414ad7a84e742284fb5747d625fa077c2a5bd310a1",
+        "77db7486ee6bae4cc3b7a9fce809bc3241142542d85ba54b4822a920b137323f",
         "7aaae84a4022908fe877d97f206471adaa23688e144b77e42c9036ab692a8c59",
         "7cefc2fb738ca502ae7889ce6a906aa77652f71c10c3c9c5fefb08b8699450ad",
-        "7dcb50cb7ccf8deffc4027a62e62312a6e70327d3af087529ba6942e50f0a856",
         "828697a54cdd4fb191ef5529f24db9b938434b2da01e9c2b6ebfca983bc88613",
         "8551288d1dd16b091dc89fd26e3bb2650eb172162414d3bfb4227ed776caedae",
         "86614b624694737becf3cbb08de6993c8900304e6b499cab93de1b6663ae9a69",
@@ -17070,6 +17067,7 @@
         "a7dfa2e7ca1c6658b230b46cb6f4ee43d079433e1c00d1b04062668f696fc564",
         "a881a4c8b0917944acce52099f151af91efcc0c9d301bcfb9a4c7c7a2bf9a805",
         "a91c2b6a0778ae75222a9cabadd1a49998799d8c4e642715d71def9db92bfe77",
+        "a944be1b6d197dbc94a7859a51dc6ed8b9e2306b0fff10b6cbbf1beda12b05c9",
         "a9d97ebaedfcf156db12ec6f6d065ea1dcfedaf436db7f844c8b9410ca79de49",
         "acbab73078b50300556acbcc807abea4a342184805dcc699b6d4ec76a82a36a4",
         "af81ff4dfcf594996ce6c2a7b7c20487704105d2691407bf85c9681dd2929d7d",
@@ -17084,6 +17082,7 @@
         "bac8954b1e36d286122eaa778c84317afad15a8ee4780e1357839c33282b32e9",
         "bc6fb78f78e7e343cc2df27c1e21176fcc1ee20fd05e4983b101695634434512",
         "bd4c175d13cdbc0ec6eef018df7d0e05f5c1bac14e186d58db8dcb1f8ac14387",
+        "bda93c97af79367b5a2f225085ef0744dd7100a88824176c6b1c9590915ccf59",
         "bdc08d2a322f2954b470fe0dd2c7841aa60f9bdab6f60a435ff27a02b3f62837",
         "be02672ecfe244fb74285ea85aba294c32424e87e845d89f1c99e9506489ff33",
         "bebd91a20f0d5147f0102ccb794bf06486e1cefdf5103bf5908afc03abb676af",
@@ -17125,11 +17124,12 @@
         "f34d535489a1ba300acf1ff4c182520b319de2ca218827acf9153aaa7d9ea7eb",
         "fb9a1f59799469c8cb7512062c1c8a38a914e26d9ab3cdb0ea5aaadc388ce40f",
         "fd11fffe630f8cc2b2a71a2d4d60bf048e3519557cec332bbc086d3ad2082cce",
+        "fd567890465d71445686301471e2473959914c8d0b4783b97b3e8e371484d57f",
         "ff4d78addcdd36f4c48ac0ac7263f046140027712ccd0856acb3c72dd9fab756",
         "ffb08fba20aa4ba4fdd7207e5a988acc0f81a6fb7e954060cc0682d55ede2ce1"
       ],
       "failureCodes": [],
-      "partitionHash": "3ef5042e1872bbf6896cf57716ccf2a89a88842d289e776d2546fe1f7b74f9fb"
+      "partitionHash": "8dd42a4e26b2b3e7ee1de39ebfb6c24b1fd91769236af91fea89dcdf4d1e642c"
     }
   ],
   "sourceRevisions": [
@@ -17773,21 +17773,6 @@
       ]
     },
     {
-      "sourceId": "release-materials-vbr",
-      "digest": "bc2d2fb128e7cd2f7f2d8bac537fcf27afe1ba3c6299516bda709b035139923d",
-      "kind": "fetched",
-      "policyHash": "43afd93d01e0f93f22eed251f4445202ec4cce66708c34e174a1890316afe176",
-      "id": "2c51ab6e894df03ae6775aa84e84eaffc2248930d02a9c2dd6134ccf27f6d012",
-      "validatedConsumers": [
-        "enterprise-manager",
-        "vb365",
-        "vbr",
-        "veeam-one",
-        "vro",
-        "vspc"
-      ]
-    },
-    {
       "sourceId": "kb4103",
       "digest": "c9eb36b02feb476b47a11560074b94833f072a483a9b7c3e3e77ba92a09ddf50",
       "definitionHash": "c9eb36b02feb476b47a11560074b94833f072a483a9b7c3e3e77ba92a09ddf50",
@@ -18317,6 +18302,21 @@
       ]
     },
     {
+      "sourceId": "release-materials-vbr",
+      "digest": "4dc6ca54cc7bb85056c06e86a5cf8a0c86cdef0f90d82488498ba13ed3eb9fb4",
+      "kind": "fetched",
+      "policyHash": "43afd93d01e0f93f22eed251f4445202ec4cce66708c34e174a1890316afe176",
+      "id": "4e3a90797ca243f6e1ef552af036d5bd19885539ba39410ebe4ba09888a4f86a",
+      "validatedConsumers": [
+        "enterprise-manager",
+        "vb365",
+        "vbr",
+        "veeam-one",
+        "vro",
+        "vspc"
+      ]
+    },
+    {
       "sourceId": "kb4236",
       "digest": "1ea429a9a3d52b1f20cda5905755318946877c3498b8ba645e72f47992bab7a0",
       "definitionHash": "bd200e939f4c10f63dcda501e875d2aac0e90db8a15b0f22bf2ced1430844290",
@@ -18489,21 +18489,6 @@
       ]
     },
     {
-      "sourceId": "release-materials-veeam-one",
-      "digest": "1e33956bdb4c2be74884331af3df701dab095ac627a24fe68ce45d883063d327",
-      "kind": "fetched",
-      "policyHash": "43afd93d01e0f93f22eed251f4445202ec4cce66708c34e174a1890316afe176",
-      "id": "5d811d336349e2654ad1b554efce5305bc331a973e193cb94f1374245f3f7d0b",
-      "validatedConsumers": [
-        "enterprise-manager",
-        "vb365",
-        "vbr",
-        "veeam-one",
-        "vro",
-        "vspc"
-      ]
-    },
-    {
       "sourceId": "release-material-vro-13-2-release-notes",
       "digest": "16a9cacf8c1f676eee5201d92d4c80eb923697d0a479b04962cb79214b87cfa3",
       "definitionHash": "0968c398d10f5be551e39e03436c810adeb72ed0c3b422464b1f31049f859fd2",
@@ -18610,21 +18595,6 @@
       ]
     },
     {
-      "sourceId": "release-material-vbr-13.2-release-notes",
-      "digest": "31664523a3e9f647ced13282d8302cfceefe0d96cc9e540670c43c74593a2734",
-      "kind": "fetched",
-      "policyHash": "43afd93d01e0f93f22eed251f4445202ec4cce66708c34e174a1890316afe176",
-      "id": "603c0688f768a9a0f42f3d8eb74d4699fb2df0c08e4f9aeead56f1134d3b0e62",
-      "validatedConsumers": [
-        "enterprise-manager",
-        "vb365",
-        "vbr",
-        "veeam-one",
-        "vro",
-        "vspc"
-      ]
-    },
-    {
       "sourceId": "release-material-vspc-9-2-whats-new",
       "digest": "f52ee6eb20b8467e128fcead6b702ae31b864a6921a0d705c7aed54889dbe276",
       "definitionHash": "f52ee6eb20b8467e128fcead6b702ae31b864a6921a0d705c7aed54889dbe276",
@@ -18670,22 +18640,6 @@
       "policyHash": "43afd93d01e0f93f22eed251f4445202ec4cce66708c34e174a1890316afe176",
       "id": "6468dfd51e051fc9a308b5928f62cdb83192e836493217a91c797bd8efc4a4a9",
       "validatedConsumers": [
-        "vspc"
-      ]
-    },
-    {
-      "sourceId": "cisa-kev",
-      "digest": "2772fdc73df81b32296918973ecf797ed865dfbafd96398d99ad4060a964b474",
-      "definitionHash": "cd902d9f71ae3f4b9b37883dff77e5da906a7d1ea981d779c6ab4914de3653f3",
-      "kind": "fetched",
-      "policyHash": "43afd93d01e0f93f22eed251f4445202ec4cce66708c34e174a1890316afe176",
-      "id": "654a8ae6c6baee19035e7415a1e4971033b6f642e1e093629a43a2606dafe971",
-      "validatedConsumers": [
-        "enterprise-manager",
-        "vb365",
-        "vbr",
-        "veeam-one",
-        "vro",
         "vspc"
       ]
     },
@@ -19045,6 +18999,21 @@
       ]
     },
     {
+      "sourceId": "release-material-vbr-13.2-release-notes",
+      "digest": "31c187cbffa71578676051470eeaa04f5099b9bb0175feab446e7e63fd61d552",
+      "kind": "fetched",
+      "policyHash": "43afd93d01e0f93f22eed251f4445202ec4cce66708c34e174a1890316afe176",
+      "id": "77db7486ee6bae4cc3b7a9fce809bc3241142542d85ba54b4822a920b137323f",
+      "validatedConsumers": [
+        "enterprise-manager",
+        "vb365",
+        "vbr",
+        "veeam-one",
+        "vro",
+        "vspc"
+      ]
+    },
+    {
       "sourceId": "release-material-vbr-13-0-whats-new",
       "digest": "cb2cb3d6efe4fb4601808dacf451861afcea9a80f1d524fa382b8385d387a495",
       "definitionHash": "11403f5d22ebf6d4151d5c36a3b07f63a0d8a46f5dbef74a8965db9243f7561e",
@@ -19079,21 +19048,6 @@
       "validatedConsumers": [
         "enterprise-manager",
         "vb365",
-        "veeam-one",
-        "vro",
-        "vspc"
-      ]
-    },
-    {
-      "sourceId": "release-materials-vb365",
-      "digest": "e474e1a1cdc407a83eea28d273a719e9940dbe95aafa7d4d0283e8067371be60",
-      "kind": "fetched",
-      "policyHash": "43afd93d01e0f93f22eed251f4445202ec4cce66708c34e174a1890316afe176",
-      "id": "7dcb50cb7ccf8deffc4027a62e62312a6e70327d3af087529ba6942e50f0a856",
-      "validatedConsumers": [
-        "enterprise-manager",
-        "vb365",
-        "vbr",
         "veeam-one",
         "vro",
         "vspc"
@@ -19671,6 +19625,21 @@
       ]
     },
     {
+      "sourceId": "release-materials-veeam-one",
+      "digest": "63fc01cb271721d77552d0484f282fe35d6b8c0e119d2550402c18a56900c0f9",
+      "kind": "fetched",
+      "policyHash": "43afd93d01e0f93f22eed251f4445202ec4cce66708c34e174a1890316afe176",
+      "id": "a944be1b6d197dbc94a7859a51dc6ed8b9e2306b0fff10b6cbbf1beda12b05c9",
+      "validatedConsumers": [
+        "enterprise-manager",
+        "vb365",
+        "vbr",
+        "veeam-one",
+        "vro",
+        "vspc"
+      ]
+    },
+    {
       "sourceId": "kb4712",
       "digest": "37377d0ae347a8d67fd28e0782c2e0df8099d5e909ba42bd313526e7d0dabcba",
       "definitionHash": "c3a7c640423e7022adad99181d3e83d0e51a1587abed6e95fa6440dab7414534",
@@ -20008,6 +19977,22 @@
       ]
     },
     {
+      "sourceId": "cisa-kev",
+      "digest": "b26039de3706266456186c8e8325a1f189d018f18afd884020ceb018a6c6c436",
+      "definitionHash": "cd902d9f71ae3f4b9b37883dff77e5da906a7d1ea981d779c6ab4914de3653f3",
+      "kind": "fetched",
+      "policyHash": "43afd93d01e0f93f22eed251f4445202ec4cce66708c34e174a1890316afe176",
+      "id": "bda93c97af79367b5a2f225085ef0744dd7100a88824176c6b1c9590915ccf59",
+      "validatedConsumers": [
+        "enterprise-manager",
+        "vb365",
+        "vbr",
+        "veeam-one",
+        "vro",
+        "vspc"
+      ]
+    },
+    {
       "sourceId": "security-kb-0",
       "digest": "c6807a7ed49e08aa0e356dcf9c9fbb5b7a870c93b8d22dcc43e4548ff2e1144f",
       "kind": "fetched",
@@ -20071,6 +20056,17 @@
         "veeam-one",
         "vro",
         "vspc"
+      ]
+    },
+    {
+      "sourceId": "release-material-vbr-13-2-release-notes",
+      "digest": "31c187cbffa71578676051470eeaa04f5099b9bb0175feab446e7e63fd61d552",
+      "definitionHash": "2426c9d59c107b6edea5a93793c9119463e046bc987eee7b4eb3da52993610d5",
+      "kind": "fetched",
+      "policyHash": "43afd93d01e0f93f22eed251f4445202ec4cce66708c34e174a1890316afe176",
+      "id": "c0abc29e23a239de6ff571dfed14eca38ea895e5d8141578f70aed53bfe6e9f5",
+      "validatedConsumers": [
+        "vbr"
       ]
     },
     {
@@ -20659,17 +20655,6 @@
       ]
     },
     {
-      "sourceId": "release-material-vbr-13-2-release-notes",
-      "digest": "31664523a3e9f647ced13282d8302cfceefe0d96cc9e540670c43c74593a2734",
-      "definitionHash": "151a64553e91c864db449dbb17ec3bd395140da332c8bd1e97c4e4c8794479e0",
-      "kind": "fetched",
-      "policyHash": "43afd93d01e0f93f22eed251f4445202ec4cce66708c34e174a1890316afe176",
-      "id": "e1273d5b5faed4f9005c4dcfa5d46e8b361b6ab3a4471982d89ac7badd41fc2d",
-      "validatedConsumers": [
-        "vbr"
-      ]
-    },
-    {
       "sourceId": "vspc-kb-page-kb3211",
       "digest": "73f7a200429c28e2b1c253f67f97c5179c4cdbeba571f6d209337607d5c7712d",
       "kind": "fetched",
@@ -20923,6 +20908,21 @@
       "validatedConsumers": [
         "enterprise-manager",
         "vb365",
+        "veeam-one",
+        "vro",
+        "vspc"
+      ]
+    },
+    {
+      "sourceId": "release-materials-vb365",
+      "digest": "dfbf1a318dbc7b5ab7b65185be76f5dcf0ab85bccf83ff193dcf68beff05b6b4",
+      "kind": "fetched",
+      "policyHash": "43afd93d01e0f93f22eed251f4445202ec4cce66708c34e174a1890316afe176",
+      "id": "fd567890465d71445686301471e2473959914c8d0b4783b97b3e8e371484d57f",
+      "validatedConsumers": [
+        "enterprise-manager",
+        "vb365",
+        "vbr",
         "veeam-one",
         "vro",
         "vspc"
