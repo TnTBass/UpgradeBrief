@@ -92,10 +92,11 @@ const december = (await readFile(new URL('./fixtures/catalog-repair/2026-12-04-k
 const decemberArticle = { ...article, before: article.after, after: december,
   acceptedPageState: { ...article.acceptedPageState, contentFingerprint: article.afterHash } }
 const novemberData = repair.reviewedData
-const decemberSpec = currentData.observationSpecs.kb4966
 const decemberChange = applyComponentChange(decemberArticle, novemberData)
 assert.ok(decemberChange)
-assert.deepEqual(decemberChange.reviewedData.observationSpecs.kb4966, decemberSpec)
+const decemberSpec = decemberChange.reviewedData.observationSpecs.kb4966
+assert.equal(decemberSpec.contentFingerprint, 'sha256:a408f3e8896ec0ee572683f77696d6bb2476e48e3eab7e10a1353128cac253e8')
+assert.deepEqual(decemberSpec.componentAdvisory.vbrReleaseGuidance, currentData.observationSpecs.kb4966.componentAdvisory.vbrReleaseGuidance)
 assert.deepEqual(reviewedComponentScope({ articleId: 'kb4966', text: december, previousText: article.after, policy: decemberSpec }),
   { productIds: ['vbr', 'vro'], hasOutOfScopeProduct: true })
 const novemberBaseline = { schemaVersion: 1, articles: { kb4966: createSecurityReviewBaseline('kb4966', article.after, article.afterHash) } }

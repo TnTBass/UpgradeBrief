@@ -1,0 +1,29 @@
+# December 15 catalog source review
+
+[Issue #54](https://github.com/TnTBass/UpgradeBrief/issues/54) and Paperclip EXP-42 traced the failed refresh to the reviewed KB4966 content gate. The repair run retained the accepted catalog after finding additional source changes that required review. Implementation starts at `d380ca719a1afa92e62c183161af8310f9df8d67`.
+
+All five normalized official pages matched the [December 15 Actions capture](https://github.com/TnTBass/UpgradeBrief/actions/runs/49682926253/artifacts/16945868679) and [pinned repair evidence](https://github.com/TnTBass/UpgradeBrief/blob/536aa569cc0d081fee715f9b432d9dac7d097d59/docs/catalog-repairs/1811ff8185c0eb3aec12d5bf71df2727e09a31774aca35c0eeb07941418a0a6a.json) byte for byte. The capture is timestamped December 16 at 00:31:22 UTC. Exact before and after SHA-256 values are in the [regression fixture](../../scripts/fixtures/catalog-repair/2026-12-15-source-review.json).
+
+| Source | Reviewed result |
+| --- | --- |
+| [KB4966](https://www.veeam.com/kb4966) | VBR 12.3.2 P5, build `12.3.2.5029`, supplies the patched Linux helper image and Linux recovery-media ISO. Redeploy any persistent helper appliances after patching and replace pre-update recovery media. The 12.3 affected build range ends immediately before P5. The Azure database alternative applies to helpers recorded as `13.1.2.57`. The 13.0.3 upgrade, 13.1 kernel/private-fix and Cloud Connect procedures, 13.2 platform fix, and embedded VRO private-fix guidance retain their own conditions. [KB2680](https://www.veeam.com/kb2680) and [KB4696](https://www.veeam.com/kb4696) corroborate P5. |
+| [KB4856](https://www.veeam.com/kb4856) | The VSPC 9.4.0.37477 section adds dependency updates. The inventory gate requires an exact before fingerprint, both exact after fingerprints, and unchanged CVE and catalog models. The six existing CVEs are retained. The scoped inventory fingerprint changes from `c73d91235589f32586f7859ce2bad2dbec4155d0f1abeffa23f5183f1cda463e` to `0633d216a449ca5371ba648d04f741576f17eb7931fa4a0e2f19e195a263d2fc`. |
+| [KB4948](https://www.veeam.com/kb4948) | The labelled Last Modified date advances from December 1 to December 15. Existing date equivalence handles it and the tests require publication-date and remediation changes to fail continuity. |
+| [KB4951](https://www.veeam.com/kb4951) | The Product metadata adds version 13. The maintained Veeam ONE parser still produces the same nine CVEs, branch scopes, and fixed build `13.1.0.7940`. |
+| [KB4981](https://www.veeam.com/kb4981) | Dedicated VRO advisory for CVE-2026-105478. It applies to version 13 builds through `13.1.0.483` inclusive. The fixed build is `13.1.2.25`, corroborated by [KB4358](https://www.veeam.com/kb4358). The separate embedded-component finding from KB4966 retains its own instructions at that build. |
+
+The KB4966 P5 transition requires maintained review. The staged policy names the reviewed fingerprint, and the refresh installs the accepted page state and baseline together after validation. Automatic repair continues to reject private-fix withdrawals and unreviewed changes to mitigation, component scope or patch boundaries. The [November component review](2026-11-19-component-redeployment.md) records the previous procedure checks.
+
+## VSPC upgrade guidance
+
+The initial atomic refresh passed source continuity and stopped when KB4464 recommended build `9.4.0.37477` and the configured upgrade guide still targeted 9.3. The official 9.4 guide supports upgrading from 9.3 but names `9.2.1.3875` as the 9.2 prerequisite. KB4464 and KB4788 list `9.2.1.33875`. [Version 9.4 upgrade guide](https://helpcenter.veeam.com/docs/vac/deployment/upgrade.html?ver=9.4) · [KB4464](https://www.veeam.com/kb4464) · [KB4788](https://www.veeam.com/kb4788)
+
+The adapter uses the exact reviewed 9.4 guide for the 9.3 → 9.4 hop. Older documented routes still use the [version 9.3 upgrade guide](https://helpcenter.veeam.com/docs/vac/deployment/upgrade.html?ver=9.3), including the existing 9.1 intermediate for 9.0 deployments. Those routes continue from the documented 9.3 Patch 1 hop to 9.4. A new 9.2 → 9.4 direct route requires corrected vendor guidance. Other unrecognized upgrade targets continue to fail validation.
+
+## Local verification
+
+The production-mode local refresh completed at the catalog assembly timestamp `2026-12-16T01:36:49.873Z`. All six partitions validated and the atomic shadow comparison passed. The run fetched 68 security article pages, 72 VSPC inventory pages, 10 release documents and 14 official VSPC CVE records. The accepted page states and baselines were installed together. The [generated snapshot](../../src/data/catalog.snapshot.json) has catalog SHA-256 `b33c2fc68cd7a9735fb1f9e21976e87c827240b43a5be4c3700b949934fac991` and refresh policy SHA-256 `0651a496dc541f73c5a04025abfe4719774bed819235825c594102a8b90c7465`.
+
+The generated diff adds the VBR and Enterprise Manager P5 build entries, VSPC 9.4, and the single KB4981 finding. It updates the KB4966 VBR finding and generates nine VSPC 9.4 routes. The catalog retains every previous security finding, including the separate KB4966 VRO remediation. KB4856 retains its six CVEs and prior catalog fingerprint.
+
+The local `npm run verify:catalog-repair` gate passed all 38 checks on the generated snapshot, including 127 application tests. Integration review, exact-commit GitHub verification and production hash readback remain release steps.

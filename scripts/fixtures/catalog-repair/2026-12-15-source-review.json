@@ -1,0 +1,314 @@
+{
+  "kb4856": {
+    "beforeHash": "sha256:fe76416ebe76c1be97d3d7b717bdd4ed6d06556b5076536da47d83720d4949ff",
+    "afterHash": "sha256:418f0d50f27916cf1ae3ff75ec37a5ae89d135429388855bbe9687e61eb44822",
+    "acceptedInventoryState": {
+      "articleId": "kb4856",
+      "observedCveIds": [
+        "CVE-2026-32998",
+        "CVE-2026-58067",
+        "CVE-2026-58071",
+        "CVE-2026-58072",
+        "CVE-2026-58073",
+        "CVE-2026-64635"
+      ],
+      "securityFingerprint": "sha256:c73d91235589f32586f7859ce2bad2dbec4155d0f1abeffa23f5183f1cda463e",
+      "securityFingerprintVersion": 3,
+      "catalogFingerprint": "sha256:0acbfbffdc842dea7cfbed9e85b3aef4bf30bfe41cdafe8cd99af2eb171fcf30"
+    },
+    "acceptedFindings": [
+      {
+        "id": "vspc-cve-2026-58073",
+        "productId": "vspc",
+        "title": "A vulnerability in Veeam Service Provider Console allowing an unauthenticated attacker to impersonate a managed agent and obtain that agent's credentials.",
+        "cves": [
+          "CVE-2026-58073"
+        ],
+        "affectedReleaseIds": [
+          "vspc-8.1",
+          "vspc-build-4-0-0-4877",
+          "vspc-build-4-0-0-4911",
+          "vspc-build-4-0-0-4914",
+          "vspc-build-5-0-0-6726",
+          "vspc-build-5-0-0-6838",
+          "vspc-build-5-0-0-6883",
+          "vspc-build-5-0-0-6959",
+          "vspc-build-5-0-0-7151",
+          "vspc-build-6-0-0-7739",
+          "vspc-build-6-0-0-8787",
+          "vspc-build-7-0-0-12777",
+          "vspc-build-7-0-0-13157",
+          "vspc-build-7-0-0-14271",
+          "vspc-build-7-0-0-18899",
+          "vspc-build-7-0-0-19551",
+          "vspc-build-8-0-0-16877",
+          "vspc-build-8-0-0-18054",
+          "vspc-build-8-0-0-19236",
+          "vspc-build-8-0-0-19552",
+          "vspc-build-8-1-0-21377",
+          "vspc-build-8-1-0-21999"
+        ],
+        "affectedBuildRanges": [
+          {
+            "versionPrefix": "9.",
+            "throughBuild": "9.2.1.33875"
+          }
+        ],
+        "fixedReleaseId": "vspc-build-9-3-0-35057",
+        "cvssScore": 9.5,
+        "isCisaKev": false,
+        "conditions": [],
+        "sourceIds": [
+          "cve-record-cve-2026-58073",
+          "kb4856",
+          "kb4893",
+          "security-kb"
+        ]
+      },
+      {
+        "id": "vspc-cve-2026-58072",
+        "productId": "vspc",
+        "title": "A vulnerability in Veeam Service Provider Console allowing arbitrary file write on the management server, which can lead to remote code execution.",
+        "cves": [
+          "CVE-2026-58072"
+        ],
+        "affectedReleaseIds": [
+          "vspc-8.1",
+          "vspc-build-4-0-0-4877",
+          "vspc-build-4-0-0-4911",
+          "vspc-build-4-0-0-4914",
+          "vspc-build-5-0-0-6726",
+          "vspc-build-5-0-0-6838",
+          "vspc-build-5-0-0-6883",
+          "vspc-build-5-0-0-6959",
+          "vspc-build-5-0-0-7151",
+          "vspc-build-6-0-0-7739",
+          "vspc-build-6-0-0-8787",
+          "vspc-build-7-0-0-12777",
+          "vspc-build-7-0-0-13157",
+          "vspc-build-7-0-0-14271",
+          "vspc-build-7-0-0-18899",
+          "vspc-build-7-0-0-19551",
+          "vspc-build-8-0-0-16877",
+          "vspc-build-8-0-0-18054",
+          "vspc-build-8-0-0-19236",
+          "vspc-build-8-0-0-19552",
+          "vspc-build-8-1-0-21377",
+          "vspc-build-8-1-0-21999"
+        ],
+        "affectedBuildRanges": [
+          {
+            "versionPrefix": "9.",
+            "throughBuild": "9.2.1.33875"
+          }
+        ],
+        "fixedReleaseId": "vspc-build-9-3-0-35057",
+        "cvssScore": 9,
+        "isCisaKev": false,
+        "conditions": [],
+        "sourceIds": [
+          "cve-record-cve-2026-58072",
+          "kb4856",
+          "kb4893",
+          "security-kb"
+        ]
+      },
+      {
+        "id": "vspc-cve-2026-58067",
+        "productId": "vspc",
+        "title": "A vulnerability in Veeam Service Provider Console allowing an unauthenticated attacker to exhaust host memory and cause a denial of service.",
+        "cves": [
+          "CVE-2026-58067"
+        ],
+        "affectedReleaseIds": [
+          "vspc-8.1",
+          "vspc-build-4-0-0-4877",
+          "vspc-build-4-0-0-4911",
+          "vspc-build-4-0-0-4914",
+          "vspc-build-5-0-0-6726",
+          "vspc-build-5-0-0-6838",
+          "vspc-build-5-0-0-6883",
+          "vspc-build-5-0-0-6959",
+          "vspc-build-5-0-0-7151",
+          "vspc-build-6-0-0-7739",
+          "vspc-build-6-0-0-8787",
+          "vspc-build-7-0-0-12777",
+          "vspc-build-7-0-0-13157",
+          "vspc-build-7-0-0-14271",
+          "vspc-build-7-0-0-18899",
+          "vspc-build-7-0-0-19551",
+          "vspc-build-8-0-0-16877",
+          "vspc-build-8-0-0-18054",
+          "vspc-build-8-0-0-19236",
+          "vspc-build-8-0-0-19552",
+          "vspc-build-8-1-0-21377",
+          "vspc-build-8-1-0-21999"
+        ],
+        "affectedBuildRanges": [
+          {
+            "versionPrefix": "9.",
+            "throughBuild": "9.2.1.33875"
+          }
+        ],
+        "fixedReleaseId": "vspc-build-9-3-0-35057",
+        "cvssScore": 8.7,
+        "isCisaKev": false,
+        "conditions": [],
+        "sourceIds": [
+          "cve-record-cve-2026-58067",
+          "kb4856",
+          "kb4893",
+          "security-kb"
+        ]
+      },
+      {
+        "id": "vspc-cve-2026-58071",
+        "productId": "vspc",
+        "title": "A vulnerability in Veeam Service Provider Console allowing an unauthenticated attacker to access the proxied appliance API as Portal Administrator during a short window after an administrator session begins.",
+        "cves": [
+          "CVE-2026-58071"
+        ],
+        "affectedReleaseIds": [
+          "vspc-8.1",
+          "vspc-build-4-0-0-4877",
+          "vspc-build-4-0-0-4911",
+          "vspc-build-4-0-0-4914",
+          "vspc-build-5-0-0-6726",
+          "vspc-build-5-0-0-6838",
+          "vspc-build-5-0-0-6883",
+          "vspc-build-5-0-0-6959",
+          "vspc-build-5-0-0-7151",
+          "vspc-build-6-0-0-7739",
+          "vspc-build-6-0-0-8787",
+          "vspc-build-7-0-0-12777",
+          "vspc-build-7-0-0-13157",
+          "vspc-build-7-0-0-14271",
+          "vspc-build-7-0-0-18899",
+          "vspc-build-7-0-0-19551",
+          "vspc-build-8-0-0-16877",
+          "vspc-build-8-0-0-18054",
+          "vspc-build-8-0-0-19236",
+          "vspc-build-8-0-0-19552",
+          "vspc-build-8-1-0-21377",
+          "vspc-build-8-1-0-21999"
+        ],
+        "affectedBuildRanges": [
+          {
+            "versionPrefix": "9.",
+            "throughBuild": "9.2.1.33875"
+          }
+        ],
+        "fixedReleaseId": "vspc-build-9-3-0-35057",
+        "cvssScore": 8.2,
+        "isCisaKev": false,
+        "conditions": [],
+        "sourceIds": [
+          "cve-record-cve-2026-58071",
+          "kb4856",
+          "kb4893",
+          "security-kb"
+        ]
+      },
+      {
+        "id": "vspc-cve-2026-32998",
+        "productId": "vspc",
+        "title": "A vulnerability in Veeam Service Provider Console allows for remote code execution.",
+        "cves": [
+          "CVE-2026-32998"
+        ],
+        "affectedReleaseIds": [],
+        "affectedVersionPrefixes": [
+          "4.",
+          "5.",
+          "6.",
+          "7.",
+          "8."
+        ],
+        "affectedBuildRanges": [
+          {
+            "versionPrefix": "9.",
+            "throughBuild": "9.2.0.33215"
+          }
+        ],
+        "fixedReleaseId": "vspc-build-9-2-1-33875",
+        "cvssScore": 9.4,
+        "isCisaKev": false,
+        "conditions": [
+          "VSPC 9.2.0.33215 is affected only when alarm script execution is enabled. Earlier builds do not support this mitigation and must be upgraded."
+        ],
+        "sourceIds": [
+          "cve-record-cve-2026-32998",
+          "kb4788",
+          "kb4853",
+          "kb4856",
+          "security-kb"
+        ]
+      },
+      {
+        "id": "vspc-cve-2026-64635",
+        "productId": "vspc",
+        "title": "A vulnerability in Veeam Service Provider Console that allows an unauthenticated attacker to hijack the password reset link and take over a user account.",
+        "cves": [
+          "CVE-2026-64635"
+        ],
+        "affectedReleaseIds": [
+          "vspc-8.1",
+          "vspc-build-4-0-0-4877",
+          "vspc-build-4-0-0-4911",
+          "vspc-build-4-0-0-4914",
+          "vspc-build-5-0-0-6726",
+          "vspc-build-5-0-0-6838",
+          "vspc-build-5-0-0-6883",
+          "vspc-build-5-0-0-6959",
+          "vspc-build-5-0-0-7151",
+          "vspc-build-6-0-0-7739",
+          "vspc-build-6-0-0-8787",
+          "vspc-build-7-0-0-12777",
+          "vspc-build-7-0-0-13157",
+          "vspc-build-7-0-0-14271",
+          "vspc-build-7-0-0-18899",
+          "vspc-build-7-0-0-19551",
+          "vspc-build-8-0-0-16877",
+          "vspc-build-8-0-0-18054",
+          "vspc-build-8-0-0-19236",
+          "vspc-build-8-0-0-19552",
+          "vspc-build-8-1-0-21377",
+          "vspc-build-8-1-0-21999"
+        ],
+        "affectedBuildRanges": [
+          {
+            "versionPrefix": "9.",
+            "throughBuild": "9.2.0.33215"
+          }
+        ],
+        "fixedReleaseId": "vspc-build-9-2-1-33875",
+        "cvssScore": 5.3,
+        "isCisaKev": false,
+        "conditions": [],
+        "sourceIds": [
+          "cve-record-cve-2026-64635",
+          "kb4788",
+          "kb4853",
+          "kb4856",
+          "security-kb"
+        ]
+      }
+    ]
+  },
+  "kb4948": {
+    "beforeHash": "sha256:5ad120087886a72d8d24b7ad4c1bbc87a6559540e6c3477114af436fff725a8f",
+    "afterHash": "sha256:95fb57be9f08c3d657ba7b3ed29477e54680b825c1e71c4cb2f55576ff8e7081"
+  },
+  "kb4951": {
+    "beforeHash": "sha256:bff6d35695ce690da745d9a0674d179af49bf44d342387e8833577d765b4a490",
+    "afterHash": "sha256:87c4738e9afd6fccebd65e0bdd9d0e9f3663406735affa2ec95e4434d1f16511"
+  },
+  "kb4966": {
+    "beforeHash": "sha256:a408f3e8896ec0ee572683f77696d6bb2476e48e3eab7e10a1353128cac253e8",
+    "afterHash": "sha256:50c57de9727eb38f88506f17f613fa44b1f46e3566a730621c5974c8cd577db3"
+  },
+  "kb4981": {
+    "beforeHash": null,
+    "afterHash": "sha256:a802542210b42fa0693c9a77a783daf4910ada8b5f5099d44b466ae5ba1f7824"
+  }
+}

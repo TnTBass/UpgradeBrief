@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { readFile, mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { parseComponentAdvisory, applyComponentChange, reviewedComponentScope } from './lib/component-advisory.mjs'
+import { parseComponentAdvisory, applyComponentChange, reviewedComponentScope, hasComponentReleaseEvidence, supportedComponentTransition } from './lib/component-advisory.mjs'
 import { validateReviewedSecurityData } from './lib/reviewed-security-data.mjs'
 import { createSecurityReviewBaseline, writeSecurityReviewReport } from './lib/security-review-baselines.mjs'
 import { createRepairEvidence, classifyCatalogFailure, repairArticleIds } from './lib/catalog-repair-evidence.mjs'
@@ -155,3 +155,34 @@ assert.equal((await extractWithWorkersAi(reviewArgs)).cached,true)
 assert.equal(reviewCalls,1,'Review inference uses the same durable budget and cache controls')
 console.log('Component incident replay, unsafe transitions, evidence capture, isolation, AI review and publication outcome checks passed.')
 
+
+const decemberText = (await readFile(new URL('./fixtures/catalog-repair/2026-12-15-kb4966.txt', import.meta.url), 'utf8')).trimEnd()
+const decemberModel = parseComponentAdvisory(id, decemberText).model
+const previousText = (await readFile(new URL('./fixtures/catalog-repair/2026-12-04-kb4966.txt', import.meta.url), 'utf8')).trimEnd()
+const previousModel = parseComponentAdvisory(id, previousText).model
+assert.deepEqual(decemberModel, data.observationSpecs.kb4966.componentAdvisory)
+assert.deepEqual(decemberModel.privateFixes, previousModel.privateFixes.filter(fix => fix.family === '13.1'))
+assert.deepEqual(decemberModel.redeployment, previousModel.redeployment)
+assert.deepEqual(decemberModel.vbrReleaseGuidance, previousModel.vbrReleaseGuidance)
+assert.deepEqual(decemberModel.orchestrator, previousModel.orchestrator)
+const p5Release = { id: 'vbr-build-12-3-2-5029', productId: 'vbr', aliases: ['12.3.2.5029'], sourceIds: ['kb2680', 'kb4696'] }
+const withP5 = { releases: [...catalog.releases.filter(release => release.id !== p5Release.id), p5Release] }
+assert.equal(hasComponentReleaseEvidence(decemberModel, withP5), true)
+p5Release.sourceIds = ['kb2680']
+assert.equal(hasComponentReleaseEvidence(decemberModel, withP5), false)
+assert.equal(supportedComponentTransition(previousModel, decemberModel), false)
+assert.equal(supportedComponentTransition(decemberModel, previousModel), false)
+for (const [reviewed, changed] of [
+  ['12.3.2.5029', '12.3.2.5028'],
+  ['Helper appliances that remain deployed must be redeployed', 'Helper appliances that remain deployed may be retained'],
+  ['in the Veeam Agent for Linux Recovery Media ISO', 'outside the Veeam Agent for Linux Recovery Media ISO'],
+  ['Veeam Backup & Replication 13.1.2 private fix must be installed', 'Veeam Backup & Replication 13.1.2 private fix is optional'],
+]) {
+  assert.ok(decemberText.includes(reviewed))
+  assert.equal(parseComponentAdvisory(id, decemberText.replace(reviewed, changed)), null)
+}
+
+const broadenedP5 = structuredClone(data)
+const broadenedAdvisory = broadenedP5.advisories.find(item => item.articleId === id && item.productId === 'vbr')
+broadenedAdvisory.affectedVersionPrefixes.unshift('12.3.')
+assert.throws(() => validateReviewedSecurityData(broadenedP5), /component release applicability/)

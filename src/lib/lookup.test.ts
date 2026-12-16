@@ -1,17 +1,21 @@
 import { describe, expect, it } from 'vitest'
 import { catalog } from '../data/catalog'
+import reviewedData from '../../scripts/data/reviewed-security-advisories.json'
 import { documentedFixSourceIds, findingAppliesToRelease, findingsForRelease, findLifecycleNotice, findRelease, findUpgradePath, isLegacyLifecycleRelease, isRecommendedRelease, operationalNoticesForRelease, releaseImprovementsForRelease, releaseMaterialSourceIds, upgradeHighlightsForRelease, upgradeHowToSourceIds, upgradeTargetRelease } from './lookup'
 import { classifyUrgency } from './urgency'
 import { buildUpgradeSummary, summarizeAdvisoryUrgencies } from './upgrade-summary'
 
 describe('catalog lookup', () => {
-  it.each(['9.1', '9.1.0.30636', '9.1.0.30713', '9.2', '9.2.0.33215', '9.2.1.33875'])('routes supported VSPC %s directly to 9.3', (version) => {
+  const vspc93 = 'vspc-build-9-3-0-35706'
+  const vspcTarget = catalog.products.find(product => product.id === 'vspc')!.recommendedReleaseId
+  const vspcDocumentedHops = vspcTarget === vspc93 ? [vspc93] : [vspc93, vspcTarget]
+
+  it.each(['9.1', '9.1.0.30636', '9.1.0.30713', '9.2', '9.2.0.33215', '9.2.1.33875'])('routes supported VSPC %s through the documented 9.3 build', (version) => {
     const release = findRelease(catalog, 'vspc', version)!
-    const targetId = catalog.products.find((product) => product.id === 'vspc')!.recommendedReleaseId
     const path = findUpgradePath(catalog, release)!
     expect(path).toBeDefined()
-    expect(path.toReleaseId).toBe(targetId)
-    expect(path.hopReleaseIds).toEqual([targetId])
+    expect(path.toReleaseId).toBe(vspcTarget)
+    expect(path.hopReleaseIds).toEqual(vspcDocumentedHops)
     expect(path.sourceIds).toContain('vspc-upgrade')
     expect(path.notes.join(' ')).toContain('9.1.0.30636')
     expect(path.notes.join(' ')).toContain('ISO')
@@ -21,18 +25,20 @@ describe('catalog lookup', () => {
     const release = findRelease(catalog, 'vspc', version)!
     const path = findUpgradePath(catalog, release)!
     const intermediate = findRelease(catalog, 'vspc', '9.1.0.30636')!
-    const targetId = catalog.products.find((product) => product.id === 'vspc')!.recommendedReleaseId
     expect(path).toBeDefined()
-    expect(path.toReleaseId).toBe(targetId)
-    expect(path.hopReleaseIds).toEqual([intermediate.id, targetId])
+    expect(path.toReleaseId).toBe(vspcTarget)
+    expect(path.hopReleaseIds).toEqual([intermediate.id, ...vspcDocumentedHops])
     expect(path.sourceIds).toContain('vspc-upgrade-9.1')
     expect(path.notes.join(' ')).toContain('management agents')
     expect(path.notes.join(' ')).toContain('9.1.0.30636')
     expect(path.notes.join(' ')).toContain('Veeam Customer Support')
   })
 
-  it.each(['9.1.0.30345', '9.3.0.35706'])('does not claim the VSPC 9.1/9.2 direct route for %s', (version) => {
-    expect(findUpgradePath(catalog, findRelease(catalog, 'vspc', version)!)).toBeUndefined()
+  it('applies the VSPC route boundaries at the RTM and documented 9.3 hop', () => {
+    expect(findUpgradePath(catalog, findRelease(catalog, 'vspc', '9.1.0.30345')!)).toBeUndefined()
+    const from93 = findUpgradePath(catalog, findRelease(catalog, 'vspc', '9.3.0.35706')!)
+    if (vspcTarget === vspc93) expect(from93).toBeUndefined()
+    else expect(from93?.hopReleaseIds).toEqual([vspcTarget])
   })
 
   it('shows KB4966 on affected VBR builds and links the documented 13.2 fix', () => {
@@ -46,7 +52,6 @@ describe('catalog lookup', () => {
       if (version === '13.0.3.63') expect(finding.remediation).toContain('VBR 13.0.3 is affected and Veeam will not provide a security patch')
       expect(finding.remediation).toContain('Veeam Updater')
       expect(finding.remediation).toContain('private fix')
-      expect(finding.remediation).toContain('For VBR 12.3, install 12.3.2.4934 and the KB4966 private fix')
       expect(finding.remediation).toContain('Veeam Agent for Linux 13.1 or 6.3')
       expect(finding.remediation).toContain('Additional Downloads')
       expect(finding.remediation).not.toContain('pending')
@@ -62,6 +67,37 @@ describe('catalog lookup', () => {
     expect(embedded.fixedReleaseId).toBeUndefined()
     expect(embedded.remediation).toContain('embedded VBR 13.1.2.57')
     expect(embedded.remediation).toContain('private fix')
+  })
+
+  it('applies the reviewed December advisories to the documented VBR and VRO build ranges', () => {
+    const priorVbr = findRelease(catalog, 'vbr', '12.3.2.4934')!
+    const vbrAdvisory = reviewedData.advisories.find(item => item.articleId === 'kb4966' && item.productId === 'vbr')!
+    const matches = (advisory: typeof vbrAdvisory, release: typeof priorVbr) => findingAppliesToRelease({
+      ...advisory, id: advisory.articleId, productId: release.productId, affectedReleaseIds: [],
+      cves: advisory.records.flatMap(record => 'cve' in record && record.cve ? [record.cve] : []),
+      title: advisory.source.title, isCisaKev: false, conditions: [], sourceIds: [advisory.articleId],
+    }, release)
+    for (const version of ['12.3.0.310', '12.3.2.4934', '13.0.3.63', '13.1.2.57']) {
+      expect(matches(vbrAdvisory, findRelease(catalog, 'vbr', version)!)).toBe(true)
+    }
+    for (const build of ['12.3.2.5029', '12.3.2.5030', '13.2.0.193']) {
+      expect(matches(vbrAdvisory, { ...priorVbr, aliases: [build] })).toBe(false)
+    }
+    expect(vbrAdvisory.remediation).toContain('12.3.2 P5 (build 12.3.2.5029)')
+    expect(vbrAdvisory.remediation).toContain('Veeam Agent for Linux Recovery Media ISO')
+    expect(vbrAdvisory.remediation).toContain('After patching, redeploy persistent helpers')
+    expect(vbrAdvisory.remediation).toContain('For Azure helper appliances recorded as 13.1.2.57')
+    expect(vbrAdvisory.remediation).not.toContain('12.3.2.4934')
+
+    const vroAdvisory = reviewedData.advisories.find(item => item.articleId === 'kb4981')!
+    expect(vroAdvisory.productId).toBe('vro')
+    expect(vroAdvisory.fixedReleaseId).toBe(findRelease(catalog, 'vro', '13.1.2.25')!.id)
+    for (const build of ['13.0.3.26', '13.1.0.483']) {
+      expect(matches(vroAdvisory, findRelease(catalog, 'vro', build)!)).toBe(true)
+    }
+    for (const build of ['7.1.0.205', '13.1.2.25', '13.2.0.224']) {
+      expect(matches(vroAdvisory, findRelease(catalog, 'vro', build)!)).toBe(false)
+    }
   })
 
   it('keeps the October VBR and Enterprise Manager fixes within their documented product and build boundaries', () => {
