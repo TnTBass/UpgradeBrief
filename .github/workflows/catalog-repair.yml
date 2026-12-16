@@ -42,7 +42,7 @@ jobs:
           # cannot publish a repair. Production/trial orchestration uses main.
           ref: ${{ inputs.mode == 'benchmark' && github.sha || 'main' }}
           persist-credentials: false
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
           cache: npm
@@ -119,7 +119,7 @@ jobs:
         with:
           ref: main
           persist-credentials: false
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
       - uses: actions/download-artifact@v8
@@ -147,7 +147,7 @@ jobs:
           ref: ${{ inputs.mode == 'trial' && 'codex/catalog-repair-trial' || 'main' }}
           fetch-depth: 0
           persist-credentials: false
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
           cache: npm
