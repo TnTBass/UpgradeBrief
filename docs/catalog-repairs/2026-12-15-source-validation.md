@@ -26,4 +26,14 @@ The production-mode local refresh completed at the catalog assembly timestamp `2
 
 The generated diff adds the VBR and Enterprise Manager P5 build entries, VSPC 9.4, and the single KB4981 finding. It updates the KB4966 VBR finding and generates nine VSPC 9.4 routes. The catalog retains every previous security finding, including the separate KB4966 VRO remediation. KB4856 retains its six CVEs and prior catalog fingerprint.
 
-The local `npm run verify:catalog-repair` gate passed all 38 checks on the generated snapshot, including 127 application tests. Integration review, exact-commit GitHub verification and production hash readback remain release steps.
+The local `npm run verify:catalog-repair` gate passed all 38 checks on the generated snapshot, including 127 application tests. Exact-commit GitHub verification and production hash readback remain release steps.
+
+A second run of the production command from the committed snapshot assembled at `2026-12-16T01:46:13.843Z`. It validated all four transaction groups and passed the atomic shadow comparison. The releases, findings, upgrade paths and reviewed page states matched the committed snapshot exactly. The repeat run retained the same policy SHA-256 and produced catalog SHA-256 `b3b98086bdc973898a63b3e592b25a8a852cae4f7203c45b61301141d9a6704d` with the new observation timestamps.
+
+## Independent review
+
+Independent reviews covered the implementation diff and the generated KB4966 and KB4981 findings. Neither found a blocker.
+
+- The review worktree lacked application dependencies. The coordinator reran the full gate with dependencies and ran the 63 [lookup tests](../../src/lib/lookup.test.ts) directly. Both runs passed.
+- New KB4966 applicability or a changed 9.4 guide or target requires new vendor evidence. The [component transition check](../../scripts/lib/component-advisory.mjs#L179) and [VSPC route adapter](../../scripts/lib/vspc-upgrade-paths.mjs#L39) continue to stop on unreviewed changes. Review the new advisory or route when Veeam publishes it.
+- The coordinator verified that the generated catalog registers the 9.4 guide to VSPC, contains its source revisions, and matches the current refresh policy hash. [Source provenance validation](../../scripts/lib/catalog-provenance.mjs#L87)
