@@ -293,22 +293,28 @@
           "security-kb"
         ]
       }
-    ]
+    ],
+    "december16Hash": "sha256:0dcb0b0c08a8e17a67aad840f2f4866834fdcbdd2be6c9ad35407c77be0bf26f",
+    "december16InventoryHash": "sha256:55a360d6efad4ae87dfe35ee65d41e23b13a961bdc3c542f175b4ccf44073099"
   },
   "kb4948": {
     "beforeHash": "sha256:5ad120087886a72d8d24b7ad4c1bbc87a6559540e6c3477114af436fff725a8f",
-    "afterHash": "sha256:95fb57be9f08c3d657ba7b3ed29477e54680b825c1e71c4cb2f55576ff8e7081"
+    "afterHash": "sha256:95fb57be9f08c3d657ba7b3ed29477e54680b825c1e71c4cb2f55576ff8e7081",
+    "december16Hash": "sha256:b1512886fb6b34204e07aeb1c1892f34812bee0a990a7fdb8ff3965dba4115e7"
   },
   "kb4951": {
     "beforeHash": "sha256:bff6d35695ce690da745d9a0674d179af49bf44d342387e8833577d765b4a490",
-    "afterHash": "sha256:87c4738e9afd6fccebd65e0bdd9d0e9f3663406735affa2ec95e4434d1f16511"
+    "afterHash": "sha256:87c4738e9afd6fccebd65e0bdd9d0e9f3663406735affa2ec95e4434d1f16511",
+    "december16Hash": "sha256:87fb6268c6b27639f0c77ff3cace13e812b3877b7501dc379f1849b33d233157"
   },
   "kb4966": {
     "beforeHash": "sha256:a408f3e8896ec0ee572683f77696d6bb2476e48e3eab7e10a1353128cac253e8",
-    "afterHash": "sha256:50c57de9727eb38f88506f17f613fa44b1f46e3566a730621c5974c8cd577db3"
+    "afterHash": "sha256:50c57de9727eb38f88506f17f613fa44b1f46e3566a730621c5974c8cd577db3",
+    "december16Hash": "sha256:9d4835462847d3a110f73944346af4c548ea3c129f43da3cb73dc7fe89962391"
   },
   "kb4981": {
     "beforeHash": null,
-    "afterHash": "sha256:a802542210b42fa0693c9a77a783daf4910ada8b5f5099d44b466ae5ba1f7824"
+    "afterHash": "sha256:a802542210b42fa0693c9a77a783daf4910ada8b5f5099d44b466ae5ba1f7824",
+    "december16Hash": "sha256:aa702f78b9815297ebf18b8c25c7d97faca450437829a72c091420bcd4dcec1d"
   }
 }

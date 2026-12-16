@@ -459,6 +459,9 @@ const oneCves = ['CVE-2026-107671', 'CVE-2026-108137', 'CVE-2026-107670', 'CVE-2
   'CVE-2026-107668', 'CVE-2026-107667', 'CVE-2026-107666', 'CVE-2026-107665', 'CVE-2026-107664']
 assert.deepEqual(one.records.map(record => record.cve), oneCves)
 assert.deepEqual(one, parseProductReleaseSecurityArticle(oneBefore, decemberArticles[0], settings))
+const december16OneText = oneText.replace('Last Modified: 2026-12-15', 'Last Modified: 2026-12-16')
+assert.equal(fingerprintSecurityArticleContent(december16OneText), decemberEvidence.kb4951.december16Hash)
+assert.deepEqual(parseProductReleaseSecurityArticle(december16OneText, decemberArticles[0], settings), one)
 assert.ok(one.records.every(record => record.fixedBuild === '13.1.0.7940'))
 
 // Limit this parser replay to KB4951. Live refresh replaces the parsed release

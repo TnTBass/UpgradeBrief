@@ -403,3 +403,29 @@ const stagedReview = reconcileSecurityReviewBaselines({
 assert.deepEqual(assertSecurityFeedPageStateContinuity(stagedReview.continuityStates, [staged4966]), [staged4966])
 assert.equal(stagedReview.next.articles.kb4966.contentFingerprint, staged4966.contentFingerprint)
 assert.equal(stagedReview.next.articles.kb4966.reviewedFingerprint, staged4966.contentFingerprint)
+
+// Fresh December 16 captures change only the labelled date in the reviewed text.
+for (const [id, accepted] of Object.entries({
+  kb4856: kb4856After,
+  kb4948: kb4948After,
+  kb4966: kb4966After,
+  kb4981: await decemberText('kb4981'),
+})) {
+  const fresh = accepted.replace('Last Modified: 2026-12-15', 'Last Modified: 2026-12-16')
+  const policy = REVIEWED_SECURITY_OBSERVATION_POLICY[id]
+  const baseline = createSecurityReviewBaseline(id, accepted, policy?.contentFingerprint)
+  const previous = { articleId: id, ...extractSecurityArticleScope(accepted), contentFingerprint: baseline.contentFingerprint }
+  const next = { ...previous, contentFingerprint: fingerprintSecurityArticleContent(fresh) }
+  assert.equal(next.contentFingerprint, december[id].december16Hash)
+  const review = reconcileSecurityReviewBaselines({
+    baselines: { schemaVersion: 1, articles: { [id]: baseline } },
+    previousStates: [previous], states: [next], texts: { [id]: fresh }, policies: { [id]: policy },
+  })
+  assert.deepEqual(review.equivalentChanges, [id])
+  assert.deepEqual(assertSecurityFeedPageStateContinuity(review.continuityStates, [next]), [next])
+  assert.equal(review.next.articles[id].contentFingerprint, next.contentFingerprint)
+  assert.equal(review.next.articles[id].reviewedFingerprint, policy?.contentFingerprint)
+  if (policy?.contentFingerprint) {
+    assert.doesNotThrow(() => observeReviewedSecurityArticle(id, fresh, { equivalentFingerprint: review.acceptedFingerprints[id] }))
+  }
+}
