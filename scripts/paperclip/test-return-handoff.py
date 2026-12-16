@@ -22,7 +22,7 @@ REPORT = {"authorAgentId": relay.CHIEF, "createdAt": "2026-12-16T00:01:00Z",
 
 
 class RepeatHandoffTest(unittest.TestCase):
-    def relay_repeat(self, child_exists, branch_exists=True, issue_state="OPEN"):
+    def relay_repeat(self, child_exists, branch_exists=True, issue_state="OPEN", reports=None, task_status="done"):
         with tempfile.TemporaryDirectory() as scratch:
             root = Path(scratch)
             (root / "orca-handoff-parent.json").write_text(json.dumps(PARENT))
@@ -42,7 +42,9 @@ class RepeatHandoffTest(unittest.TestCase):
             def fake_json(*args, **kwargs):
                 if args[0] == "gh":
                     return {"state": issue_state}
-                return [TASK] if args[2] == "list" else [REPORT]
+                if args[2] == "list":
+                    return [{**TASK, "status": task_status}]
+                return reports if reports is not None else [REPORT]
 
             def fake_orca(*args, **kwargs):
                 commands.append(args)
@@ -56,7 +58,7 @@ class RepeatHandoffTest(unittest.TestCase):
 
             with patch.object(relay, "ROOT", root), patch.object(relay, "run_json", fake_json), \
                  patch.object(relay, "orca", fake_orca), patch.object(relay.subprocess, "run") as git:
-                git.return_value.returncode = 0 if branch_exists else 1
+                git.return_value.returncode = 0 if branch_exists else 2
                 self.assertEqual(relay.main(None), 0)
                 delivered = commands.copy()
                 self.assertEqual(relay.main(None), 0)
@@ -66,7 +68,7 @@ class RepeatHandoffTest(unittest.TestCase):
             return commands, record
 
     def test_existing_child_keeps_its_chat(self):
-        commands, record = self.relay_repeat(child_exists=True)
+        commands, record = self.relay_repeat(child_exists=True, task_status="in_progress")
         self.assertEqual([args[0] for args in commands], ["list", "set"])
         self.assertIn("/actions/runs/1234", commands[-1][commands[-1].index("--comment") + 1])
         self.assertEqual(record["chatSessionId"], "old-chat")
@@ -87,6 +89,14 @@ class RepeatHandoffTest(unittest.TestCase):
         commands, record = self.relay_repeat(child_exists=False, issue_state="CLOSED")
         self.assertEqual(commands, [])
         self.assertEqual(record["status"], "source-closed")
+        self.assertEqual(record["chatSessionId"], "old-chat")
+
+    def test_newer_no_action_report_supersedes_old_handoff(self):
+        newer = {**REPORT, "createdAt": "2026-12-16T00:02:00Z", "body": "## No Orca handoff"}
+        commands, record = self.relay_repeat(child_exists=False, reports=[newer, REPORT])
+        self.assertEqual(commands, [])
+        self.assertEqual(record["status"], "no-action")
+        self.assertEqual(record["branch"], "refs/heads/retained-repair")
 
 
 if __name__ == "__main__":

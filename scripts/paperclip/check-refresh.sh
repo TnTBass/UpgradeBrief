@@ -10,12 +10,13 @@ now=$(date -u +%s)
 
 queue_alert() {
   local key=$1 evidence=$2 repeat_run=${3:-} title existing runbook_instructions description result identifier
-  local task_id marker comments repeat_dir
+  local task_id marker comments repeat_dir cursor next_cursor
+  local -a page=()
   exec 8>"$script_dir/poll.lock"
   flock 8
   title="UpgradeBrief catalog triage $key"
   existing=$("$paperclip" issue list -C "$company" --match "$key" --json)
-  existing=$(jq -c --arg title "$title" '[.[] | select(.title == $title)] | last // empty' <<< "$existing")
+  existing=$(jq -c --arg title "$title" 'map(select(.title == $title)) | max_by(.createdAt) // empty' <<< "$existing")
   if [[ -n "$existing" ]]; then
     identifier=$(jq -er '.identifier | select(test("^EXP-[1-9][0-9]*$"))' <<< "$existing")
     echo "Already queued $key as $identifier"
@@ -27,11 +28,23 @@ queue_alert() {
     if [[ -f "$repeat_dir/$repeat_run" ]]; then return; fi
     task_id=$(jq -er '.id' <<< "$existing")
     marker="<!-- upgradebrief-repeat-refresh:$repeat_run -->"
-    comments=$("$paperclip" issue comments "$task_id" --order desc --json)
-    if ! jq -e --arg marker "$marker" 'any(.[]; (.body // "" | contains($marker)) and (.deletedAt == null))' <<< "$comments" >/dev/null; then
-      "$paperclip" issue comment "$task_id" --body "$(printf 'The catalog refresh failed again with the same repair fingerprint.\n\n%s\n\n%s' "$evidence" "$marker")" --json >/dev/null
-      echo "Recorded repeat refresh $repeat_run on $identifier"
-    fi
+    cursor=
+    while true; do
+      comments=$("$paperclip" issue comments "$task_id" --order asc --limit 100 "${page[@]}" --json)
+      if jq -e --arg marker "$marker" 'any(.[]; (.body // "" | contains($marker)) and (.deletedAt == null))' <<< "$comments" >/dev/null; then break; fi
+      if (( $(jq 'length' <<< "$comments") < 100 )); then
+        "$paperclip" issue comment "$task_id" --body "$(printf 'The catalog refresh failed again with the same repair fingerprint.\n\n%s\n\n%s' "$evidence" "$marker")" --json >/dev/null
+        echo "Recorded repeat refresh $repeat_run on $identifier"
+        break
+      fi
+      next_cursor=$(jq -er 'last.id' <<< "$comments")
+      if [[ "$next_cursor" == "$cursor" ]]; then
+        echo "Paperclip comment pagination stopped advancing for $identifier" >&2
+        return 1
+      fi
+      cursor=$next_cursor
+      page=(--after-comment-id "$cursor")
+    done
     mkdir -p -- "$repeat_dir"
     touch -- "$repeat_dir/$repeat_run"
     return

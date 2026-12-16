@@ -91,23 +91,24 @@ def main(include):
             if previous and not new_runs:
                 continue
             recent = now - created < timedelta(hours=2)
-            if task["status"] != "done":
+            # A repeat comment can put a completed Paperclip task back in progress.
+            if task["status"] != "done" and not (new_runs and task["status"] in ACTIVE_STATES):
                 pending |= recent and task["status"] in ACTIVE_STATES
                 continue
             comments = run_json(PAPERCLIP, "issue", "comments", task["id"], "--json")
-            reports = [c for c in comments if c.get("authorAgentId") == CHIEF and not c.get("deletedAt")]
-            actionable = [c for c in reports if HANDOFF_SECTION.search(c.get("body") or "")]
-            if not actionable:
-                if any(NO_HANDOFF_SECTION.search(c.get("body") or "") for c in reports):
-                    save_receipt(receipt, {"status": "no-action"}, repeat_runs)
-                else:
-                    pending |= recent
+            reports = [c for c in comments if c.get("authorAgentId") == CHIEF and not c.get("deletedAt")
+                       and (HANDOFF_SECTION.search(c.get("body") or "") or NO_HANDOFF_SECTION.search(c.get("body") or ""))]
+            if not reports:
+                pending |= recent
                 continue
-            report = max(actionable, key=lambda c: c["createdAt"])["body"]
+            report = max(reports, key=lambda c: c["createdAt"])["body"]
+            if not HANDOFF_SECTION.search(report):
+                save_receipt(receipt, {**previous, "status": "no-action"}, seen_runs | repeat_runs)
+                continue
             source = ISSUE_URL.search(description) or ISSUE_URL.search(report)
             number = int(source.group(1)) if source else None
             if number and run_json("gh", "issue", "view", str(number), "-R", REPO, "--json", "state")["state"] != "OPEN":
-                save_receipt(receipt, {"status": "source-closed", "issue": number}, repeat_runs)
+                save_receipt(receipt, {**previous, "status": "source-closed", "issue": number}, seen_runs | repeat_runs)
                 continue
             paperclip_url = f"https://paperclip.int.explosive.cloud/EXP/issues/{identifier}"
             handoff = report[HANDOFF_SECTION.search(report).end():].strip()
@@ -145,21 +146,25 @@ def main(include):
                     raise RuntimeError("Configured Orca parent no longer matches the original workspace.")
                 subprocess.run(["git", "fetch", "origin", "main"], cwd=dest["path"], check=True, timeout=45)
                 issue_args = ["--issue", str(number)] if number else []
-                base = previous.get("branch", "")
-                if not base.startswith("refs/heads/") or subprocess.run(
-                    ["git", "show-ref", "--verify", "--quiet", base], cwd=dest["path"], timeout=45,
-                ).returncode:
+                base = previous.get("branch") or ""
+                if base.startswith("refs/heads/"):
+                    ref = subprocess.run(["git", "show-ref", "--exists", base], cwd=dest["path"], timeout=45)
+                    if ref.returncode == 2:
+                        base = "origin/main"
+                    else:
+                        ref.check_returncode()
+                else:
                     base = "origin/main"
                 comment = "\n\n".join([comment, *repeat_lines])
-                created = orca(
+                creation = orca(
                     "create", "--repo", f"id:{dest['repoId']}", "--name", name, "--setup", "skip",
                     "--parent-worktree", f"id:{dest['parentId']}", "--base-branch", base,
                     "--comment", comment, "--agent", "codex", "--surface", "chat",
                     "--prompt", f"{CHAT_INTRO}\n\n--- Paperclip handoff ---\n{comment}",
                     *issue_args, cwd=dest["path"],
                 )
-                worktree = created["worktree"]
-                launch = created.get("launch") or {}
+                worktree = creation["worktree"]
+                launch = creation.get("launch") or {}
                 outcome = launch.get("outcome") or {}
                 if outcome.get("kind") == "structured" and (launch.get("prompt") or {}).get("outcome") == "journaled":
                     chat_session = outcome.get("sessionId")
