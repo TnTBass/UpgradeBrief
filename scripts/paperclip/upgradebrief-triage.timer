@@ -1,0 +1,10 @@
+[Unit]
+Description=Check the UpgradeBrief catalog refresh in the morning and evening
+
+[Timer]
+OnCalendar=*-*-* 08:15:00 America/Edmonton
+OnCalendar=*-*-* 20:15:00 America/Edmonton
+Persistent=true
+
+[Install]
+WantedBy=timers.target
