@@ -42,23 +42,17 @@ if (( $# == 0 )); then
   lookback_start=$(TZ=America/Edmonton date -d "$previous_day 00:00:00" +%s)
   deadline=$(TZ=America/Edmonton date -d "$day 11:00:00" +%s)
   created=$(date -u -d "@$lookback_start" +%FT%TZ)
-  runs=$(gh run list -R "$repo" -w refresh-catalog.yml -b main --event schedule --created ">=$created" --limit 30 --json databaseId,createdAt,status,conclusion,url)
-
-  "$script_dir/poll.sh"
 
   retry=0
+  "$script_dir/poll.sh" || retry=$?
+  runs=$(gh run list -R "$repo" -w refresh-catalog.yml -b main --event schedule --created ">=$created" --limit 30 --json databaseId,createdAt,status,conclusion,url)
+
   failed_ids=$(jq -r '
     .[] | select(.status == "completed" and (.conclusion | IN("failure", "timed_out", "startup_failure", "action_required"))) | .databaseId
   ' <<< "$runs")
   for id in $failed_ids; do
     # Run each investigation independently so a pending repair cannot hide another failure.
-    if "$0" "$id"; then
-      continue
-    else
-      result=$?
-      if (( result != 75 )); then exit "$result"; fi
-      retry=75
-    fi
+    "$0" "$id" || retry=$?
   done
 
   current_run=$(jq -c --argjson start "$day_start" '
@@ -79,15 +73,15 @@ if (( $# == 0 )); then
   exit "$retry"
 fi
 
-run=$(gh api "repos/$repo/actions/runs/$1" | jq -c '
-  select(.workflow_id == 316024981 and .head_branch == "main" and .head_repository.full_name == "TnTBass/UpgradeBrief")
+run=$(gh api "repos/$repo/actions/runs/$1" | jq -r --arg repo "$repo" '
+  select(.path == ".github/workflows/refresh-catalog.yml" and .head_branch == "main" and .head_repository.full_name == $repo)
   | select(.event == "schedule" or .event == "workflow_dispatch")
   | select(.status == "completed")
-  | {databaseId: .id, headSha: .head_sha, createdAt: .created_at, conclusion, url: .html_url}
+  | [.id,.created_at,.conclusion,.html_url] | @tsv
 ')
 [[ -n "$run" ]] || exit 0
 
-read -r id head started conclusion url < <(jq -r '[.databaseId,.headSha,.createdAt,.conclusion,.url] | @tsv' <<< "$run")
+IFS=$'\t' read -r id started conclusion url <<< "$run"
 echo "Catalog refresh $id: completed / $conclusion"
 case "$conclusion" in
   failure|timed_out|startup_failure|action_required) ;;
@@ -96,7 +90,8 @@ esac
 # Give catalog-repair a bounded window starting from this run, independent of the missing-run cutoff.
 deadline=$(( $(date -u -d "$started" +%s) + 3 * 3600 ))
 
-repairs=$(gh run list -R "$repo" -w catalog-repair.yml -b main --event workflow_run --commit "$head" --limit 12 --json databaseId,status,createdAt)
+# The repair may run on a newer main commit. Its evidence ties it to the refresh run ID.
+repairs=$(gh run list -R "$repo" -w catalog-repair.yml -b main --event workflow_run --created ">=$started" --limit 12 --json databaseId,status)
 scratch=$(mktemp -d "${XDG_RUNTIME_DIR:-/dev/shm}/upgradebrief-repair.XXXXXX")
 trap 'rm -rf -- "$scratch"' EXIT
 export TMPDIR="$scratch"
@@ -125,17 +120,12 @@ while IFS=$'\t' read -r repair repair_status; do
   fi
   fingerprint=$(sed -nE 's/.*\{"id":"(sha256:[a-f0-9]{64})","status":.*/\1/p' <<< "$logs" | tail -1)
   if [[ -n "$fingerprint" ]]; then
-    existing=$("$paperclip" issue list -C "$company" --match "$fingerprint" --json)
-    if jq -e --arg title "UpgradeBrief catalog triage $fingerprint" 'any(.[]; .title == $title)' <<< "$existing" >/dev/null; then
-      echo "Repair $repair already alerted Paperclip for $fingerprint."
-      exit
-    fi
     queue_alert "$fingerprint" "The catalog refresh ended with $conclusion. Refresh: $url. Repair: https://github.com/$repo/actions/runs/$repair."
     exit
   fi
   queue_alert "run-$id" "The catalog refresh ended with $conclusion and its repair supplied no usable fingerprint. Refresh: $url. Repair: https://github.com/$repo/actions/runs/$repair."
   exit
-done < <(jq -r --arg started "$started" '.[] | select(.createdAt >= $started) | [.databaseId,.status] | @tsv' <<< "$repairs")
+done < <(jq -r '.[] | [.databaseId,.status] | @tsv' <<< "$repairs")
 
 # A repair shares the catalog workflow concurrency group and can arrive later.
 if (( now < deadline )); then
