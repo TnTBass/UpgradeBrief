@@ -1,0 +1,81 @@
+name: Dependabot auto-merge
+
+# Merges Dependabot patch and minor updates after every other PR check passes.
+# Major updates are labelled and left for a manual review.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions: {}
+
+concurrency:
+  group: dependabot-auto-merge-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  auto-merge:
+    if: github.actor == 'dependabot[bot]' && github.event.pull_request.user.login == 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: write
+      pull-requests: write
+      checks: read
+      statuses: read
+      actions: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      PR_NUMBER: ${{ github.event.pull_request.number }}
+      HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - name: Read Dependabot metadata
+        id: metadata
+        uses: dependabot/fetch-metadata@v2
+        with:
+          github-token: ${{ github.token }}
+
+      - name: Flag major updates for manual review
+        if: steps.metadata.outputs.update-type == 'version-update:semver-major'
+        run: |
+          gh label create needs-review --color d93f0b --description 'Needs a manual review before merging' 2>/dev/null || true
+          gh pr edit "$PR_NUMBER" --add-label needs-review
+          echo "::notice::Major update (${{ steps.metadata.outputs.dependency-names }}) left for manual review."
+
+      - name: Wait for the other PR checks
+        if: steps.metadata.outputs.update-type != 'version-update:semver-major'
+        env:
+          SELF_WORKFLOW: ${{ github.workflow }}
+        run: |
+          deadline=$(( $(date +%s) + 35 * 60 ))
+          sleep 30
+          while :; do
+            checks=$(gh pr checks "$PR_NUMBER" --json name,workflow,bucket 2>/dev/null || true)
+            others=$(jq -c --arg self "$SELF_WORKFLOW" '[.[] | select(.workflow != $self)]' <<<"${checks:-[]}")
+            echo "$others" | jq -r '.[] | "\(.bucket)\t\(.workflow) / \(.name)"'
+            if jq -e 'any(.[]; .bucket == "fail" or .bucket == "cancel")' <<<"$others" >/dev/null; then
+              echo "::error::A required check failed; leaving the PR open."
+              exit 1
+            fi
+            if jq -e 'any(.[]; .name == "verify") and all(.[]; .bucket == "pass" or .bucket == "skipping")' <<<"$others" >/dev/null; then
+              echo "All other checks passed."
+              break
+            fi
+            if (( $(date +%s) > deadline )); then
+              echo "::error::Timed out waiting for checks; leaving the PR open."
+              exit 1
+            fi
+            sleep 30
+          done
+
+      - name: Merge the pull request
+        if: steps.metadata.outputs.update-type != 'version-update:semver-major'
+        run: gh pr merge "$PR_NUMBER" --merge --delete-branch --match-head-commit "$HEAD_SHA"
+
+      # Merges made with GITHUB_TOKEN do not fire push workflows, so start the
+      # post-merge checks on main explicitly.
+      - name: Run post-merge checks on main
+        if: steps.metadata.outputs.update-type != 'version-update:semver-major'
+        run: |
+          gh workflow run verify-publication.yml --ref main
+          gh workflow run dependency-audit.yml --ref main
