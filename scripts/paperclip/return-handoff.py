@@ -53,6 +53,14 @@ def read_time(value):
     return datetime.fromisoformat(value.replace("Z", "+00:00"))
 
 
+def save_receipt(path, record, repeat_runs):
+    if repeat_runs:
+        record["repeatRunIds"] = sorted(repeat_runs, key=int)
+    temporary = path.with_suffix(".tmp")
+    temporary.write_text(json.dumps(record) + "\n")
+    temporary.replace(path)
+
+
 def main(include):
     dest = json.loads((ROOT / "orca-handoff-parent.json").read_text())
     start = read_time((ROOT / "orca-handoff-started").read_text().strip())
@@ -75,7 +83,12 @@ def main(include):
                     and not task.get("createdByAgentId")):
                 continue
             receipt = state_dir / f"{identifier}.json"
-            if receipt.exists():
+            previous = json.loads(receipt.read_text()) if receipt.exists() else {}
+            seen_runs = set(previous.get("repeatRunIds", []))
+            repeat_dir = ROOT / "orca-repeat-failures" / identifier
+            repeat_runs = {path.name for path in repeat_dir.glob("*") if re.fullmatch(r"[1-9][0-9]*", path.name)}
+            new_runs = repeat_runs - seen_runs
+            if previous and not new_runs:
                 continue
             recent = now - created < timedelta(hours=2)
             if task["status"] != "done":
@@ -86,7 +99,7 @@ def main(include):
             actionable = [c for c in reports if HANDOFF_SECTION.search(c.get("body") or "")]
             if not actionable:
                 if any(NO_HANDOFF_SECTION.search(c.get("body") or "") for c in reports):
-                    receipt.write_text(json.dumps({"status": "no-action"}) + "\n")
+                    save_receipt(receipt, {"status": "no-action"}, repeat_runs)
                 else:
                     pending |= recent
                 continue
@@ -94,7 +107,7 @@ def main(include):
             source = ISSUE_URL.search(description) or ISSUE_URL.search(report)
             number = int(source.group(1)) if source else None
             if number and run_json("gh", "issue", "view", str(number), "-R", REPO, "--json", "state")["state"] != "OPEN":
-                receipt.write_text(json.dumps({"status": "source-closed", "issue": number}) + "\n")
+                save_receipt(receipt, {"status": "source-closed", "issue": number}, repeat_runs)
                 continue
             paperclip_url = f"https://paperclip.int.explosive.cloud/EXP/issues/{identifier}"
             handoff = report[HANDOFF_SECTION.search(report).end():].strip()
@@ -103,28 +116,44 @@ def main(include):
             if audit_run:
                 references += f"\nGitHub Actions run · {audit_run.group(0)}"
             comment = f"{references}\n\n{handoff}"
+            repeat_lines = [f"Repeat catalog failure · https://github.com/{REPO}/actions/runs/{run_id}"
+                            for run_id in sorted(new_runs, key=int)]
             name = f"paperclip-{identifier.lower()}"
             current = orca("list", "--repo", f"id:{dest['repoId']}")
             if current.get("truncated"):
                 raise RuntimeError("Orca worktree list was truncated. Cannot safely deduplicate the handoff.")
             children = [w for w in current["worktrees"] if w.get("parentWorktreeId") == dest["parentId"]]
-            existing = next((w for w in children if w.get("displayName") == name or (number and w.get("linkedIssue") == number)), None)
+            existing = next((w for w in children if w["id"] == previous.get("worktreeId")), None)
+            if existing is None:
+                existing = next((w for w in children if w.get("displayName") == name or (number and w.get("linkedIssue") == number)), None)
             chat_session = None
             if existing:
                 worktree = existing
                 previous_comment = existing.get("comment") or ""
+                additions = []
                 if paperclip_url not in previous_comment:
-                    combined = f"{previous_comment}\n\n{comment}".strip()
+                    additions.append(comment)
+                additions.extend(line for line in repeat_lines if line not in previous_comment.splitlines())
+                if additions:
+                    combined = "\n\n".join([previous_comment, *additions]).strip()
                     orca("set", "--worktree", f"id:{worktree['id']}", "--comment", combined, "--unread")
+                if worktree["id"] == previous.get("worktreeId"):
+                    chat_session = previous.get("chatSessionId")
             else:
                 parent = orca("show", "--worktree", f"id:{dest['parentId']}")["worktree"]
                 if parent["repoId"] != dest["repoId"] or parent["path"] != dest["path"]:
                     raise RuntimeError("Configured Orca parent no longer matches the original workspace.")
                 subprocess.run(["git", "fetch", "origin", "main"], cwd=dest["path"], check=True, timeout=45)
                 issue_args = ["--issue", str(number)] if number else []
+                base = previous.get("branch", "")
+                if not base.startswith("refs/heads/") or subprocess.run(
+                    ["git", "show-ref", "--verify", "--quiet", base], cwd=dest["path"], timeout=45,
+                ).returncode:
+                    base = "origin/main"
+                comment = "\n\n".join([comment, *repeat_lines])
                 created = orca(
                     "create", "--repo", f"id:{dest['repoId']}", "--name", name, "--setup", "skip",
-                    "--parent-worktree", f"id:{dest['parentId']}", "--base-branch", "origin/main",
+                    "--parent-worktree", f"id:{dest['parentId']}", "--base-branch", base,
                     "--comment", comment, "--agent", "codex", "--surface", "chat",
                     "--prompt", f"{CHAT_INTRO}\n\n--- Paperclip handoff ---\n{comment}",
                     *issue_args, cwd=dest["path"],
@@ -143,9 +172,9 @@ def main(include):
             record = {"status": "staged", "worktreeId": worktree["id"], "issue": number, "paperclip": paperclip_url}
             if chat_session:
                 record["chatSessionId"] = chat_session
-            temp_receipt = receipt.with_suffix(".tmp")
-            temp_receipt.write_text(json.dumps(record) + "\n")
-            temp_receipt.replace(receipt)
+            if worktree.get("branch"):
+                record["branch"] = worktree["branch"]
+            save_receipt(receipt, record, seen_runs | repeat_runs)
             print(f"Staged {identifier} in {worktree['id']}", flush=True)
         return 75 if pending else 0
 

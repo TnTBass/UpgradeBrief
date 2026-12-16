@@ -9,13 +9,31 @@ script_dir=$(cd -- "$(dirname -- "$0")" && pwd)
 now=$(date -u +%s)
 
 queue_alert() {
-  local key=$1 evidence=$2 title existing runbook_instructions description result identifier
+  local key=$1 evidence=$2 repeat_run=${3:-} title existing runbook_instructions description result identifier
+  local task_id marker comments repeat_dir
   exec 8>"$script_dir/poll.lock"
   flock 8
   title="UpgradeBrief catalog triage $key"
   existing=$("$paperclip" issue list -C "$company" --match "$key" --json)
-  if jq -e --arg title "$title" 'any(.[]; .title == $title)' <<< "$existing" >/dev/null; then
-    echo "Already queued $key"
+  existing=$(jq -c --arg title "$title" '[.[] | select(.title == $title)] | last // empty' <<< "$existing")
+  if [[ -n "$existing" ]]; then
+    identifier=$(jq -er '.identifier | select(test("^EXP-[1-9][0-9]*$"))' <<< "$existing")
+    echo "Already queued $key as $identifier"
+    # The originating run may have been picked up by the issue poller first.
+    if [[ -z "$repeat_run" ]] || jq -e --arg started "$started" '.createdAt[:19] >= $started[:19]' <<< "$existing" >/dev/null; then
+      return
+    fi
+    repeat_dir="$script_dir/orca-repeat-failures/$identifier"
+    if [[ -f "$repeat_dir/$repeat_run" ]]; then return; fi
+    task_id=$(jq -er '.id' <<< "$existing")
+    marker="<!-- upgradebrief-repeat-refresh:$repeat_run -->"
+    comments=$("$paperclip" issue comments "$task_id" --order desc --json)
+    if ! jq -e --arg marker "$marker" 'any(.[]; (.body // "" | contains($marker)) and (.deletedAt == null))' <<< "$comments" >/dev/null; then
+      "$paperclip" issue comment "$task_id" --body "$(printf 'The catalog refresh failed again with the same repair fingerprint.\n\n%s\n\n%s' "$evidence" "$marker")" --json >/dev/null
+      echo "Recorded repeat refresh $repeat_run on $identifier"
+    fi
+    mkdir -p -- "$repeat_dir"
+    touch -- "$repeat_dir/$repeat_run"
     return
   fi
   runbook_instructions=$(<"$script_dir/catalog-runbook-instructions.md")
@@ -107,7 +125,7 @@ while IFS=$'\t' read -r repair repair_status; do
         exit
       fi
       if fingerprint=$(jq -er '.bundle.evidenceId | strings | select(test("^sha256:[0-9a-f]{64}$"))' "$prepared"); then
-        queue_alert "$fingerprint" "The catalog refresh ended with $conclusion. Refresh: $url. Repair: https://github.com/$repo/actions/runs/$repair."
+        queue_alert "$fingerprint" "The catalog refresh ended with $conclusion. Refresh: $url. Repair: https://github.com/$repo/actions/runs/$repair." "$id"
         exit
       fi
     fi
@@ -120,7 +138,7 @@ while IFS=$'\t' read -r repair repair_status; do
   fi
   fingerprint=$(sed -nE 's/.*\{"id":"(sha256:[a-f0-9]{64})","status":.*/\1/p' <<< "$logs" | tail -1)
   if [[ -n "$fingerprint" ]]; then
-    queue_alert "$fingerprint" "The catalog refresh ended with $conclusion. Refresh: $url. Repair: https://github.com/$repo/actions/runs/$repair."
+    queue_alert "$fingerprint" "The catalog refresh ended with $conclusion. Refresh: $url. Repair: https://github.com/$repo/actions/runs/$repair." "$id"
     exit
   fi
   queue_alert "run-$id" "The catalog refresh ended with $conclusion and its repair supplied no usable fingerprint. Refresh: $url. Repair: https://github.com/$repo/actions/runs/$repair."
