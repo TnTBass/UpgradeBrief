@@ -49,3 +49,9 @@ An offline replay from the prepared snapshot passed security feed continuity for
 All six requested targeted suites and the full local verification gate passed, including 127 application tests across 11 files. The [generated snapshot](../../src/data/catalog.snapshot.json) adds three releases, adds the KB4981 finding, updates the KB4966 VBR finding, and replaces seven VSPC 9.3 target routes with 9.4 routes while adding two 9.3-to-9.4 routes. No security findings were removed. Its full diff against `d380ca7` is available with `git diff d380ca7 HEAD -- src/data/catalog.snapshot.json`.
 
 The committed catalog retains the provenance and policy hash of the prior validated refresh. The source-review change produces policy SHA-256 `e17424aea1173dbefed4c0333bc48c698d98e99dea2727f35b6d7203cc54e760`. The separately authorized live refresh is the gate that can install fresh accepted page states, baselines, inventory evidence, and catalog provenance under that policy. Exact-commit GitHub verification, publication, and production commit/hash readback remain pending.
+
+## Authorized live refresh
+
+The operator-authorized `npm run refresh:catalog -- --live --atomic` ran on `03627e45c34ea43b816151a3ace3a2fe4e114663`. At `2026-12-16T23:03:04.748Z` it stopped during source discovery with `UNKNOWN_SOURCE_OWNERSHIP` for the new [Veeam Data Cloud article KB4988](https://www.veeam.com/kb4988). No catalog or baseline changes were installed. The five catalog repair pages matched their December 16 fixture hashes exactly.
+
+The local evidence is in `artifacts/catalog-repair/local-review/live-source-review.json` with SHA-256 `599bd81801efcc4e3b483e7d0fae50812d13d3d63a2b1b83db26634343bc1acf`. The normalized KB4988 text has SHA-256 `f5577a89f22aba56f7b87b89044125a2e2af7ae1795e7498ae8cfaf1cf3f6e61`. Review KB4988's product scope and classification before retrying the live gate.
