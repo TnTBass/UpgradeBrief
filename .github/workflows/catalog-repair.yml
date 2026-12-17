@@ -36,7 +36,7 @@ jobs:
     outputs:
       prepared: ${{ steps.generate.outcome }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           # An explicit benchmark may test a reviewed development commit; it
           # cannot publish a repair. Production/trial orchestration uses main.
@@ -51,7 +51,7 @@ jobs:
         run: node scripts/seed-catalog-repair-trial.mjs
         env:
           GH_TOKEN: ${{ github.token }}
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         if: github.event_name == 'workflow_dispatch' && inputs.mode == 'trial'
         with:
           ref: catalog-repair/trial
@@ -115,7 +115,7 @@ jobs:
       issues: write
       actions: read
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           ref: main
           persist-credentials: false
@@ -142,7 +142,7 @@ jobs:
       actions: write
       checks: read
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           ref: ${{ inputs.mode == 'trial' && 'catalog-repair/trial' || 'main' }}
           fetch-depth: 0
