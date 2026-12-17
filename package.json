@@ -51,25 +51,25 @@
     "test:component-redeployment": "node scripts/test-component-redeployment.mjs"
   },
   "dependencies": {
-    "@vitejs/plugin-react": "6.0.3",
+    "@vitejs/plugin-react": "6.3.1",
     "jspdf": "^4.2.1",
-    "pdfjs-dist": "^5.4.394",
-    "react": "19.2.7",
-    "react-dom": "19.2.7",
-    "vite": "8.3.5"
+    "pdfjs-dist": "^6.5.438",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "vite": "8.4.4"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
     "@types/node": "24.10.0",
-    "@types/react": "19.2.14",
-    "@types/react-dom": "19.2.3",
-    "eslint": "10.14.0",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "eslint": "10.17.0",
     "eslint-plugin-react-hooks": "7.1.1",
-    "eslint-plugin-react-refresh": "0.5.7",
-    "globals": "17.3.0",
-    "typescript": "5.9.3",
-    "typescript-eslint": "8.72.1",
-    "vitest": "4.1.12"
+    "eslint-plugin-react-refresh": "0.5.8",
+    "globals": "17.15.0",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.75.0",
+    "vitest": "5.1.2"
   },
   "overrides": {
     "minimatch": "11.0.10"

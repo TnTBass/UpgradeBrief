@@ -14,6 +14,7 @@ export const securityClassificationOverrides = {
   kb4858: { classification: 'inventory', productIds: ['veeam-one'] },
   kb4856: { classification: 'inventory', productIds: ['vspc'] },
   kb4962: { classification: 'inventory', productIds: ['vb365'] },
+  kb4988: { classification: 'out-of-scope' },
   kb4961: { classification: 'out-of-scope' },
   kb4582: { classification: 'out-of-scope' },
   kb4374: { classification: 'out-of-scope' },
