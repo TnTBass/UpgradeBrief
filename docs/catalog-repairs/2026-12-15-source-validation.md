@@ -55,3 +55,11 @@ The committed catalog retains the provenance and policy hash of the prior valida
 The operator-authorized `npm run refresh:catalog -- --live --atomic` ran on `03627e45c34ea43b816151a3ace3a2fe4e114663`. At `2026-12-16T23:03:04.748Z` it stopped during source discovery with `UNKNOWN_SOURCE_OWNERSHIP` for the new [Veeam Data Cloud article KB4988](https://www.veeam.com/kb4988). No catalog or baseline changes were installed. The five EXP-42 pages matched their December 16 fixture hashes exactly.
 
 The local evidence is in `artifacts/catalog-repair/exp-42/live-source-review.json` with SHA-256 `599bd81801efcc4e3b483e7d0fae50812d13d3d63a2b1b83db26634343bc1acf`. The normalized KB4988 text has SHA-256 `f5577a89f22aba56f7b87b89044125a2e2af7ae1795e7498ae8cfaf1cf3f6e61`. Review KB4988's product scope and classification before retrying the live gate.
+
+## December 17 KB4988 follow-up
+
+The operator authorized the KB4988 classification review and another live refresh. The [official KB4988 revision](https://www.veeam.com/kb4988) limits its scope to the hosted Veeam Data Cloud service and adds a link to [KB4989](https://www.veeam.com/kb4989) for Windows-deployed products. The catalog explicitly classifies KB4988 as out of scope and recognizes the affected service by the advisory heading. A broad service-name match picked up unrelated page text on five existing articles during the first retry. Regression checks cover that boundary and confirm that tracked product metadata still blocks the exclusion.
+
+The [normalized KB4988 capture](../../scripts/fixtures/catalog-repair/2026-12-17-kb4988.txt), excluding its terminal newline, has SHA-256 `9aa608cc52e242cdfac426ace9fbd6084f7cb525437454559f6465c33d20f8a7`. The revised change passed all 38 local checks.
+
+The final atomic retry cleared KB4988 and stopped during discovery on the single finding `UNKNOWN_SOURCE_OWNERSHIP` for KB4989 at `2026-12-17T14:11:33.924Z`. Discovery observed five tracked product families. The catalog and baselines stayed at their accepted revisions. The local report `artifacts/catalog-repair/exp-42/live-source-review-kb4988-final.json` has SHA-256 `cba46e945c058ab0aa00a09a9592d0f8564e357fbb96ca6c0a69c7529ddc9773`. KB4989 needs its own product scope and classification review before another live retry.
