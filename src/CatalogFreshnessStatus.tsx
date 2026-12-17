@@ -37,10 +37,11 @@ export default function CatalogFreshnessStatus({ catalog, product, now = new Dat
       {!current && ' · Check current vendor advisories before acting.'}
     </p>
     {warnings.length > 0 && (
-      <p className={'freshness ' + (warnings.some((item) => item.state === 'outdated') ? 'outdated' : 'stale')} role="alert">
+      <p className={'freshness ' + (warnings.some((item) => item.state === 'outdated') ? 'outdated' : 'stale')} role={current ? 'alert' : 'status'}>
         Catalog warning · {warnings.map((item) => {
           const reasons = []
-          if (item.state === 'outdated') reasons.push('data outdated')
+          if (!item.validatedAt) reasons.push('validation time unavailable')
+          else if (item.state === 'outdated') reasons.push('data outdated')
           if (item.retained) reasons.push('previous data retained')
           if (!reasons.length) reasons.push('validation due')
           return item.name + ' (' + reasons.join(', ') + ')'

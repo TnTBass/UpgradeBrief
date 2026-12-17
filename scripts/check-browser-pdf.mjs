@@ -29,6 +29,8 @@ try {
   const errors = []
   page.on('pageerror', error => errors.push(error.message))
   const catalog = JSON.parse(await readFile('src/data/catalog.snapshot.json', 'utf8'))
+  const health = await (await fetch('http://127.0.0.1:4173/catalog-health.json')).json()
+  assert.equal(health.assembledAt, catalog.assembledAt)
   const current = catalog.releases.find(release => release.id === catalog.products.find(product => product.id === 'vbr').recommendedReleaseId)
   assert.ok(current, 'Current VBR release must exist')
   for (const version of ['13.0.1.180', '11a', current.aliases[0]]) {
@@ -48,8 +50,10 @@ try {
         assert.equal(await journeyLink.count(), 0, 'An unreviewed current destination must not expose editorial guidance')
       }
     }
-    const freshness = await page.getByLabel('Product data freshness').innerText()
-    assert.match(freshness, /Last successful validation:/)
+    const freshnessStatus = page.getByLabel('Product data freshness')
+    const freshness = await freshnessStatus.innerText()
+    assert.match(freshness, /last validated/)
+    assert.equal(await freshnessStatus.locator('time').count(), 1)
     if (process.env.STALE_CATALOG_TEST) assert.match(freshness, /Critical: product data is outdated/)
     const downloadPromise = page.waitForEvent('download')
     await page.getByRole('button', { name: 'Download executive summary (PDF)' }).click()

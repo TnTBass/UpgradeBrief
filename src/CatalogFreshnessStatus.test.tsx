@@ -57,4 +57,23 @@ describe('catalog freshness status', () => {
     expect(html).toContain('Previous product data retained')
     expect(html).not.toContain('Catalog warning')
   })
+
+  it('warns immediately when the selected product retains recently validated data', () => {
+    const catalog = freshCatalog()
+    catalog.productValidation!.find((item) => item.productId === 'vbr')!.state = 'retained'
+    const html = render(catalog)
+    expect(html).toContain('role="alert"')
+    expect(html).toContain('Refresh incomplete')
+    expect(html).not.toContain('Catalog current')
+  })
+
+  it('names missing validation metadata and uses one alert when both lines warn', () => {
+    const catalog = freshCatalog()
+    catalog.productValidation = catalog.productValidation!.filter((item) => item.productId !== 'vbr' && item.productId !== 'vro')
+    const html = render(catalog)
+    expect(html).toContain('Veeam Backup &amp; Replication validation time unavailable')
+    expect(html).toContain('Veeam Recovery Orchestrator (validation time unavailable)')
+    expect(html.match(/role="alert"/g)).toHaveLength(1)
+    expect(html).not.toContain('<time')
+  })
 })
