@@ -1,4 +1,4 @@
-import { KB4966_VBR_RELEASE_GUIDANCE } from './component-advisory.mjs'
+import { componentVersionPrefixes, KB4966_VBR_P5, KB4966_VBR_P5_RANGE, KB4966_VBR_RELEASE_GUIDANCE } from './component-advisory.mjs'
 
 // Maintained validation code is deliberately separate from repairable data.
 const PRODUCTS = new Set(['vbr', 'enterprise-manager', 'veeam-one', 'vro', 'vspc', 'vb365'])
@@ -67,7 +67,7 @@ export function validateSecurityNotice(notice) {
 function validateComponentModel(articleId, spec) {
   const m = spec.componentAdvisory
   const keys = ['schemaVersion', 'kind', 'cve', 'cvssScore', 'kernel', 'productIds', 'privateFixes', 'recoveryMedia', 'workerUpdates', 'orchestrator']
-  exactKeys(m, [...keys, 'redeployment', 'vbrReleaseGuidance'], keys, 'component advisory')
+  exactKeys(m, [...keys, 'redeployment', 'vbrReleaseGuidance', 'vbrP5'], keys, 'component advisory')
   if (m.redeployment !== undefined) {
     const expected = { applianceVersion: '13.1.2.57', upgradeMarkerVersion: '13.1.2.56', azureHelpers: 'redeploy-or-vendor-script', cloudConnect: 'private-fix-upgrade-or-redeploy' }
     exactKeys(m.redeployment, Object.keys(expected), Object.keys(expected), 'component redeployment')
@@ -81,6 +81,11 @@ function validateComponentModel(articleId, spec) {
     requireCondition(articleId === 'kb4966' && m.cve === 'CVE-2026-98432' && m.redeployment &&
       fields.every(key => m.vbrReleaseGuidance[key] === KB4966_VBR_RELEASE_GUIDANCE[key]), 'component VBR release guidance')
   }
+  if (m.vbrP5 !== undefined) {
+    const fields = Object.keys(KB4966_VBR_P5)
+    exactKeys(m.vbrP5, fields, fields, 'component VBR 12.3 patch')
+    requireCondition(m.vbrReleaseGuidance && fields.every(key => m.vbrP5[key] === KB4966_VBR_P5[key]), 'component VBR 12.3 patch')
+  }
   requireCondition(spec.classification === 'dedicated' && spec.multiProduct === true && m.schemaVersion === 1 && m.kind === 'linux-kernel-helper-appliances', 'component advisory kind')
   string(m.cve, 'component CVE', CVE)
   string(spec.contentFingerprint, 'component source fingerprint', HASH)
@@ -88,7 +93,7 @@ function validateComponentModel(articleId, spec) {
   requireCondition(Number.isFinite(m.cvssScore) && m.cvssScore > 0 && m.cvssScore <= 10, 'component score')
   requireCondition(['pending-legacy', 'download-legacy', 'additional-downloads'].includes(m.recoveryMedia), 'component recovery media')
   requireCondition(['legacy-summary', 'automatic-on-launch'].includes(m.workerUpdates), 'component worker updates')
-  requireCondition(Array.isArray(m.privateFixes) && m.privateFixes.length === 2, 'component fixes')
+  requireCondition(Array.isArray(m.privateFixes) && m.privateFixes.length === (m.vbrP5 ? 1 : 2), 'component fixes')
   for (const [i, fix] of m.privateFixes.entries()) {
     const keys = fix.status === 'pending' ? ['family', 'status'] : ['family', 'status', 'prerequisiteBuild', 'filename', 'sha256']
     exactKeys(fix, keys, keys, 'component fix')
@@ -168,8 +173,9 @@ export function validateReviewedSecurityData(data) {
     if (releaseGuidance) {
       const vbr = advisory.productId === 'vbr'
       requireCondition(advisory.fixedReleaseId === (vbr ? releaseGuidance.fixedReleaseId : undefined) &&
-        JSON.stringify(advisory.affectedVersionPrefixes) === JSON.stringify(vbr ? ['12.3.', releaseGuidance.unpatchedVersion + '.', '13.1.'] : ['13.1.']) &&
-        advisory.affectedReleaseIds === undefined && advisory.affectedBuildRanges === undefined &&
+        JSON.stringify(advisory.affectedVersionPrefixes) === JSON.stringify(componentVersionPrefixes(advisory.productId, spec.componentAdvisory)) &&
+        advisory.affectedReleaseIds === undefined &&
+        JSON.stringify(advisory.affectedBuildRanges) === JSON.stringify(vbr && spec.componentAdvisory.vbrP5 ? [KB4966_VBR_P5_RANGE] : undefined) &&
         advisory.records.length === 1 && advisory.records[0]?.cve === spec.componentAdvisory.cve &&
         advisory.records[0]?.fixedReleaseId === undefined && advisory.records[0]?.affectedBuildRanges === undefined &&
         advisory.records[0]?.remediation === undefined, 'component release applicability')

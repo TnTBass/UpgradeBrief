@@ -14,6 +14,8 @@ import {
   observeReviewedSecurityArticle,
 } from './lib/reviewed-security-advisories.mjs'
 
+const decemberSource = async articleId => (await readFile(new URL(`./fixtures/catalog-repair/2026-12-15-${articleId}.txt`, import.meta.url), 'utf8')).trimEnd()
+
 const reviewBaselines = JSON.parse(await readFile(new URL('./data/security-review-baselines.json', import.meta.url), 'utf8'))
 
 assert.deepEqual(extractReviewedSecurityCveIds('CVE20155742 and CVE-2024-40715'), ['CVE-2015-5742', 'CVE-2024-40715'])
@@ -23,9 +25,10 @@ for (const [articleId, policy] of Object.entries(REVIEWED_SECURITY_OBSERVATION_P
     assert.match(policy.contentFingerprint, /^sha256:[a-f0-9]{64}$/)
     continue
   }
-  const content = policy.contentFingerprint ? reviewBaselines.articles[articleId].normalizedText : policy.expectedCveIds.join(' ')
+  const captured = ['kb4966', 'kb4981'].includes(articleId) ? await decemberSource(articleId) : null
+  const content = captured ?? (policy.contentFingerprint ? reviewBaselines.articles[articleId].normalizedText : policy.expectedCveIds.join(' '))
   const observation = observeReviewedSecurityArticle(articleId.toUpperCase(), content, {
-    equivalentFingerprint: policy.contentFingerprint ? reviewBaselines.articles[articleId].contentFingerprint : undefined,
+    equivalentFingerprint: policy.contentFingerprint && !captured ? reviewBaselines.articles[articleId].contentFingerprint : undefined,
   })
   assert.deepEqual(observation.observedCves, policy.expectedCveIds, `${articleId} did not retain its reviewed page-CVE set`)
 }
@@ -200,6 +203,26 @@ assert.equal(noImpactCoverage.report.ok, true, JSON.stringify(noImpactCoverage))
 const unknownCoverage = inspectSecurityFeedCoverage({ articles: [noImpactArticle], classifications: {}, articlePages: {}, catalog: { securityFindings: [] }, parsedCoverage: [] })
 assert.ok(unknownCoverage.report.findings.some(finding => finding.code === 'UNCLASSIFIED_SECURITY_ARTICLE'))
 
+const windowsPrerequisites = (await readFile(new URL('./fixtures/catalog-repair/2026-12-17-kb4989.txt', import.meta.url), 'utf8')).trimEnd()
+const windowsCves = ['CVE-2026-105519', 'CVE-2026-142748', 'CVE-2026-145705']
+assert.deepEqual(REVIEWED_SECURITY_CLASSIFICATIONS.kb4989.ignoredCveIds, windowsCves)
+assert.deepEqual(observeReviewedSecurityArticle('kb4989', windowsPrerequisites), {
+  observedCves: windowsCves,
+  observedCvesByProduct: { vbr: [], 'enterprise-manager': [], 'veeam-one': [], vro: [], vspc: [], vb365: [] },
+})
+assert.equal(merged.catalog.securityFindings.some(finding => finding.sourceIds.includes('kb4989')), false)
+assert.match(windowsPrerequisites, /apply Microsoft security updates to all Windows servers/)
+assert.match(windowsPrerequisites, /Windows servers with IIS enabled should be updated and verified first/)
+assert.match(windowsPrerequisites, /Veeam Software Appliance \(Linux-based Veeam Backup & Replication\).*is not affected.*Windows servers in the same deployment, such as backup proxies, remain in scope/)
+for (const [before, after] of [
+  ['apply Microsoft security updates', 'apply Veeam patches'],
+  ['is not affected by these vulnerabilities', 'is affected by these vulnerabilities'],
+  ['remain in scope', 'are excluded'],
+  ['CVE-2026-145705', 'CVE-2026-99999'],
+]) {
+  assert.throws(() => observeReviewedSecurityArticle('kb4989', windowsPrerequisites.replaceAll(before, after)), ReviewedSecurityObservationError)
+}
+
 console.log('Reviewed cross-product security advisory fixture test passed.')
 
 const kernelArticle = {
@@ -215,10 +238,10 @@ const kernelClassification = classifySecurityFeedArticles({
 assert.equal(kernelClassification.classification, 'dedicated')
 assert.deepEqual(kernelClassification.productIds, ['vbr', 'vro'])
 assert.equal(kernelClassification.multiProduct, true)
-const kernelText = (await readFile(new URL('./fixtures/catalog-repair/2026-12-04-kb4966.txt', import.meta.url), 'utf8')).trimEnd()
+const kernelText = await decemberSource('kb4966')
 assert.equal(fingerprintReviewedSecurityMainArticle(kernelText), REVIEWED_SECURITY_OBSERVATION_POLICY.kb4966.contentFingerprint)
 const kernelObservation = observeReviewedSecurityArticle('kb4966', kernelText)
-assert.throws(() => observeReviewedSecurityArticle('kb4966', kernelText.replaceAll('12.3.2.4934', '12.3.2.9999')), ReviewedSecurityObservationError, 'Changed patch prerequisites require review even when CVEs are unchanged')
+assert.throws(() => observeReviewedSecurityArticle('kb4966', kernelText.replaceAll('12.3.2.5029', '12.3.2.9999')), ReviewedSecurityObservationError, 'Changed patch prerequisites require review even when CVEs are unchanged')
 assert.throws(() => observeReviewedSecurityArticle('kb4966', kernelText + ' The private fix is no longer available.'), ReviewedSecurityObservationError)
 assert.throws(() => observeReviewedSecurityArticle('kb4966', kernelText + ' CVE-2099-12345'), ReviewedSecurityObservationError)
 assert.throws(() => observeReviewedSecurityArticle('kb4966', kernelText.replaceAll('CVE-2026-98432', '')), ReviewedSecurityObservationError)
@@ -233,7 +256,7 @@ const kernelCoverage = inspectSecurityFeedCoverage({
 assert.equal(kernelCoverage.report.ok, true, JSON.stringify(kernelCoverage.report))
 const kernelFindings = merged.catalog.securityFindings.filter(finding => finding.cves.includes('CVE-2026-98432'))
 assert.deepEqual(kernelFindings.map(finding => [finding.productId, finding.affectedVersionPrefixes, finding.fixedReleaseId]), [
-  ['vbr', ['12.3.', '13.0.3.', '13.1.'], 'vbr-build-13-2-0-193'],
+  ['vbr', ['13.0.3.', '13.1.'], 'vbr-build-13-2-0-193'],
   ['vro', ['13.1.'], undefined],
 ])
 
@@ -299,3 +322,14 @@ for (const finding of nginxFindings) {
   assert.ok(finding.conditions.some((c) => /Applies only to Veeam Software Appliance 13\.1/.test(c)))
   assert.ok(finding.conditions.some((c) => /HTTP\/2 cannot be disabled/.test(c)))
 }
+
+const vroPolicy = REVIEWED_SECURITY_OBSERVATION_POLICY.kb4981
+const vroText = await decemberSource('kb4981')
+assert.equal(vroPolicy.classification, 'dedicated')
+assert.deepEqual(vroPolicy.productIds, ['vro'])
+assert.deepEqual(observeReviewedSecurityArticle('kb4981', vroText).observedCves, ['CVE-2026-105478'])
+assert.throws(() => observeReviewedSecurityArticle('kb4981', vroText.replace('13.1.0.483', '13.1.2.25')), ReviewedSecurityObservationError)
+const vroFinding = merged.catalog.securityFindings.find(finding => finding.sourceIds.includes('kb4981'))
+assert.equal(vroFinding.productId, 'vro')
+assert.deepEqual(vroFinding.affectedBuildRanges, [{ versionPrefix: '13.', throughBuild: '13.1.0.483' }])
+assert.equal(vroFinding.fixedReleaseId, 'vro-build-13-1-2-25')

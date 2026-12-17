@@ -19,6 +19,16 @@ const PLATFORM_RELEASE = 'Veeam Data Platform 13.2, released on December 1, 2026
 const KB4966_UPDATE = 'Update 2026-12-04: ' + PLATFORM_RELEASE + ' includes the fix for CVE-2026-98432.'
 const KB4966_RELEASE_GUIDANCE = PLATFORM_RELEASE + ' includes Veeam Backup & Replication 13.2, Veeam Software Appliance 13.2, Veeam Infrastructure Appliance 13.2, and Veeam Agent for Linux 13.2. These releases include the fixes described in this article and are not affected by CVE-2026-98432. While CVE-2026-98432 also impacts Veeam Backup & Replication 13.0.3, no security patch will be made available for 13.0.3.'
 
+const P5_UPDATE = 'Update 2026-12-15: Veeam Backup & Replication 12.3.2 P5 (build 12.3.2.5029 ), released on December 15, 2026, includes the fix for CVE-2026-98432.'
+const P5_SUMMARY = 'Veeam Backup & Replication 12.3.2 P5 (build 12.3.2.5029), released on 2026-12-15, includes the Linux kernel fix for CVE-2026-98432 in the Veeam Linux appliance (used for Other OS FLR, SureBackup, and Cloud Replica) and in the Veeam Agent for Linux Recovery Media ISO.'
+const P5_PROCEDURE = 'Veeam Backup & Replication 12.3 Veeam Backup & Replication 12.3.2 P5 (build 12.3.2.5029 ) includes the fix. For the patch and installation details, see Release Information for Veeam Backup & Replication 12.3 and Updates . Helper appliances that remain deployed must be redeployed after the update, as described in Linux-Based Helper Appliances .'
+const P5_DELIVERY = 'The updated appliance is delivered through Veeam Updater on Veeam Software Appliance, through the private fix on Windows-based Veeam Backup & Replication 13.1, and through the 12.3.2 P5 patch on Veeam Backup & Replication 12.3.'
+export const KB4966_VBR_P5 = Object.freeze({
+  fixedBuild: '12.3.2.5029',
+  fixedReleaseId: 'vbr-build-12-3-2-5029',
+})
+export const KB4966_VBR_P5_RANGE = Object.freeze({ versionPrefix: '12.3.', throughBuild: '12.3.2.5028' })
+
 // KB4966 names the product versions. KB2680 and KB4738 identify the VBR build.
 export const KB4966_VBR_RELEASE_GUIDANCE = Object.freeze({
   unpatchedVersion: '13.0.3',
@@ -30,15 +40,18 @@ export const KB4966_VBR_RELEASE_GUIDANCE = Object.freeze({
 export function hasComponentReleaseEvidence(model, catalog) {
   if (!model?.vbrReleaseGuidance) return true
   const { fixedVersion, fixedBuild, fixedReleaseId } = model.vbrReleaseGuidance
-  return catalog.releases?.some(release => release.id === fixedReleaseId && release.productId === 'vbr'
+  const platformFix = catalog.releases?.some(release => release.id === fixedReleaseId && release.productId === 'vbr'
     && [fixedVersion, fixedBuild].every(alias => release.aliases?.includes(alias))
     && ['kb2680', 'kb4738'].every(sourceId => release.sourceIds?.includes(sourceId))) === true
+  const p5 = model.vbrP5
+  return platformFix && (!p5 || catalog.releases?.some(release => release.id === p5.fixedReleaseId && release.productId === 'vbr'
+    && release.aliases?.includes(p5.fixedBuild) && ['kb2680', 'kb4696'].every(sourceId => release.sourceIds?.includes(sourceId))))
 }
 
-function versionPrefixes(productId, model) {
+export function componentVersionPrefixes(productId, model) {
   if (productId === 'vro') return ['13.1.']
   const unpatchedVersion = model.vbrReleaseGuidance?.unpatchedVersion
-  return ['12.3.', ...(unpatchedVersion ? [unpatchedVersion + '.'] : []), '13.1.']
+  return [...(model.vbrP5 ? [] : ['12.3.']), ...(unpatchedVersion ? [unpatchedVersion + '.'] : []), '13.1.']
 }
 
 function once(text, expression) {
@@ -52,7 +65,8 @@ function once(text, expression) {
 export function inspectComponentEnvelope(articleId, input) {
   if (typeof input !== 'string' || input.length > 100_000) return null
   const sourceText = input.replace(/\s+/g, ' ').trim()
-  const redeployment = normalizeComponentRedeployment(sourceText)
+  const p5 = articleId === 'kb4966' && sourceText.includes(KB4966_UPDATE + ' ' + P5_UPDATE + ' Summary ')
+  const redeployment = normalizeComponentRedeployment(sourceText, { p5 })
   if (!redeployment) return null
   let text = redeployment.text
   const title = text.match(/^(CVE-\d{4}-\d{4,}) Impact Statement KB ID: (\d+) Product: /)
@@ -64,6 +78,20 @@ export function inspectComponentEnvelope(articleId, input) {
   const kernel = once(text, /\(kernel ([\w.+-]+) \)/)
   if (!kernel) return null
   const quotes = [score[0], kernel[0], ...redeployment.quotes]
+  if (p5) {
+    const replacements = [
+      [P5_UPDATE + ' ', ''],
+      [P5_SUMMARY + ' While CVE-', 'While CVE-'],
+      [P5_PROCEDURE + ' Linux-Based Helper Appliances', 'Linux-Based Helper Appliances'],
+      [P5_DELIVERY, 'The updated appliance is delivered through Veeam Updater on Veeam Software Appliance and through the private fix on Windows-based Veeam Backup & Replication.'],
+      ['through Veeam Updater, a private fix, or a patch.', 'through Veeam Updater or a private fix.'],
+    ]
+    for (const [before, after] of replacements) {
+      if (text.split(before).length !== 2) return null
+      text = text.replace(before, after)
+    }
+    quotes.push(P5_UPDATE, P5_SUMMARY, P5_PROCEDURE, P5_DELIVERY)
+  }
   let vbrReleaseGuidance
   if (articleId === 'kb4966' && cve === 'CVE-2026-98432'
     && text.includes(KB4966_UPDATE + ' Summary ') && text.includes(' ' + KB4966_RELEASE_GUIDANCE + ' Veeam components')) {
@@ -78,12 +106,12 @@ export function inspectComponentEnvelope(articleId, input) {
   quotes.push(workerRow.trim(), workerDescription)
   text = text.replace(workerRow, WORKER_ROW).replace(workerDescription, WORKER_DESCRIPTION)
   const privateFixes = []
-  for (const family of ['13.1', '12.3']) {
+  for (const family of (p5 ? ['13.1'] : ['13.1', '12.3'])) {
     const start = text.indexOf('Private Fixes Veeam Backup & Replication 13.1')
     if (start < 0) return null
     const segment = text.slice(start)
     const prefix = 'Veeam Backup & Replication ' + family + ' '
-    const ending = family === '13.1' ? 'Veeam Backup & Replication 12.3 ' : 'More Information '
+    const ending = family === '13.1' && !p5 ? 'Veeam Backup & Replication 12.3 ' : 'More Information '
     const begin = segment.indexOf(prefix), end = segment.indexOf(ending, begin + prefix.length)
     if (begin < 0 || end < 0) return null
     const block = segment.slice(begin, end).trim()
@@ -100,7 +128,8 @@ export function inspectComponentEnvelope(articleId, input) {
     text = text.replace(block, 'Veeam Backup & Replication ' + family + ' [private-fix facts]')
   }
   const row = once(text, /Veeam Backup & Replication 12\.3 \(Linux-based helper appliances\) Yes, until the private fix is installed (Install the private fix|Private fix will be made available soon)/)
-  if (!row || (privateFixes[1].status === 'available') !== (row[1] === 'Install the private fix')) return null
+  if (!row || (p5 || privateFixes[1].status === 'available') !== (row[1] === 'Install the private fix')) return null
+  if (p5) text = text.replace(' More Information ', ' Veeam Backup & Replication 12.3 [private-fix facts] More Information ')
   text = text.replace(row[0], 'Veeam Backup & Replication 12.3 [private-fix row]')
   let orchestrator = null
   const vro = once(text, /Veeam Recovery Orchestrator 13\.1 Veeam Recovery Orchestrator (13\.1\.\d+\.\d+) includes Veeam Backup & Replication (13\.1\.\d+\.\d+) as an embedded component\. New installations use the repacked Veeam Data Platform Premium 13\.1 ISO, which includes the fix\. Installation files are downloaded from My Account \. On existing Veeam Recovery Orchestrator (13\.1\.\d+\.\d+) servers, the Veeam Backup & Replication 13\.1\.2 private fix must be installed\./)
@@ -119,6 +148,7 @@ export function inspectComponentEnvelope(articleId, input) {
     text = text.replace(MEDIA_NEW, '[recovery-media instructions]')
     quotes.push(MEDIA_NEW)
   } else {
+    if (p5) return null
     recoveryMedia = privateFixes[1].status === 'pending' ? 'pending-legacy' : 'download-legacy'
     const body = MEDIA_OLD + (recoveryMedia === 'pending-legacy' ? 'delivered through the private fix .' : 'available for download from this Veeam webpage .')
     if (media[1] !== 'Install the update through Veeam Updater or download from this Veeam webpage .' ||
@@ -134,9 +164,10 @@ export function inspectComponentEnvelope(articleId, input) {
   const model = { schemaVersion: 1, kind: 'linux-kernel-helper-appliances', cve, cvssScore: +score[1], kernel: kernel[1],
     productIds: orchestrator ? ['vbr', 'vro'] : ['vbr'], privateFixes, recoveryMedia, workerUpdates, orchestrator,
     ...(redeployment.model ? { redeployment: redeployment.model } : {}),
-    ...(vbrReleaseGuidance ? { vbrReleaseGuidance } : {}) }
+    ...(vbrReleaseGuidance ? { vbrReleaseGuidance } : {}),
+    ...(p5 ? { vbrP5: { ...KB4966_VBR_P5 } } : {}) }
   if (model.redeployment && (model.redeployment.applianceVersion !== privateFixes[0].prerequisiteBuild || !orchestrator || recoveryMedia !== 'additional-downloads')) return null
-  if (vbrReleaseGuidance && !model.redeployment) return null
+  if ((p5 && !vbrReleaseGuidance) || (vbrReleaseGuidance && !model.redeployment)) return null
   return { model, quotes: quotes.filter(quote => sourceText.includes(quote)), envelopeHash: hash(text) }
 }
 
@@ -147,7 +178,10 @@ export function parseComponentAdvisory(articleId, text) {
 
 export function supportedComponentTransition(before, after) {
   if (!after) return false
-  if (!before) return true
+  // Replacing a private fix with a public patch and changing applicability
+  // requires a maintained review and coordinated baseline update.
+  if (!before) return !after.vbrP5
+  if (!same(before.vbrP5, after.vbrP5)) return false
   if (before.vbrReleaseGuidance && !same(before.vbrReleaseGuidance, after.vbrReleaseGuidance)) return false
   if (after.vbrReleaseGuidance && !before.vbrReleaseGuidance) {
     const { vbrReleaseGuidance, ...priorGuidance } = after
@@ -169,26 +203,34 @@ export function supportedComponentTransition(before, after) {
 
 export function componentAdvisories(articleId, model, existing = []) {
   const private12 = model.privateFixes.find(fix => fix.family === '12.3')
+  const patch12 = model.vbrP5
+    ? 'For VBR 12.3, install 12.3.2 P5 (build ' + model.vbrP5.fixedBuild + ') for the patched Linux helper appliance and Veeam Agent for Linux Recovery Media ISO. After patching, redeploy persistent helpers (including virtual labs and Azure helper appliances) and replace recovery media created before the update.'
+    : private12.status === 'pending' ? 'The VBR 12.3 private fix is pending. Redeploy persistent helper appliances.'
+      : 'For VBR 12.3, install ' + private12.prerequisiteBuild + ' and the ' + articleId.toUpperCase() + ' private fix. Redeploy persistent helper appliances.'
   const private13 = model.privateFixes.find(fix => fix.family === '13.1')
   const media = model.recoveryMedia === 'additional-downloads'
     ? 'Download updated recovery media for Veeam Agent for Linux 13.1 or 6.3 from Additional Downloads on the Veeam Recovery Media Download page and replace old media.'
     : 'Replace old recovery media using the delivery instructions in the advisory.'
-  const redeployment = model.redeployment ? ' For Azure helper appliances, the vendor-documented database procedure is an alternative to removing and re-adding appliances. For Cloud Connect deployments where the private fix was installed on VBR 13.1.2.57, also upgrade or redeploy provider and tenant network extension appliances as directed in ' + articleId.toUpperCase() + '. Deployments updated using the repacked ISO with the integrated fix require no further network-extension action.' : ''
+  const azureHelpers = model.vbrP5
+    ? ' For Azure helper appliances recorded as 13.1.2.57, the vendor-documented database procedure is an alternative to removing and re-adding those appliances.'
+    : ' For Azure helper appliances, the vendor-documented database procedure is an alternative to removing and re-adding appliances.'
+  const redeployment = model.redeployment ? azureHelpers + ' For Cloud Connect deployments where the private fix was installed on VBR 13.1.2.57, also upgrade or redeploy provider and tenant network extension appliances as directed in ' + articleId.toUpperCase() + '. Deployments updated using the repacked ISO with the integrated fix require no further network-extension action.' : ''
   return model.productIds.map(productId => {
     const old = existing.find(record => record.productId === productId)
     const releaseGuidance = productId === 'vbr' ? model.vbrReleaseGuidance : undefined
     const remediation = productId === 'vbr'
       ? 'For Software/Infrastructure Appliance 13.1, install the kernel update through Veeam Updater. For Windows VBR 13.1, install ' + private13.prerequisiteBuild + ' and the ' + articleId.toUpperCase() + ' private fix, or use the repacked installation ISO for a new installation. ' +
-        (private12.status === 'pending' ? 'The VBR 12.3 private fix is pending.' : 'For VBR 12.3, install ' + private12.prerequisiteBuild + ' and the ' + articleId.toUpperCase() + ' private fix.') + ' Redeploy persistent helper appliances. ' + (model.workerUpdates === 'automatic-on-launch' ? 'Hypervisor workers automatically update when next launched. ' : '') + media
+        (model.vbrP5 ? 'After updating or applying the private fix on 13.1, redeploy persistent helper appliances. ' : '') + patch12 + ' ' + (model.workerUpdates === 'automatic-on-launch' ? 'Hypervisor workers automatically update when next launched. ' : '') + media
       : 'On existing Veeam Recovery Orchestrator ' + model.orchestrator.version + ' servers, install the VBR 13.1.2 private fix for the embedded VBR ' + model.orchestrator.embeddedBuild + ' component, as directed in ' + articleId.toUpperCase() + '. New installations use the repacked Veeam Data Platform Premium 13.1 ISO. Redeploy persistent helper appliances as directed in the advisory.'
     return {
       ...(old ?? { articleId, productId, source: { id: articleId, title: 'Veeam ' + articleId.toUpperCase() + ': ' + model.cve + ' Impact Statement', url: 'https://www.veeam.com/' + articleId },
-        affectedVersionPrefixes: versionPrefixes(productId, model),
+        affectedVersionPrefixes: componentVersionPrefixes(productId, model),
         conditions: ['Applies to the Linux helper appliances documented in the advisory. The product build alone does not establish remediation; component patches require separate verification.'],
         records: [{ cve: model.cve, title: SOURCE_TITLE, cvssScore: model.cvssScore }] }),
       ...(releaseGuidance ? {
-        affectedVersionPrefixes: versionPrefixes(productId, model),
+        affectedVersionPrefixes: componentVersionPrefixes(productId, model),
         fixedReleaseId: releaseGuidance.fixedReleaseId,
+        ...(model.vbrP5 ? { affectedBuildRanges: [{ ...KB4966_VBR_P5_RANGE }] } : {}),
         conditions: old?.conditions?.map(condition => condition === 'The VBR build number alone cannot establish remediation. Appliance kernels and Windows private fixes require separate verification.'
           ? 'For older affected releases, verify appliance kernels and Windows private fixes separately from the VBR build.'
           : condition) ?? ['Applies to the Linux helper appliances documented in the advisory. Verify component patch levels on older affected releases.'],
@@ -214,7 +256,7 @@ export function inspectComponentChange(article, reviewedData) {
   }
   if (existing.some(item => !before?.model.productIds.includes(item.productId) ||
     item.fixedReleaseId !== (item.productId === 'vbr' ? before.model.vbrReleaseGuidance?.fixedReleaseId : undefined) ||
-    !same(item.affectedVersionPrefixes, versionPrefixes(item.productId, before.model)) ||
+    !same(item.affectedVersionPrefixes, componentVersionPrefixes(item.productId, before.model)) ||
     item.records.length !== 1 || item.records[0].cve !== after.model.cve || item.records[0].cvssScore !== after.model.cvssScore)) return null
   return { kind: 'component', model: after.model, quotes: after.quotes, records: [],
     checks: ['recognized-component-advisory-envelope', 'explicit-component-product-mapping', 'private-fix-prerequisites-not-fixed-builds', 'no-removed-products-or-patch-regressions',
