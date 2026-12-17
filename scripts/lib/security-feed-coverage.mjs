@@ -485,9 +485,12 @@ export function splitSecurityArticleVulnerabilityContent(content) {
 export function extractSecurityArticleScope(content) {
   const { vulnerabilityContent } = splitSecurityArticleVulnerabilityContent(content)
   const text = normalizedText(vulnerabilityContent.replace(/<(script|style|svg|form|template)\b[^>]*>[\s\S]*?<\/\1>/gi, ' '))
+  // KB4988 identifies the hosted service in its heading. The service name
+  // also appears in unrelated page chrome and is too broad as a body alias.
+  const dataCloudAdvisory = /^nemesiis vulnerability impact statement for veeam data cloud cve-/.test(text)
   return {
     productIds: CATALOG_SECURITY_PRODUCTS.flatMap((product) => product.aliases.some((alias) => text.includes(normalizedText(alias))) ? [product.id] : []),
-    hasOutOfScopeProduct: OUT_OF_SCOPE_SECURITY_PRODUCT_ALIASES.some((alias) => text.includes(normalizedText(alias))),
+    hasOutOfScopeProduct: dataCloudAdvisory || OUT_OF_SCOPE_SECURITY_PRODUCT_ALIASES.some((alias) => text.includes(normalizedText(alias))),
   }
 }
 

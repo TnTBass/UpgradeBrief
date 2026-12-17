@@ -327,6 +327,22 @@ const covered = assertSecurityFeedCoverage({
 assert.equal(covered.report.ok, true)
 assert.deepEqual(covered.articles.map(({ classification }) => classification), ['parsed', 'dedicated', 'inventory', 'parsed', 'out-of-scope'])
 
+const kb4988 = article('kb4988', [], 'NemesIIS Vulnerability Impact Statement for Veeam Data Cloud')
+const dataCloudText = (await readFile(new URL('./fixtures/catalog-repair/2026-12-17-kb4988.txt', import.meta.url), 'utf8')).trimEnd()
+assert.equal(fingerprintSecurityArticleContent(dataCloudText), 'sha256:9aa608cc52e242cdfac426ace9fbd6084f7cb525437454559f6465c33d20f8a7')
+assert.deepEqual(extractSecurityArticleScope(dataCloudText), { productIds: [], hasOutOfScopeProduct: true })
+assert.deepEqual(extractSecurityArticleScope('<h1>VBR advisory</h1><footer>Veeam Data Cloud</footer>'), {
+  productIds: ['vbr'], hasOutOfScopeProduct: false,
+})
+const dataCloudCoverage = { articles: [kb4988], classifications: securityClassificationOverrides, articlePages: { kb4988: dataCloudText } }
+assert.equal(assertSecurityFeedCoverage(dataCloudCoverage).articles[0].classification, 'out-of-scope')
+assert.deepEqual(findingCodes(inspectSecurityFeedCoverage({
+  ...dataCloudCoverage, articles: [article('kb4988', ['Veeam Backup & Replication'], kb4988.seoTitle)],
+}).report), ['TRACKED_ARTICLE_MARKED_OUT_OF_SCOPE'])
+assert.deepEqual(findingCodes(inspectSecurityFeedCoverage({
+  ...dataCloudCoverage, articles: [article('kb4989', [], 'NemesIIS Vulnerability Impact Statement for Veeam Products Deployed on Windows')],
+}).report), ['UNCLASSIFIED_SECURITY_ARTICLE'])
+
 const changedBodyScope = inspectSecurityFeedCoverage({
   articles: [article('kb2005', ['Veeam Backup & Replication'])],
   classifications: { kb2005: { classification: 'parsed', productIds: ['vbr'] } },
