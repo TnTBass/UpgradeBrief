@@ -1,3 +1,5 @@
+import { createHash } from 'node:crypto'
+
 function plainText(html) {
   return html.replace(/<[^>]+>/g, ' ').replace(/&nbsp;|\u00a0/gi, ' ').replace(/\s+/g, ' ').trim()
 }
@@ -26,6 +28,34 @@ export function parseVspcUpgradePaths(html) {
   }
 }
 
+export const VSPC_94_UPGRADE_SOURCE = Object.freeze({
+  id: 'vspc-upgrade-9.4',
+  title: 'Veeam Service Provider Console 9.4 deployment upgrade guide',
+  url: 'https://helpcenter.veeam.com/docs/vac/deployment/upgrade.html?ver=9.4',
+})
+const VSPC_94_BUILD = '9.4.0.37477'
+const VSPC_93_HOP_BUILD = '9.3.0.35706'
+const VSPC_94_REVIEWED_TOPICS = new Set([
+  '427e8533e566e583c97419b0df24db66b5f09b3eed9ce44229deef25e7cf06f7',
+  '2e363c659121efb46603191aea34c735e75be96b525a9a6199d595298e14a26c',
+])
+
+// Both reviewed guide revisions document the 9.3 hop. The December 17 revision
+// corrects the 9.2 prerequisite, while this adapter composes the reviewed 9.3 path.
+export function parseVspc94UpgradeHop(html) {
+  const topic = html.match(/<topic>([\s\S]*?)<\/topic>/i)?.[1] ?? ''
+  const topicHash = createHash('sha256').update(plainText(topic)).digest('hex')
+  const target = plainText(html).match(/Page content applies to build (\d+(?:\.\d+){3})\b/)?.[1]
+  if (!VSPC_94_REVIEWED_TOPICS.has(topicHash) || target !== VSPC_94_BUILD) {
+    throw new Error('VSPC 9.4 guide changed the reviewed upgrade hop; refusing to infer a route.')
+  }
+  return { sourceFamily: '9.3', targetBuild: target }
+}
+
+export function needsVspc94UpgradeHop(records) {
+  return records.some(record => record.build === VSPC_94_BUILD)
+}
+
 function inFamily(release, family) {
   return release.productId === 'vspc' && release.aliases.some((alias) => alias === family || alias.startsWith(`${family}.`))
 }
@@ -38,10 +68,15 @@ function compareBuild(left, right) {
   return 0
 }
 
-export function mergeVspcUpgradePaths(catalog, guidance) {
+export function mergeVspcUpgradePaths(catalog, guidance, hop, checkedAt) {
   const next = structuredClone(catalog)
   const targetId = next.products.find((product) => product.id === 'vspc')?.recommendedReleaseId
-  const target = next.releases.find((release) => release.id === targetId)
+  const recommended = next.releases.find((release) => release.id === targetId)
+  const extendsTo94 = recommended?.aliases?.includes(VSPC_94_BUILD) && hop?.targetBuild === VSPC_94_BUILD
+    && guidance.targetFamily === '9.3' && hop.sourceFamily === '9.3'
+  const target = extendsTo94
+    ? next.releases.find(release => release.productId === 'vspc' && release.aliases.includes(VSPC_93_HOP_BUILD))
+    : recommended
   if (!target || !inFamily(target, guidance.targetFamily)) {
     throw new Error('VSPC recommended release is outside the documented upgrade target family; refusing to infer a route.')
   }
@@ -93,6 +128,36 @@ export function mergeVspcUpgradePaths(catalog, guidance) {
   }
   // Exact build routes keep pre-GA 9.1 RTM builds below the documented minimum
   // from inheriting a broad 9.1 prefix. New builds receive routes during refresh.
-  next.upgradePaths = [...retained, ...paths]
-  return { catalog: next, paths: paths.length }
+  if (!extendsTo94) {
+    next.upgradePaths = [...retained, ...paths]
+    return { catalog: next, paths: paths.length }
+  }
+
+  const direct = next.releases.filter(release => inFamily(release, hop.sourceFamily))
+  const directIds = new Set(direct.map(release => release.id))
+  const sourceId = VSPC_94_UPGRADE_SOURCE.id
+  const note = 'From VSPC 9.3, use the deployment ISO and follow the version 9.4 upgrade guide to upgrade to build ' + hop.targetBuild + '.'
+  const composed = paths.map(path => ({
+    ...path,
+    id: `${path.fromReleaseId}-to-${targetId}`,
+    toReleaseId: targetId,
+    hopReleaseIds: [...path.hopReleaseIds, targetId],
+    notes: [...path.notes, note],
+    howToSourceIds: [...path.howToSourceIds, sourceId],
+    sourceIds: [...path.sourceIds, sourceId],
+  }))
+  const directPaths = direct.map(release => ({
+    id: `${release.id}-to-${targetId}`,
+    productId: 'vspc',
+    fromReleaseId: release.id,
+    toReleaseId: targetId,
+    hopReleaseIds: [targetId],
+    notes: [note],
+    howToSourceIds: [sourceId, 'kb4788'],
+    sourceIds: [sourceId, 'kb4788'],
+  }))
+  next.upgradePaths = [...retained.filter(path => path.productId !== 'vspc' || !directIds.has(path.fromReleaseId)), ...composed, ...directPaths]
+  next.sources ??= []
+  next.sources = [...next.sources.filter(source => source.id !== sourceId), { ...VSPC_94_UPGRADE_SOURCE, ...(checkedAt ? { checkedAt } : {}) }]
+  return { catalog: next, paths: composed.length + directPaths.length }
 }

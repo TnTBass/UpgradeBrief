@@ -1,4 +1,8 @@
 import assert from 'node:assert/strict'
+import { readFile } from 'node:fs/promises'
+import { securityClassificationOverrides } from './lib/catalog-refresh-registry.mjs'
+import { mergeReviewedSecurityAdvisories, observeReviewedSecurityArticle, REVIEWED_SECURITY_PARSED_COVERAGE } from './lib/reviewed-security-advisories.mjs'
+import { mergeProductReleaseSecurityArticles, parseProductReleaseSecurityArticle } from './lib/vbr-release-security.mjs'
 import {
   SecurityFeedCoverageError,
   assertSecurityFeedContinuity,
@@ -323,6 +327,37 @@ const covered = assertSecurityFeedCoverage({
 assert.equal(covered.report.ok, true)
 assert.deepEqual(covered.articles.map(({ classification }) => classification), ['parsed', 'dedicated', 'inventory', 'parsed', 'out-of-scope'])
 
+const kb4988 = article('kb4988', [], 'NemesIIS Vulnerability Impact Statement for Veeam Data Cloud')
+const dataCloudText = (await readFile(new URL('./fixtures/catalog-repair/2026-12-17-kb4988.txt', import.meta.url), 'utf8')).trimEnd()
+assert.equal(fingerprintSecurityArticleContent(dataCloudText), 'sha256:9aa608cc52e242cdfac426ace9fbd6084f7cb525437454559f6465c33d20f8a7')
+assert.deepEqual(extractSecurityArticleScope(dataCloudText), { productIds: [], hasOutOfScopeProduct: true })
+assert.deepEqual(extractSecurityArticleScope('<h1>VBR advisory</h1><footer>Veeam Data Cloud</footer>'), {
+  productIds: ['vbr'], hasOutOfScopeProduct: false,
+})
+const dataCloudCoverage = { articles: [kb4988], classifications: securityClassificationOverrides, articlePages: { kb4988: dataCloudText } }
+assert.equal(assertSecurityFeedCoverage(dataCloudCoverage).articles[0].classification, 'out-of-scope')
+assert.deepEqual(findingCodes(inspectSecurityFeedCoverage({
+  ...dataCloudCoverage, articles: [article('kb4988', ['Veeam Backup & Replication'], kb4988.seoTitle)],
+}).report), ['TRACKED_ARTICLE_MARKED_OUT_OF_SCOPE'])
+const windowsPrerequisites = (await readFile(new URL('./fixtures/catalog-repair/2026-12-17-kb4989.txt', import.meta.url), 'utf8')).trimEnd()
+const windowsCoverage = {
+  articles: [article('kb4989', [], 'NemesIIS Vulnerability Impact Statement for Veeam Products Deployed on Windows')],
+  classifications: securityClassificationOverrides,
+  articlePages: { kb4989: windowsPrerequisites },
+  parsedCoverage: REVIEWED_SECURITY_PARSED_COVERAGE,
+  catalog: { securityFindings: [] },
+}
+assert.deepEqual(findingCodes(inspectSecurityFeedCoverage({
+  ...windowsCoverage, classifications: {},
+}).report), ['UNCLASSIFIED_SECURITY_ARTICLE'])
+const windowsRoute = assertSecurityFeedCoverage(windowsCoverage).articles[0]
+assert.equal(windowsRoute.classification, 'informational')
+assert.equal(windowsRoute.multiProduct, true)
+assert.deepEqual(windowsRoute.productIds, ['enterprise-manager', 'vb365', 'vbr', 'veeam-one', 'vro', 'vspc'])
+assert.deepEqual(findingCodes(inspectSecurityFeedCoverage({
+  ...windowsCoverage, articlePages: { kb4989: windowsPrerequisites + ' CVE-2026-99999' },
+}).report), ['INFORMATIONAL_CONTENT_CHANGED', 'INFORMATIONAL_CVE_OBSERVED'])
+
 const changedBodyScope = inspectSecurityFeedCoverage({
   articles: [article('kb2005', ['Veeam Backup & Replication'])],
   classifications: { kb2005: { classification: 'parsed', productIds: ['vbr'] } },
@@ -436,3 +471,47 @@ assert(!serializedError.includes('<script>'))
 assert.match(safeError.message, /^Security feed coverage failed with 1 finding\(s\); fingerprint sha256:[a-f0-9]{64}\.$/)
 
 console.log('Security feed coverage tests passed.')
+
+const decemberSource = async id => (await readFile(new URL(`./fixtures/catalog-repair/2026-12-15-${id}.txt`, import.meta.url), 'utf8')).trimEnd()
+const decemberCatalog = JSON.parse(await readFile(new URL('../src/data/catalog.snapshot.json', import.meta.url), 'utf8'))
+const decemberArticles = [
+  article('kb4951', ['Veeam ONE'], 'Vulnerabilities Resolved in Veeam ONE 13.1 P1'),
+  article('kb4981', ['Veeam Recovery Orchestrator'], 'Vulnerability Resolved in Veeam Recovery Orchestrator 13.1.2'),
+]
+const oneText = await decemberSource('kb4951')
+const settings = { productId: 'veeam-one', productName: 'Veeam ONE' }
+const one = parseProductReleaseSecurityArticle(oneText, decemberArticles[0], settings)
+const oneBefore = oneText.replace('Veeam ONE | 13 | 13.1 Published:', 'Veeam ONE | 13.1 Published:')
+  .replace('Last Modified: 2026-12-15', 'Last Modified: 2026-12-01')
+const decemberEvidence = JSON.parse(await readFile(new URL('./fixtures/catalog-repair/2026-12-15-source-review.json', import.meta.url), 'utf8'))
+assert.equal(fingerprintSecurityArticleContent(oneBefore), decemberEvidence.kb4951.beforeHash)
+assert.equal(fingerprintSecurityArticleContent(oneText), decemberEvidence.kb4951.afterHash)
+const oneCves = ['CVE-2026-107671', 'CVE-2026-108137', 'CVE-2026-107670', 'CVE-2026-107669',
+  'CVE-2026-107668', 'CVE-2026-107667', 'CVE-2026-107666', 'CVE-2026-107665', 'CVE-2026-107664']
+assert.deepEqual(one.records.map(record => record.cve), oneCves)
+assert.deepEqual(one, parseProductReleaseSecurityArticle(oneBefore, decemberArticles[0], settings))
+const december16OneText = oneText.replace('Last Modified: 2026-12-15', 'Last Modified: 2026-12-16')
+assert.equal(fingerprintSecurityArticleContent(december16OneText), decemberEvidence.kb4951.december16Hash)
+assert.deepEqual(parseProductReleaseSecurityArticle(december16OneText, decemberArticles[0], settings), one)
+assert.ok(one.records.every(record => record.fixedBuild === '13.1.0.7940'))
+
+// Limit this parser replay to KB4951. Live refresh replaces the parsed release
+// feed as a set, then remerges reviewed advisories for the coverage gate.
+const oneMerged = mergeProductReleaseSecurityArticles(decemberCatalog, [one]).catalog
+const decemberMerged = mergeReviewedSecurityAdvisories(oneMerged).catalog
+const decemberClassifications = buildSecurityArticleClassifications(decemberArticles, securityClassificationOverrides)
+const decemberPages = Object.fromEntries(await Promise.all(decemberArticles.map(async ({ id }) => {
+  const html = await decemberSource(id)
+  const { productIds, hasOutOfScopeProduct } = extractSecurityArticleScope(html)
+  return [id, { html, observedProductIds: productIds, observedOutOfScopeProduct: hasOutOfScopeProduct,
+    ...(id === 'kb4981' ? observeReviewedSecurityArticle(id, html) : {}) }]
+})))
+const decemberCoverage = {
+  articles: decemberArticles, classifications: decemberClassifications, articlePages: decemberPages,
+  catalog: decemberMerged,
+  parsedCoverage: [...REVIEWED_SECURITY_PARSED_COVERAGE, { articleId: 'kb4951', productId: 'veeam-one', cveIds: oneCves }],
+}
+assert.doesNotThrow(() => assertSecurityFeedCoverage(decemberCoverage))
+assert.throws(() => assertSecurityFeedCoverage({ ...decemberCoverage,
+  parsedCoverage: REVIEWED_SECURITY_PARSED_COVERAGE,
+}), SecurityFeedCoverageError)
