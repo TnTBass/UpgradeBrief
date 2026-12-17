@@ -98,6 +98,39 @@ assert.equal(assertSecurityFeedCoverage({
   parsedCoverage: [], catalog: { securityFindings: [] },
 }).report.ok, true, 'Reconciled fingerprint must also pass the independent informational coverage gate')
 
+const windowsPrerequisites = (await readFile(new URL('./fixtures/catalog-repair/2026-12-17-kb4989.txt', import.meta.url), 'utf8')).trimEnd()
+const windowsFingerprint = 'sha256:13ada826736b0018ef10c37816c4dd24718d04ea4af0228b795d664c07868f67'
+const windowsScope = extractSecurityArticleScope(windowsPrerequisites)
+const windowsState = {
+  articleId: 'kb4989',
+  ...windowsScope,
+  productIds: windowsScope.productIds.sort(),
+  contentFingerprint: fingerprintSecurityArticleContent(windowsPrerequisites),
+}
+const windowsInput = {
+  baselines: { schemaVersion: 1, articles: {} },
+  previousStates: [],
+  states: [windowsState],
+  texts: { kb4989: windowsPrerequisites },
+  policies: REVIEWED_SECURITY_OBSERVATION_POLICY,
+}
+const windowsReview = reconcileSecurityReviewBaselines(windowsInput)
+assert.equal(windowsReview.next.articles.kb4989.contentFingerprint, windowsFingerprint)
+assert.equal(windowsReview.next.articles.kb4989.reviewedFingerprint, windowsFingerprint)
+assert.deepEqual(assertSecurityFeedPageStateContinuity(windowsReview.continuityStates, [windowsState]), [windowsState])
+
+const weakenedGuidance = windowsPrerequisites.replace('updated and verified first', 'checked when convenient')
+const weakenedState = { ...windowsState, contentFingerprint: fingerprintSecurityArticleContent(weakenedGuidance) }
+const weakenedReview = reconcileSecurityReviewBaselines({
+  ...windowsInput,
+  baselines: windowsReview.next,
+  previousStates: [windowsState],
+  states: [weakenedState],
+  texts: { kb4989: weakenedGuidance },
+})
+assert.deepEqual(weakenedReview.equivalentChanges, [])
+assert.throws(() => assertSecurityFeedPageStateContinuity(weakenedReview.continuityStates, [weakenedState]), /Security feed coverage failed/)
+
 // An explicit reviewed-policy transition must match fetched bytes exactly;
 // accepted baseline and page-state evidence remain immutable until publication.
 const policyTransitionInput = { ...safe.input, policies: { kb4924: { contentFingerprint: safe.next.contentFingerprint } } }

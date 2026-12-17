@@ -1824,6 +1824,25 @@
         "displayUntil": "2026-11-21"
       }
     },
+    "kb4989": {
+      "classification": "informational",
+      "productCves": {
+        "vbr": [],
+        "enterprise-manager": [],
+        "veeam-one": [],
+        "vro": [],
+        "vspc": [],
+        "vb365": []
+      },
+      "ignoredCveIds": [
+        "CVE-2026-105519",
+        "CVE-2026-142748",
+        "CVE-2026-145705"
+      ],
+      "informationalReason": "NO_VENDOR_VULNERABILITY_FINDING",
+      "contentFingerprint": "sha256:13ada826736b0018ef10c37816c4dd24718d04ea4af0228b795d664c07868f67",
+      "multiProduct": true
+    },
     "kb4948": {
       "classification": "dedicated",
       "productCves": {

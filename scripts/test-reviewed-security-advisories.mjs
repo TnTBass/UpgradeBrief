@@ -203,6 +203,26 @@ assert.equal(noImpactCoverage.report.ok, true, JSON.stringify(noImpactCoverage))
 const unknownCoverage = inspectSecurityFeedCoverage({ articles: [noImpactArticle], classifications: {}, articlePages: {}, catalog: { securityFindings: [] }, parsedCoverage: [] })
 assert.ok(unknownCoverage.report.findings.some(finding => finding.code === 'UNCLASSIFIED_SECURITY_ARTICLE'))
 
+const windowsPrerequisites = (await readFile(new URL('./fixtures/catalog-repair/2026-12-17-kb4989.txt', import.meta.url), 'utf8')).trimEnd()
+const windowsCves = ['CVE-2026-105519', 'CVE-2026-142748', 'CVE-2026-145705']
+assert.deepEqual(REVIEWED_SECURITY_CLASSIFICATIONS.kb4989.ignoredCveIds, windowsCves)
+assert.deepEqual(observeReviewedSecurityArticle('kb4989', windowsPrerequisites), {
+  observedCves: windowsCves,
+  observedCvesByProduct: { vbr: [], 'enterprise-manager': [], 'veeam-one': [], vro: [], vspc: [], vb365: [] },
+})
+assert.equal(merged.catalog.securityFindings.some(finding => finding.sourceIds.includes('kb4989')), false)
+assert.match(windowsPrerequisites, /apply Microsoft security updates to all Windows servers/)
+assert.match(windowsPrerequisites, /Windows servers with IIS enabled should be updated and verified first/)
+assert.match(windowsPrerequisites, /Veeam Software Appliance \(Linux-based Veeam Backup & Replication\).*is not affected.*Windows servers in the same deployment, such as backup proxies, remain in scope/)
+for (const [before, after] of [
+  ['apply Microsoft security updates', 'apply Veeam patches'],
+  ['is not affected by these vulnerabilities', 'is affected by these vulnerabilities'],
+  ['remain in scope', 'are excluded'],
+  ['CVE-2026-145705', 'CVE-2026-99999'],
+]) {
+  assert.throws(() => observeReviewedSecurityArticle('kb4989', windowsPrerequisites.replaceAll(before, after)), ReviewedSecurityObservationError)
+}
+
 console.log('Reviewed cross-product security advisory fixture test passed.')
 
 const kernelArticle = {

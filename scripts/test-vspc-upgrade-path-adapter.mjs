@@ -63,9 +63,11 @@ console.log('VSPC upgrade-path adapter tests passed.')
 const v94Fixture = await readFile(new URL('./fixtures/catalog-repair/2026-12-15-vspc-upgrade-94.html', import.meta.url), 'utf8')
 const hop = parseVspc94UpgradeHop(v94Fixture)
 assert.deepEqual(hop, { sourceFamily: '9.3', targetBuild: '9.4.0.37477' })
+const correctedV94 = v94Fixture.replace('9.2.1.3875', '9.2.1.33875')
+assert.deepEqual(parseVspc94UpgradeHop(correctedV94), hop)
 for (const changed of [
   v94Fixture.replace('9.3 or 9.2', '9.2'),
-  v94Fixture.replace('9.2.1.3875', '9.2.1.33875'),
+  correctedV94.replace('9.2.1.33875', '9.2.1.33876'),
   v94Fixture.replace('9.4.0.37477', '9.4.0.37478'),
   v94Fixture.replace('</topic>', '<p>Version 9.3 is excluded.</p></topic>'),
 ]) assert.throws(() => parseVspc94UpgradeHop(changed), /refusing to infer/)

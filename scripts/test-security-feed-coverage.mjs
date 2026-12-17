@@ -339,9 +339,24 @@ assert.equal(assertSecurityFeedCoverage(dataCloudCoverage).articles[0].classific
 assert.deepEqual(findingCodes(inspectSecurityFeedCoverage({
   ...dataCloudCoverage, articles: [article('kb4988', ['Veeam Backup & Replication'], kb4988.seoTitle)],
 }).report), ['TRACKED_ARTICLE_MARKED_OUT_OF_SCOPE'])
+const windowsPrerequisites = (await readFile(new URL('./fixtures/catalog-repair/2026-12-17-kb4989.txt', import.meta.url), 'utf8')).trimEnd()
+const windowsCoverage = {
+  articles: [article('kb4989', [], 'NemesIIS Vulnerability Impact Statement for Veeam Products Deployed on Windows')],
+  classifications: securityClassificationOverrides,
+  articlePages: { kb4989: windowsPrerequisites },
+  parsedCoverage: REVIEWED_SECURITY_PARSED_COVERAGE,
+  catalog: { securityFindings: [] },
+}
 assert.deepEqual(findingCodes(inspectSecurityFeedCoverage({
-  ...dataCloudCoverage, articles: [article('kb4989', [], 'NemesIIS Vulnerability Impact Statement for Veeam Products Deployed on Windows')],
+  ...windowsCoverage, classifications: {},
 }).report), ['UNCLASSIFIED_SECURITY_ARTICLE'])
+const windowsRoute = assertSecurityFeedCoverage(windowsCoverage).articles[0]
+assert.equal(windowsRoute.classification, 'informational')
+assert.equal(windowsRoute.multiProduct, true)
+assert.deepEqual(windowsRoute.productIds, ['enterprise-manager', 'vb365', 'vbr', 'veeam-one', 'vro', 'vspc'])
+assert.deepEqual(findingCodes(inspectSecurityFeedCoverage({
+  ...windowsCoverage, articlePages: { kb4989: windowsPrerequisites + ' CVE-2026-99999' },
+}).report), ['INFORMATIONAL_CONTENT_CHANGED', 'INFORMATIONAL_CVE_OBSERVED'])
 
 const changedBodyScope = inspectSecurityFeedCoverage({
   articles: [article('kb2005', ['Veeam Backup & Replication'])],

@@ -35,14 +35,18 @@ export const VSPC_94_UPGRADE_SOURCE = Object.freeze({
 })
 const VSPC_94_BUILD = '9.4.0.37477'
 const VSPC_93_HOP_BUILD = '9.3.0.35706'
+const VSPC_94_REVIEWED_TOPICS = new Set([
+  '427e8533e566e583c97419b0df24db66b5f09b3eed9ce44229deef25e7cf06f7',
+  '2e363c659121efb46603191aea34c735e75be96b525a9a6199d595298e14a26c',
+])
 
-// Use only the explicit 9.3 route from the reviewed 9.4 guide. The guide's
-// 9.2 prerequisite does not match a build in the official inventory.
+// Both reviewed guide revisions document the 9.3 hop. The December 17 revision
+// corrects the 9.2 prerequisite, while this adapter composes the reviewed 9.3 path.
 export function parseVspc94UpgradeHop(html) {
   const topic = html.match(/<topic>([\s\S]*?)<\/topic>/i)?.[1] ?? ''
   const topicHash = createHash('sha256').update(plainText(topic)).digest('hex')
   const target = plainText(html).match(/Page content applies to build (\d+(?:\.\d+){3})\b/)?.[1]
-  if (topicHash !== '427e8533e566e583c97419b0df24db66b5f09b3eed9ce44229deef25e7cf06f7' || target !== VSPC_94_BUILD) {
+  if (!VSPC_94_REVIEWED_TOPICS.has(topicHash) || target !== VSPC_94_BUILD) {
     throw new Error('VSPC 9.4 guide changed the reviewed upgrade hop; refusing to infer a route.')
   }
   return { sourceFamily: '9.3', targetBuild: target }
