@@ -98,6 +98,39 @@ assert.equal(assertSecurityFeedCoverage({
   parsedCoverage: [], catalog: { securityFindings: [] },
 }).report.ok, true, 'Reconciled fingerprint must also pass the independent informational coverage gate')
 
+const windowsPrerequisites = (await readFile(new URL('./fixtures/catalog-repair/2026-12-17-kb4989.txt', import.meta.url), 'utf8')).trimEnd()
+const windowsFingerprint = 'sha256:13ada826736b0018ef10c37816c4dd24718d04ea4af0228b795d664c07868f67'
+const windowsScope = extractSecurityArticleScope(windowsPrerequisites)
+const windowsState = {
+  articleId: 'kb4989',
+  ...windowsScope,
+  productIds: windowsScope.productIds.sort(),
+  contentFingerprint: fingerprintSecurityArticleContent(windowsPrerequisites),
+}
+const windowsInput = {
+  baselines: { schemaVersion: 1, articles: {} },
+  previousStates: [],
+  states: [windowsState],
+  texts: { kb4989: windowsPrerequisites },
+  policies: REVIEWED_SECURITY_OBSERVATION_POLICY,
+}
+const windowsReview = reconcileSecurityReviewBaselines(windowsInput)
+assert.equal(windowsReview.next.articles.kb4989.contentFingerprint, windowsFingerprint)
+assert.equal(windowsReview.next.articles.kb4989.reviewedFingerprint, windowsFingerprint)
+assert.deepEqual(assertSecurityFeedPageStateContinuity(windowsReview.continuityStates, [windowsState]), [windowsState])
+
+const weakenedGuidance = windowsPrerequisites.replace('updated and verified first', 'checked when convenient')
+const weakenedState = { ...windowsState, contentFingerprint: fingerprintSecurityArticleContent(weakenedGuidance) }
+const weakenedReview = reconcileSecurityReviewBaselines({
+  ...windowsInput,
+  baselines: windowsReview.next,
+  previousStates: [windowsState],
+  states: [weakenedState],
+  texts: { kb4989: weakenedGuidance },
+})
+assert.deepEqual(weakenedReview.equivalentChanges, [])
+assert.throws(() => assertSecurityFeedPageStateContinuity(weakenedReview.continuityStates, [weakenedState]), /Security feed coverage failed/)
+
 // An explicit reviewed-policy transition must match fetched bytes exactly;
 // accepted baseline and page-state evidence remain immutable until publication.
 const policyTransitionInput = { ...safe.input, policies: { kb4924: { contentFingerprint: safe.next.contentFingerprint } } }
@@ -166,23 +199,17 @@ try {
   await rm(directory, { recursive: true, force: true })
 }
 
-// Every committed baseline must match the accepted catalogue. Exercise the
-// staged KB4966 policy transition against the captured next observation.
+// Check accepted snapshot/baseline consistency independently of staged policy.
 const persisted = JSON.parse(await readFile(new URL('./data/security-review-baselines.json', import.meta.url), 'utf8'))
 const catalog = JSON.parse(await readFile(new URL('../src/data/catalog.snapshot.json', import.meta.url), 'utf8'))
-const ids = new Set(Object.keys(persisted.articles))
-const observedStates = catalog.securityFeedPageStates.filter(s => ids.has(s.articleId))
+const observedStates = catalog.securityFeedPageStates.filter(s => Object.hasOwn(persisted.articles, s.articleId))
 const observedTexts = Object.fromEntries(Object.entries(persisted.articles).map(([id, value]) => [id, value.normalizedText]))
-const stagedKb4966 = persisted.articles.kb4966.reviewedFingerprint !== REVIEWED_SECURITY_OBSERVATION_POLICY.kb4966.contentFingerprint
-if (stagedKb4966) {
-  const text = (await readFile(new URL('./fixtures/catalog-repair/2026-12-04-kb4966.txt', import.meta.url), 'utf8')).trimEnd()
-  const index = observedStates.findIndex(s => s.articleId === 'kb4966')
-  observedStates[index] = { ...observedStates[index], contentFingerprint: fingerprintSecurityArticleContent(text) }
-  observedTexts.kb4966 = text
+const acceptedPolicies = {
+  ...REVIEWED_SECURITY_OBSERVATION_POLICY,
+  kb4966: { ...REVIEWED_SECURITY_OBSERVATION_POLICY.kb4966, contentFingerprint: persisted.articles.kb4966.reviewedFingerprint },
 }
 reconcileSecurityReviewBaselines({ baselines: persisted, previousStates: catalog.securityFeedPageStates,
-  states: observedStates, texts: observedTexts, policies: REVIEWED_SECURITY_OBSERVATION_POLICY,
-  allowReviewedPolicyTransition: stagedKb4966 && catalog.schemaVersion === 2 })
+  states: observedStates, texts: observedTexts, policies: acceptedPolicies })
 
 // Replay both pinned issue #45 pages through the live refresh continuity and coverage gates.
 const vspcHeaderEvidence = JSON.parse(await readFile(new URL('./fixtures/catalog-repair/2026-11-28-vspc-product-header.json', import.meta.url), 'utf8'))
@@ -366,3 +393,72 @@ assert.equal(nginxReconciled.contentFingerprint, nginxPersisted.contentFingerpri
 assert.equal(nginxReconciled.comparisonFingerprint, nginxPersisted.comparisonFingerprint)
 assert.equal(observeReviewedSecurityArticle('kb4976', nginxPersisted.normalizedText, { equivalentFingerprint: nginxPersisted.contentFingerprint }).observedCves.length, 5)
 console.log('Security review baseline, equivalence, fail-closed, and report tests passed.')
+
+const december = JSON.parse(await readFile(new URL('./fixtures/catalog-repair/2026-12-15-source-review.json', import.meta.url), 'utf8'))
+const decemberText = async id => (await readFile(new URL(`./fixtures/catalog-repair/2026-12-15-${id}.txt`, import.meta.url), 'utf8')).trimEnd()
+const kb4948After = await decemberText('kb4948')
+const kb4948Before = kb4948After.replace('Last Modified: 2026-12-15', 'Last Modified: 2026-12-01')
+const dateOnly4948 = scenario('kb4948', kb4948Before, kb4948After, extractSecurityArticleScope(kb4948After))
+assert.equal(fingerprintSecurityArticleContent(kb4948Before), december.kb4948.beforeHash)
+assert.equal(dateOnly4948.next.contentFingerprint, december.kb4948.afterHash)
+assert.deepEqual(dateOnly4948.review.equivalentChanges, ['kb4948'])
+assert.doesNotThrow(() => assertSecurityFeedPageStateContinuity(dateOnly4948.review.continuityStates, [dateOnly4948.next]))
+for (const changed of [
+  kb4948After.replace('Published: 2026-10-27', 'Published: 2026-10-28'),
+  kb4948After + ' Install an additional private fix.',
+]) {
+  const trial = scenario('kb4948', kb4948Before, changed, extractSecurityArticleScope(kb4948After))
+  assert.throws(() => assertSecurityFeedPageStateContinuity(trial.review.continuityStates, [trial.next]), /coverage failed/)
+}
+
+const kb4856After = normalizeReviewedSecurityMainArticle(await readFile(new URL('./fixtures/catalog-repair/2026-12-15-kb4856.html', import.meta.url), 'utf8'))
+const kb4856Before = vspcHeaderEvidence.articles.find(item => item.articleId === 'kb4856').after
+const inventory4856 = scenario('kb4856', kb4856Before, kb4856After, extractSecurityArticleScope(kb4856After))
+assert.equal(fingerprintSecurityArticleContent(kb4856Before), december.kb4856.beforeHash)
+assert.equal(inventory4856.next.contentFingerprint, december.kb4856.afterHash)
+assert.deepEqual(inventory4856.review.inventoryChanges, ['kb4856'])
+assert.doesNotThrow(() => assertSecurityFeedPageStateContinuity(inventory4856.review.continuityStates, [inventory4856.next]))
+const changed4856 = scenario('kb4856', kb4856Before, kb4856After.replace('vulnerability was fixed.', 'vulnerability remains unresolved.'), extractSecurityArticleScope(kb4856After))
+assert.throws(() => assertSecurityFeedPageStateContinuity(changed4856.review.continuityStates, [changed4856.next]), /coverage failed/)
+
+const baseline4966 = createSecurityReviewBaseline('kb4966',
+  (await readFile(new URL('./fixtures/catalog-repair/2026-12-04-kb4966.txt', import.meta.url), 'utf8')).trimEnd(),
+  december.kb4966.beforeHash)
+const kb4966After = await decemberText('kb4966')
+const prior4966 = { articleId: 'kb4966', ...extractSecurityArticleScope(kb4966After), contentFingerprint: baseline4966.contentFingerprint }
+const staged4966 = { ...prior4966, contentFingerprint: fingerprintSecurityArticleContent(kb4966After) }
+assert.equal(staged4966.contentFingerprint, december.kb4966.afterHash)
+const stagedReview = reconcileSecurityReviewBaselines({
+  baselines: { schemaVersion: 1, articles: { kb4966: baseline4966 } },
+  previousStates: [prior4966], states: [staged4966], texts: { kb4966: kb4966After },
+  policies: { kb4966: REVIEWED_SECURITY_OBSERVATION_POLICY.kb4966 }, allowReviewedPolicyTransition: true,
+})
+assert.deepEqual(assertSecurityFeedPageStateContinuity(stagedReview.continuityStates, [staged4966]), [staged4966])
+assert.equal(stagedReview.next.articles.kb4966.contentFingerprint, staged4966.contentFingerprint)
+assert.equal(stagedReview.next.articles.kb4966.reviewedFingerprint, staged4966.contentFingerprint)
+
+// Fresh December 16 captures change only the labelled date in the reviewed text.
+for (const [id, accepted] of Object.entries({
+  kb4856: kb4856After,
+  kb4948: kb4948After,
+  kb4966: kb4966After,
+  kb4981: await decemberText('kb4981'),
+})) {
+  const fresh = accepted.replace('Last Modified: 2026-12-15', 'Last Modified: 2026-12-16')
+  const policy = REVIEWED_SECURITY_OBSERVATION_POLICY[id]
+  const baseline = createSecurityReviewBaseline(id, accepted, policy?.contentFingerprint)
+  const previous = { articleId: id, ...extractSecurityArticleScope(accepted), contentFingerprint: baseline.contentFingerprint }
+  const next = { ...previous, contentFingerprint: fingerprintSecurityArticleContent(fresh) }
+  assert.equal(next.contentFingerprint, december[id].december16Hash)
+  const review = reconcileSecurityReviewBaselines({
+    baselines: { schemaVersion: 1, articles: { [id]: baseline } },
+    previousStates: [previous], states: [next], texts: { [id]: fresh }, policies: { [id]: policy },
+  })
+  assert.deepEqual(review.equivalentChanges, [id])
+  assert.deepEqual(assertSecurityFeedPageStateContinuity(review.continuityStates, [next]), [next])
+  assert.equal(review.next.articles[id].contentFingerprint, next.contentFingerprint)
+  assert.equal(review.next.articles[id].reviewedFingerprint, policy?.contentFingerprint)
+  if (policy?.contentFingerprint) {
+    assert.doesNotThrow(() => observeReviewedSecurityArticle(id, fresh, { equivalentFingerprint: review.acceptedFingerprints[id] }))
+  }
+}

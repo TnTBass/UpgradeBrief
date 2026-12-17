@@ -1192,11 +1192,10 @@
         "url": "https://www.veeam.com/kb4966"
       },
       "affectedVersionPrefixes": [
-        "12.3.",
         "13.0.3.",
         "13.1."
       ],
-      "remediation": "VBR 13.0.3 is affected and Veeam will not provide a security patch for it. Upgrade to VBR 13.2 (build 13.2.0.193). Veeam Data Platform 13.2 also includes the fixes for Veeam Software Appliance, Veeam Infrastructure Appliance, and Veeam Agent for Linux 13.2. For Software/Infrastructure Appliance 13.1, install the kernel update through Veeam Updater. For Windows VBR 13.1, install 13.1.2.57 and the KB4966 private fix, or use the repacked installation ISO for a new installation. For VBR 12.3, install 12.3.2.4934 and the KB4966 private fix. Redeploy persistent helper appliances. Hypervisor workers automatically update when next launched. Download updated recovery media for Veeam Agent for Linux 13.1 or 6.3 from Additional Downloads on the Veeam Recovery Media Download page and replace old media. For Azure helper appliances, the vendor-documented database procedure is an alternative to removing and re-adding appliances. For Cloud Connect deployments where the private fix was installed on VBR 13.1.2.57, also upgrade or redeploy provider and tenant network extension appliances as directed in KB4966. Deployments updated using the repacked ISO with the integrated fix require no further network-extension action.",
+      "remediation": "VBR 13.0.3 is affected and Veeam will not provide a security patch for it. Upgrade to VBR 13.2 (build 13.2.0.193). Veeam Data Platform 13.2 also includes the fixes for Veeam Software Appliance, Veeam Infrastructure Appliance, and Veeam Agent for Linux 13.2. For Software/Infrastructure Appliance 13.1, install the kernel update through Veeam Updater. For Windows VBR 13.1, install 13.1.2.57 and the KB4966 private fix, or use the repacked installation ISO for a new installation. After updating or applying the private fix on 13.1, redeploy persistent helper appliances. For VBR 12.3, install 12.3.2 P5 (build 12.3.2.5029) for the patched Linux helper appliance and Veeam Agent for Linux Recovery Media ISO. After patching, redeploy persistent helpers (including virtual labs and Azure helper appliances) and replace recovery media created before the update. Hypervisor workers automatically update when next launched. Download updated recovery media for Veeam Agent for Linux 13.1 or 6.3 from Additional Downloads on the Veeam Recovery Media Download page and replace old media. For Azure helper appliances recorded as 13.1.2.57, the vendor-documented database procedure is an alternative to removing and re-adding those appliances. For Cloud Connect deployments where the private fix was installed on VBR 13.1.2.57, also upgrade or redeploy provider and tenant network extension appliances as directed in KB4966. Deployments updated using the repacked ISO with the integrated fix require no further network-extension action.",
       "conditions": [
         "Applies to the Linux components listed in KB4966, including helper appliances used by Windows backup servers. Verify the deployed component and its patch level.",
         "For older affected releases, verify appliance kernels and Windows private fixes separately from the VBR build.",
@@ -1209,7 +1208,13 @@
           "cvssScore": 9.8
         }
       ],
-      "fixedReleaseId": "vbr-build-13-2-0-193"
+      "fixedReleaseId": "vbr-build-13-2-0-193",
+      "affectedBuildRanges": [
+        {
+          "versionPrefix": "12.3.",
+          "throughBuild": "12.3.2.5028"
+        }
+      ]
     },
     {
       "articleId": "kb4966",
@@ -1259,6 +1264,30 @@
         {
           "cve": "CVE-2026-123633",
           "title": "nginx memory corruption vulnerability (nginx2root) in Veeam appliances."
+        }
+      ]
+    },
+    {
+      "articleId": "kb4981",
+      "productId": "vro",
+      "source": {
+        "id": "kb4981",
+        "title": "Veeam KB4981: Vulnerability Resolved in Veeam Recovery Orchestrator 13.1.2",
+        "url": "https://www.veeam.com/kb4981"
+      },
+      "affectedBuildRanges": [
+        {
+          "versionPrefix": "13.",
+          "throughBuild": "13.1.0.483"
+        }
+      ],
+      "fixedReleaseId": "vro-build-13-1-2-25",
+      "remediation": "Upgrade to Veeam Recovery Orchestrator 13.1.2 (build 13.1.2.25) or later. Veeam will not provide a fix for 13.0.x.",
+      "records": [
+        {
+          "cve": "CVE-2026-105478",
+          "title": "A low-privileged local user on the Veeam Recovery Orchestrator host can recover the agent authentication key and run code with Veeam Backup Service privileges.",
+          "cvssScore": 9.3
         }
       ]
     }
@@ -1795,6 +1824,25 @@
         "displayUntil": "2026-11-21"
       }
     },
+    "kb4989": {
+      "classification": "informational",
+      "productCves": {
+        "vbr": [],
+        "enterprise-manager": [],
+        "veeam-one": [],
+        "vro": [],
+        "vspc": [],
+        "vb365": []
+      },
+      "ignoredCveIds": [
+        "CVE-2026-105519",
+        "CVE-2026-142748",
+        "CVE-2026-145705"
+      ],
+      "informationalReason": "NO_VENDOR_VULNERABILITY_FINDING",
+      "contentFingerprint": "sha256:13ada826736b0018ef10c37816c4dd24718d04ea4af0228b795d664c07868f67",
+      "multiProduct": true
+    },
     "kb4948": {
       "classification": "dedicated",
       "productCves": {
@@ -1860,7 +1908,7 @@
         ]
       },
       "multiProduct": true,
-      "contentFingerprint": "sha256:a408f3e8896ec0ee572683f77696d6bb2476e48e3eab7e10a1353128cac253e8",
+      "contentFingerprint": "sha256:50c57de9727eb38f88506f17f613fa44b1f46e3566a730621c5974c8cd577db3",
       "componentAdvisory": {
         "schemaVersion": 1,
         "kind": "linux-kernel-helper-appliances",
@@ -1878,13 +1926,6 @@
             "prerequisiteBuild": "13.1.2.57",
             "filename": "VeeamBackup&Replication_13.1.2.57_20261105_PrivateFix.exe",
             "sha256": "63772D1ED2E9759E028F4D9693321E952B7D6D1FED4BAFC1C3C76D4DF2D0BE2B"
-          },
-          {
-            "family": "12.3",
-            "status": "available",
-            "prerequisiteBuild": "12.3.2.4934",
-            "filename": "VeeamBackup&Replication_12.3.2.4934_20261106_PrivateFix.exe",
-            "sha256": "411259ED41BE5F0258452C3E6B5CD5FEC5511473EE2068EC558ACEB6EAA65BCB"
           }
         ],
         "recoveryMedia": "additional-downloads",
@@ -1904,8 +1945,21 @@
           "fixedVersion": "13.2",
           "fixedBuild": "13.2.0.193",
           "fixedReleaseId": "vbr-build-13-2-0-193"
+        },
+        "vbrP5": {
+          "fixedBuild": "12.3.2.5029",
+          "fixedReleaseId": "vbr-build-12-3-2-5029"
         }
       }
+    },
+    "kb4981": {
+      "classification": "dedicated",
+      "productCves": {
+        "vro": [
+          "CVE-2026-105478"
+        ]
+      },
+      "contentFingerprint": "sha256:a802542210b42fa0693c9a77a783daf4910ada8b5f5099d44b466ae5ba1f7824"
     }
   }
 }

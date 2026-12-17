@@ -20,24 +20,25 @@ export function releaseMaterialFamily(value) {
   return `${major}.${minor}`
 }
 
-function selectedVersion(payload) {
-  const versionFilter = payload?.payload?.filters?.find((filter) => filter.id === 'version')
+function selectedVersion(versionFilter) {
   const versions = versionFilter?.groups?.flatMap((group) => group.groupItems ?? []) ?? []
   return versions.find((version) => version.selected && releaseMaterialFamily(version.title))
     ?? versions.find((version) => releaseMaterialFamily(version.title))
 }
 
-function documentReleaseFamily(document, fallback) {
-  const url = document.links?.html ?? document.links?.pdf ?? ''
+function documentReleaseFamily(url, fallback) {
   const match = url.match(/(?:_|-)(\d+)_(\d+)(?:_\d+)?_(?:release_notes|whats_new)/i)
-  return match ? `${match[1]}.${match[2]}` : fallback
+  if (match) return `${match[1]}.${match[2]}`
+  const whatsNewMajor = url.match(/_(\d+)_whats_new_wn\.pdf(?:[?#]|$)/i)?.[1]
+  return fallback ?? (whatsNewMajor && releaseMaterialFamily(whatsNewMajor))
 }
 
 export function parseReleaseMaterials(payload, productId) {
-  const version = selectedVersion(payload)
+  const versionFilter = payload?.payload?.filters?.find((filter) => filter.id === 'version')
+  const version = selectedVersion(versionFilter)
   const releaseFamily = version && releaseMaterialFamily(version.title)
   const product = payload?.payload?.products?.[0]
-  if (!product || !releaseFamily) return []
+  if (!product || (!releaseFamily && versionFilter?.disabled !== true)) return []
 
   const productTitle = compact(product.productTitle.replace(/<[^>]+>/g, '').replace(/&nbsp;|\u00a0/gi, ' ').replace(/&amp;/gi, '&'))
   return (product.documentGroups ?? []).flatMap((group) => {
@@ -46,11 +47,14 @@ export function parseReleaseMaterials(payload, productId) {
     return (group.documents ?? []).flatMap((document) => {
       const url = document.links?.html ?? document.links?.pdf
       if (!url) return []
+      // A disabled picker can still return documents whose URLs carry their release family.
+      const family = documentReleaseFamily(url, releaseFamily)
+      if (!family) return []
       return [{
         productId,
-        releaseFamily: documentReleaseFamily(document, releaseFamily),
+        releaseFamily: family,
         kind,
-        title: `${productTitle} ${version.title} ${document.documentTitle}`,
+        title: `${productTitle} ${version?.title ?? family.split('.')[0]} ${document.documentTitle}`,
         url,
       }]
     })

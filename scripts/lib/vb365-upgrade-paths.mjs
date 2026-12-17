@@ -37,7 +37,7 @@ export function mergeVb365UpgradePaths(catalog, routes) {
   const product = next.products.find((item) => item.id === 'vb365')
   const target = product && next.releases.find((release) => release.id === product.recommendedReleaseId)
   if (!target) throw new Error('VB365 recommended release is missing from the build catalog.')
-  const targetFamily = target.aliases.find((alias) => /^\d+\.\d+$/.test(alias))
+  const targetFamily = target.aliases.find((alias) => /^\d+\.\d+(?: P\d+)?$/i.test(alias))?.split(' ')[0]
 
   const retained = next.upgradePaths.filter((path) => path.productId !== 'vb365')
   const paths = routes.flatMap((route) => {

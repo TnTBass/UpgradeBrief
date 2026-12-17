@@ -65,11 +65,12 @@ try {
     const byteLength = bytes.length // PDF.js may transfer and detach this buffer.
     assert.ok(byteLength > 1000)
     assert.equal(new TextDecoder().decode(bytes.slice(0, 5)), '%PDF-')
-    const document = await getDocument({
+    const loadingTask = getDocument({
       data: bytes, useWorkerFetch: false, isEvalSupported: false,
       standardFontDataUrl: resolve('node_modules/pdfjs-dist/standard_fonts') + '/',
-    }).promise
+    })
     try {
+      const document = await loadingTask.promise
       let text = ''
       for (let pageNumber = 1; pageNumber <= document.numPages; pageNumber++) {
         text += (await (await document.getPage(pageNumber)).getTextContent()).items.map(item => item.str ?? '').join(' ')
@@ -82,7 +83,7 @@ try {
       const expectedRelease = version === current.aliases[0] ? current.name : version
       assert.ok(text.replace(/\s+/g, ' ').includes(expectedRelease.replace(/\s+/g, ' ')), 'PDF must describe the selected release')
       console.log(JSON.stringify({ version, pages: document.numPages, filename: download.suggestedFilename(), bytes: byteLength, status: 'browser-pdf-verified' }))
-    } finally { await document.destroy() }
+    } finally { await loadingTask.destroy() }
   }
   assert.deepEqual(errors, [])
 } finally {

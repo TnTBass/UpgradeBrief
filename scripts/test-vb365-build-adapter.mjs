@@ -28,4 +28,16 @@ newerBuildCatalog.releases.push({ id: 'vb365-build-8-6-0-1', productId: 'vb365',
 newerBuildCatalog.products[0].recommendedReleaseId = 'vb365-build-8-6-0-1'
 if (mergeVb365UpgradePaths(newerBuildCatalog, routes).paths !== 0) throw new Error('VB365 route merge asserted a path to a newer build before KB4098 documented it.')
 
+const patchBuild = { label: '8.7 P1', consoleBuild: '8.7.5.7', logBuild: '13.7.5.7' }
+const patchedCatalog = mergeVb365Builds(merged.catalog, [patchBuild]).catalog
+const updatedGuide = pathFixture.replaceAll('8.5', '8.7')
+const patchedPaths = mergeVb365UpgradePaths(patchedCatalog, parseVb365UpgradePaths(updatedGuide)).catalog.upgradePaths
+if (patchedPaths.length !== pathMerged.paths || patchedPaths.some(path => path.toReleaseId !== 'vb365-build-8-7-5-7')) {
+  throw new Error('VB365 same-family patch did not retain the documented upgrade paths.')
+}
+const patchedSevenRoute = patchedPaths.find(path => path.fromVersionPrefixes.includes('7.0.'))
+if (patchedSevenRoute.hopReleaseIds[0] !== sevenRoute.hopReleaseIds[0]) {
+  throw new Error('VB365 same-family patch did not preserve the required 8.4 hop.')
+}
+
 console.log('VB365 build and upgrade-path adapter fixture test passed.')

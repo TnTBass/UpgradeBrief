@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
-import { mergeVspcUpgradePaths, parseVspcUpgradePaths } from './lib/vspc-upgrade-paths.mjs'
+import { mergeVspcUpgradePaths, parseVspc94UpgradeHop, parseVspcUpgradePaths } from './lib/vspc-upgrade-paths.mjs'
 
 const fixture = await readFile(new URL('../src/data/fixtures/vspc-upgrade.fixture.html', import.meta.url), 'utf8')
 const guidance = parseVspcUpgradePaths(fixture)
@@ -59,3 +59,34 @@ const patchedIntermediate = structuredClone(catalog)
 patchedIntermediate.releases = patchedIntermediate.releases.filter((release) => release.id !== '9.1.0.30636')
 assert.deepEqual(mergeVspcUpgradePaths(patchedIntermediate, guidance).catalog.upgradePaths.find((path) => path.fromReleaseId === '9.0.0.29555').hopReleaseIds, ['9.1.0.30713', '9.3.0.35706'])
 console.log('VSPC upgrade-path adapter tests passed.')
+
+const v94Fixture = await readFile(new URL('./fixtures/catalog-repair/2026-12-15-vspc-upgrade-94.html', import.meta.url), 'utf8')
+const hop = parseVspc94UpgradeHop(v94Fixture)
+assert.deepEqual(hop, { sourceFamily: '9.3', targetBuild: '9.4.0.37477' })
+const correctedV94 = v94Fixture.replace('9.2.1.3875', '9.2.1.33875')
+assert.deepEqual(parseVspc94UpgradeHop(correctedV94), hop)
+for (const changed of [
+  v94Fixture.replace('9.3 or 9.2', '9.2'),
+  correctedV94.replace('9.2.1.33875', '9.2.1.33876'),
+  v94Fixture.replace('9.4.0.37477', '9.4.0.37478'),
+  v94Fixture.replace('</topic>', '<p>Version 9.3 is excluded.</p></topic>'),
+]) assert.throws(() => parseVspc94UpgradeHop(changed), /refusing to infer/)
+
+const newCatalog = structuredClone(catalog)
+newCatalog.releases.push(...['9.3.0.35057', '9.4.0.37477'].map(build => ({ id: build, productId: 'vspc', aliases: [build] })))
+newCatalog.products[0].recommendedReleaseId = '9.4.0.37477'
+const composed = mergeVspcUpgradePaths(newCatalog, guidance, hop)
+const pathFor = build => composed.catalog.upgradePaths.find(path => path.fromReleaseId === build)
+assert.deepEqual(pathFor('9.3.0.35057').hopReleaseIds, ['9.4.0.37477'])
+assert.deepEqual(pathFor('9.3.0.35706').hopReleaseIds, ['9.4.0.37477'])
+for (const build of ['9.2.0.33215', '9.2.1.33875', '9.1.0.30636']) {
+  assert.deepEqual(pathFor(build).hopReleaseIds, ['9.3.0.35706', '9.4.0.37477'])
+  assert.ok(pathFor(build).sourceIds.includes('vspc-upgrade'))
+  assert.ok(pathFor(build).sourceIds.includes('vspc-upgrade-9.4'))
+}
+assert.deepEqual(pathFor('9.0.0.29860').hopReleaseIds, ['9.1.0.30636', '9.3.0.35706', '9.4.0.37477'])
+assert.equal(pathFor('9.1.0.30345'), undefined)
+assert.equal(composed.catalog.sources[0].url, 'https://helpcenter.veeam.com/docs/vac/deployment/upgrade.html?ver=9.4')
+assert.deepEqual(mergeVspcUpgradePaths(composed.catalog, guidance, hop), composed)
+assert.throws(() => mergeVspcUpgradePaths(newCatalog, guidance), /outside the documented upgrade target family/)
+assert.throws(() => mergeVspcUpgradePaths(refreshed, guidance, hop), /outside the documented upgrade target family/)

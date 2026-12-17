@@ -36,13 +36,13 @@ jobs:
     outputs:
       prepared: ${{ steps.generate.outcome }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           # An explicit benchmark may test a reviewed development commit; it
           # cannot publish a repair. Production/trial orchestration uses main.
           ref: ${{ inputs.mode == 'benchmark' && github.sha || 'main' }}
           persist-credentials: false
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
           cache: npm
@@ -51,7 +51,7 @@ jobs:
         run: node scripts/seed-catalog-repair-trial.mjs
         env:
           GH_TOKEN: ${{ github.token }}
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         if: github.event_name == 'workflow_dispatch' && inputs.mode == 'trial'
         with:
           ref: codex/catalog-repair-trial
@@ -115,11 +115,11 @@ jobs:
       issues: write
       actions: read
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           ref: main
           persist-credentials: false
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
       - uses: actions/download-artifact@v8
@@ -142,12 +142,12 @@ jobs:
       actions: write
       checks: read
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           ref: ${{ inputs.mode == 'trial' && 'codex/catalog-repair-trial' || 'main' }}
           fetch-depth: 0
           persist-credentials: false
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
           cache: npm
