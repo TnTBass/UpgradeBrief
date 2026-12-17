@@ -1,7 +1,7 @@
 import { Fragment, useEffect, useMemo, useRef, useState, type MouseEvent } from 'react'
 import { catalog } from './data/catalog'
 import type { ProductId, SecurityFinding, Urgency } from './lib/catalog-types'
-import { catalogFreshness, productFreshness } from './lib/freshness'
+import { productFreshness } from './lib/freshness'
 import { checklistSourceIds, documentedFixSourceIds, findingsForRelease, findLifecycleNotice, findRelease, findUpgradePath, isLegacyLifecycleRelease, isRecommendedRelease, operationalNoticesForRelease, releaseImprovementsForRelease, releaseMaterialSourceIds, sourceById, upgradeHighlightsForRelease, upgradeHowToSourceIds, upgradeTargetRelease } from './lib/lookup'
 import { releaseOptions } from './lib/release-options'
 import { buildUpgradeSummary, summarizeAdvisoryUrgencies } from './lib/upgrade-summary'
@@ -10,6 +10,7 @@ import { formatExecutiveRoute, formatLifecycleHeading } from './lib/executive-su
 import { buildUpgradeJourney } from './lib/upgrade-journey'
 import UpgradeJourneyPage from './UpgradeJourney'
 import SecurityNotices from './SecurityNotices'
+import CatalogFreshnessStatus from './CatalogFreshnessStatus'
 import { trackEvent } from './lib/analytics'
 import { selectionUrl } from './lib/selection-url'
 import { initialTheme, type Theme } from './lib/theme'
@@ -140,10 +141,7 @@ export default function App() {
   const pathHowToSource = sourceById(catalog, pathHowTo[0])
   const showPathGuidance = Boolean(path?.guidanceNote && release && path.fromReleaseId === release.id)
   const isCurrentCatalogRelease = release ? isRecommendedRelease(catalog, release) : false
-  const freshness = catalogFreshness(catalog.generatedAt)
   const selectedFreshness = productFreshness(catalog, productId)
-  const retainedProducts = catalog.productValidation?.filter(item => item.state === 'retained') ?? []
-  const aggregateFreshness = retainedProducts.length && freshness === 'current' ? 'stale' : freshness
   const lifecycle = release ? findLifecycleNotice(catalog, productId, release.id) : undefined
   const findings = release ? findingsForRelease(catalog, release) : []
   const operationalNotices = release ? operationalNoticesForRelease(catalog, release) : []
@@ -322,9 +320,7 @@ export default function App() {
         </button>
       </header>
 
-      {journeyView && <section className={'freshness ' + selectedFreshness.state} aria-label="Product data freshness" role={selectedFreshness.state === 'current' ? 'status' : 'alert'}>
-        <strong>{product.name}: {selectedFreshness.heading}</strong><p>{selectedFreshness.detail}</p>
-      </section>}
+      {journeyView && <CatalogFreshnessStatus catalog={catalog} product={product} />}
       {journeyView ? (
         journey && release && path ? <UpgradeJourneyPage journey={journey} release={release} path={path} backHref={resultsHref} /> : <section className="result empty">
           <a href={resultsHref}>← Back to upgrade results</a>
@@ -380,11 +376,7 @@ export default function App() {
         <p className="hint">Use the exact release/build when available. Results are limited to the source-backed records shown below.</p>
         <VersionHelp productId={productId} />
       </section>
-      <p className={'freshness ' + aggregateFreshness}>Catalog {aggregateFreshness} · oldest validation {new Date(catalog.generatedAt).toLocaleString()}{catalog.assembledAt ? ' · assembled ' + new Date(catalog.assembledAt).toLocaleString() : ''}{retainedProducts.length ? ' · refresh incomplete for ' + retainedProducts.map(item => catalog.products.find(product => product.id === item.productId)?.name).join(', ') : ''}</p>
-      <section className={'freshness ' + selectedFreshness.state} aria-label="Product data freshness" role={selectedFreshness.state === 'current' ? 'status' : 'alert'}>
-        <strong>{product.name}: {selectedFreshness.heading}</strong>
-        <p>{selectedFreshness.detail}</p>
-      </section>
+      <CatalogFreshnessStatus catalog={catalog} product={product} />
 
       {hasVersion && !release && (
         <section className="result empty">
