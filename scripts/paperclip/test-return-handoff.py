@@ -81,6 +81,8 @@ class RepeatHandoffTest(unittest.TestCase):
                 self.assertEqual(create[create.index("--base-branch") + 1], base)
                 self.assertEqual(create[create.index("--surface") + 1], "chat")
                 prompt = create[create.index("--prompt") + 1]
+                self.assertIn("Start your first reply with **Next action**", prompt)
+                self.assertIn("verification path with its expected result", prompt)
                 self.assertIn("Review KB4966", prompt)
                 self.assertIn("/actions/runs/1234", prompt)
                 self.assertEqual(record["chatSessionId"], "new-chat")
