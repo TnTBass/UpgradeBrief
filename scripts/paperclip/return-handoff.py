@@ -91,7 +91,7 @@ def main(include):
             repeat_dir = ROOT / "orca-repeat-failures" / identifier
             repeat_runs = {path.name for path in repeat_dir.glob("*") if re.fullmatch(r"[1-9][0-9]*", path.name)}
             new_runs = repeat_runs - seen_runs
-            if previous and not new_runs:
+            if previous.get("recovery") or (previous and not new_runs):
                 continue
             recent = now - created < timedelta(hours=2)
             # A repeat comment can put a completed Paperclip task back in progress.
@@ -177,7 +177,11 @@ def main(include):
                 orca("set", "--worktree", f"id:{worktree['id']}", "--unread")
             if worktree.get("parentWorktreeId") != dest["parentId"] or worktree.get("repoId") != dest["repoId"]:
                 raise RuntimeError(f"Unexpected Orca lineage for {identifier}")
-            record = {"status": "staged", "worktreeId": worktree["id"], "issue": number, "paperclip": paperclip_url}
+            record = {**previous, "status": "staged", "worktreeId": worktree["id"], "issue": number, "paperclip": paperclip_url}
+            if task["title"].startswith("UpgradeBrief catalog triage ") and number:
+                record["catalogCloseout"] = True
+                record["ownsWorktree"] = not existing or (previous.get("worktreeId") == worktree["id"]
+                                                            and previous.get("ownsWorktree", False))
             if chat_session:
                 record["chatSessionId"] = chat_session
             if worktree.get("branch"):

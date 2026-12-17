@@ -1,0 +1,7 @@
+[Unit]
+Description=Close verified UpgradeBrief Paperclip repairs
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/share/upgradebrief-triage/close-handoff.py
+TimeoutStartSec=5min
