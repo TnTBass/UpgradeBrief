@@ -61,9 +61,9 @@ export async function verifyRepairDeployment(api, { environment = 'production', 
     const response = await api(`/commits/${commit}/check-runs?per_page=100`)
     const build = response.check_runs.find(check => check.name === 'Workers Builds: upgradebrief')
     if (build?.conclusion === 'failure') throw new Error('Cloudflare trial preview build failed')
-    const preview = build?.output?.summary?.match(/Preview URL: (https:\/\/[a-z0-9-]+-upgradebrief\.[a-z0-9-]+\.workers\.dev)\b/)?.[1]
+    const preview = build?.output?.summary?.match(/Preview URL: (https:\/\/[a-z0-9-]+-upgradebrief\.[a-z0-9-]+\.workers\.dev)(?=[\s)<"]|$)/)?.[1]
     if (build?.conclusion === 'success' && preview) {
-      try { return { ...await verifyPublication({ url: `${preview}/catalog-health.json`, commit, catalogHash, attempts: 1 }), preview } }
+      try { return await verifyPublication({ url: `${preview}/catalog-health.json`, commit, catalogHash, attempts: 1 }) }
       catch { /* A successful build may take a moment to reach the preview edge. */ }
     }
     if (attempt + 1 < attempts) await sleep(20_000)

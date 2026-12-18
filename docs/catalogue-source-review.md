@@ -77,4 +77,3 @@ The Catalog repair dispatch defaults to offline `replay`. `benchmark` requires e
 `trial` seeds a clearly labelled reconstructed dependency-note change on `catalog-repair/trial`, exercises the normal candidate/verification/merge path there, and verifies the Cloudflare preview URL returned by its build check. Trial evidence identities and source holds are isolated from production. Production main is not seeded or changed. An existing different trial branch is preserved rather than reset.
 
 To pause new automatic application, set `CATALOG_REPAIR_AUTO_APPLY=false`; set `CATALOG_REPAIR_AI_ENABLED=false` to stop scheduled inference as well. Ordinary refresh and feedback remain available. Explicit trusted revert requests still authorize corrections. Do not reset or recreate a missing usage ledger to bypass its daily budget; recover the existing notes ref/history. Durable evidence and PRs remain reviewable after diagnostic artifacts expire.
-
