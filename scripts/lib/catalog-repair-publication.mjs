@@ -30,7 +30,7 @@ export function repairBrief({ id, baseCommit, articleIds, outcome, approach, che
     `Repair: \`${id}\`.`,
     ...(headCommit ? [`[Exact evidence and before/after security records](https://github.com/${repository}/blob/${headCommit}/${manifestPath(id)})`] : []), '',
     '**Review afterward:** request changes in a GitHub review or with a clear comment such as “use a different approach.” An explicit change request puts the repair on hold. “Please revert this” requests a scoped revert. Other corrections become linked implementation work when they exceed the supported data rules.',
-    'Independent reviewers should inspect the linked source evidence and exact commit, then report supported, changes needed, or insufficient evidence. The brief and passing tests alone are not independent proof.',
+    'Independent reviewers should inspect the linked source evidence and exact commit and report whether the findings are supported, changes are needed, or the evidence is insufficient. The brief and passing tests alone are not independent proof.',
   ].join('\n')
 }
 

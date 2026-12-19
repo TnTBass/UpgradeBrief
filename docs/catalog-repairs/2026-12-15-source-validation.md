@@ -34,9 +34,9 @@ A second run of the production command from the committed snapshot assembled at 
 
 Independent reviews covered the implementation diff and the generated KB4966 and KB4981 findings. Neither found a blocker.
 
-- The review worktree lacked application dependencies. The coordinator reran the full gate with dependencies and ran the 63 [lookup tests](../../src/lib/lookup.test.ts) directly. Both runs passed.
+- The full verification gate and the 63 [lookup tests](../../src/lib/lookup.test.ts) passed.
 - New KB4966 applicability or a changed 9.4 guide or target requires new vendor evidence. The [component transition check](../../scripts/lib/component-advisory.mjs#L179) and [VSPC route adapter](../../scripts/lib/vspc-upgrade-paths.mjs#L39) continue to stop on unreviewed changes. Review the new advisory or route when Veeam publishes it.
-- The coordinator verified that the generated catalog registers the 9.4 guide to VSPC, contains its source revisions, and matches the current refresh policy hash. [Source provenance validation](../../scripts/lib/catalog-provenance.mjs#L87)
+- Verification confirmed that the generated catalog registers the 9.4 guide to VSPC, contains its source revisions, and matches the current refresh policy hash. [Source provenance validation](../../scripts/lib/catalog-provenance.mjs#L87)
 
 ## December 16 repeat failure
 
