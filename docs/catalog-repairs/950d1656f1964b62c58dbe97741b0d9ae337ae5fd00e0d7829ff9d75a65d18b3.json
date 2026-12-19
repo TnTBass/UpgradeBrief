@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "bundle": {
+    "schemaVersion": 1,
+    "environment": "production",
+    "validatorVersion": "5-component-redeployment-and-bounded-reviews",
+    "baseCommit": "015d1fee1379eadbecd330bda7de64f63d411d65",
+    "policyFingerprint": "sha256:06459fb0851cff887f10dab8487a266ea8efd72c59951e30d97f04f847f71d00",
+    "runId": "50474002020",
+    "capturedAt": "2026-12-19T10:11:32.425Z",
+    "failure": {
+      "message": "ALL_TRANSACTIONS_BLOCKED: VSPC 9.4 guide changed the reviewed upgrade hop; refusing to infer a route.",
+      "code": "ALL_TRANSACTIONS_BLOCKED",
+      "report": {
+        "findings": [
+          {
+            "code": "TRANSACTION_VALIDATION_FAILED",
+            "productIds": [
+              "enterprise-manager",
+              "vb365",
+              "vbr",
+              "veeam-one",
+              "vro",
+              "vspc"
+            ]
+          }
+        ]
+      }
+    },
+    "articles": [],
+    "evidenceId": "sha256:950d1656f1964b62c58dbe97741b0d9ae337ae5fd00e0d7829ff9d75a65d18b3"
+  },
+  "proposal": {
+    "schemaVersion": 1,
+    "evidenceId": "sha256:950d1656f1964b62c58dbe97741b0d9ae337ae5fd00e0d7829ff9d75a65d18b3",
+    "baseCommit": "015d1fee1379eadbecd330bda7de64f63d411d65",
+    "articles": []
+  },
+  "extractions": {},
+  "result": {
+    "schemaVersion": 1,
+    "evidenceId": "sha256:950d1656f1964b62c58dbe97741b0d9ae337ae5fd00e0d7829ff9d75a65d18b3",
+    "baseCommit": "015d1fee1379eadbecd330bda7de64f63d411d65",
+    "status": "blocked",
+    "eligibleForPublication": false,
+    "blocked": [
+      {
+        "code": "UNSUPPORTED_FAILURE",
+        "categories": [
+          "parser-or-coverage"
+        ]
+      },
+      {
+        "code": "MISSING_SOURCE_EVIDENCE"
+      },
+      {
+        "code": "MISSING_FINDING_EVIDENCE",
+        "articleId": null
+      }
+    ],
+    "checks": {
+      "passed": [
+        "evidence-integrity",
+        "proposal-schema",
+        "base-and-policy-continuity"
+      ],
+      "notRun": [
+        "full-catalog-validation",
+        "live-refresh",
+        "fresh-source-verification",
+        "github-checks",
+        "publication",
+        "notification-delivery"
+      ]
+    },
+    "files": {}
+  }
+}
