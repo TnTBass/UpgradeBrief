@@ -38,10 +38,11 @@ const VSPC_93_HOP_BUILD = '9.3.0.35706'
 const VSPC_94_REVIEWED_TOPICS = new Set([
   '427e8533e566e583c97419b0df24db66b5f09b3eed9ce44229deef25e7cf06f7',
   '2e363c659121efb46603191aea34c735e75be96b525a9a6199d595298e14a26c',
+  'b132c9f6727c91b0d9a3fc535d233cbd2a0dbed0228dc617db36b3b54f650c33',
 ])
 
-// Both reviewed guide revisions document the 9.3 hop. The December 17 revision
-// corrects the 9.2 prerequisite, while this adapter composes the reviewed 9.3 path.
+// Each reviewed guide revision documents the 9.3 hop. Older source families
+// follow the routes from the 9.3 guide before taking this hop.
 export function parseVspc94UpgradeHop(html) {
   const topic = html.match(/<topic>([\s\S]*?)<\/topic>/i)?.[1] ?? ''
   const topicHash = createHash('sha256').update(plainText(topic)).digest('hex')
